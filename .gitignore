@@ -13,3 +13,5 @@ backend/.data/
 .neon
 test-results/
 playwright-report/
+
+release/
