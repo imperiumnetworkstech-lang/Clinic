@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Jakarta; src: url(assets/jakarta.woff2) format('woff2'); font-weight: 200 800; }
+  @page { size: 1080px 1350px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; }
+  body { font-family: Jakarta, 'Segoe UI', sans-serif; color: #15171c; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; page-break-after: always; break-after: page;
+           background: var(--paper); }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+
+  /* Shared frame: logo, slide counter, footer. */
+  .logo { position: absolute; top: 72px; left: 84px; background: #fff; border-radius: 20px; padding: 12px 18px;
+          box-shadow: 0 10px 30px -14px rgba(20,20,30,.35); }
+  .logo img { display: block; width: 220px; }
+  .count { position: absolute; top: 86px; right: 84px; font-size: 30px; font-weight: 800; letter-spacing: .06em;
+           color: var(--theme); background: #fff; border: 3px solid var(--soft); border-radius: 40px; padding: 8px 24px; }
+  .foot { position: absolute; left: 84px; right: 84px; bottom: 64px; display: flex; justify-content: space-between;
+          align-items: center; font-size: 26px; font-weight: 600; color: #6b7280; }
+  .foot .ai { border: 2px solid #d1d5db; border-radius: 30px; padding: 6px 18px; font-size: 22px; font-weight: 700; }
+
+  .icon { width: 170px; height: 170px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+          background: var(--soft); }
+  .icon svg { width: 96px; height: 96px; fill: none; stroke: var(--theme); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .kicker { display: inline-block; font-size: 30px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+            color: #fff; background: var(--theme); border-radius: 40px; padding: 10px 26px; }
+  h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.04; }
+  .accent { background: var(--theme); color: #fff; border-radius: 16px; padding: 0 14px; box-decoration-break: clone;
+            -webkit-box-decoration-break: clone; }
+  p.body { font-size: 44px; line-height: 1.35; color: #3f4651; font-weight: 500; }
+
+  /* Cover. */
+  .cover { background: linear-gradient(155deg, var(--theme) 0%, var(--deep) 100%); color: #fff; }
+  .cover .ring { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.16); }
+  .cover .content { position: absolute; left: 120px; right: 120px; top: 330px; }
+  .cover .icon { background: rgba(255,255,255,.16); border: 3px solid rgba(255,255,255,.4); }
+  .cover .icon svg { stroke: #fff; }
+  .cover h1 { font-size: 112px; margin-top: 64px; }
+  .cover h1 .accent { background: #fff; color: var(--theme); }
+  .cover .sub { font-size: 46px; margin-top: 40px; font-weight: 500; color: rgba(255,255,255,.9); }
+  .cover .swipe { position: absolute; left: 120px; bottom: 150px; font-size: 34px; font-weight: 800; letter-spacing: .04em;
+                  background: #fff; color: var(--theme); border-radius: 50px; padding: 16px 36px; }
+  .cover .count, .cover .foot .ai { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+  .cover .foot { color: rgba(255,255,255,.85); }
+
+  /* Stake. */
+  .stake .content { position: absolute; left: 120px; right: 120px; top: 440px; }
+  .stake .bar { width: 120px; height: 12px; border-radius: 6px; background: var(--theme); }
+  .stake h2 { font-size: 100px; margin-top: 56px; }
+  .stake p.body { margin-top: 48px; font-size: 50px; }
+
+  /* One idea per slide. */
+  .point .num { position: absolute; right: 70px; top: 220px; font-size: 420px; font-weight: 800; letter-spacing: -.06em;
+                color: var(--soft); line-height: 1; }
+  .point .content { position: absolute; left: 120px; right: 120px; top: 400px; }
+  .point .kicker { margin-top: 60px; }
+  .point h2 { font-size: 88px; margin-top: 36px; }
+  .point p.body { margin-top: 40px; }
+
+  /* Recap. */
+  .recap .content { position: absolute; left: 120px; right: 120px; top: 250px; }
+  .recap h2 { font-size: 80px; margin-top: 30px; }
+  .recap ul { list-style: none; margin-top: 56px; }
+  .recap li { display: flex; align-items: center; gap: 30px; font-size: 44px; font-weight: 600; line-height: 1.25;
+              padding: 26px 0; border-bottom: 2px solid var(--soft); }
+  .recap li:last-child { border-bottom: 0; }
+  .recap .tick { flex: 0 0 64px; height: 64px; border-radius: 50%; background: var(--theme); display: flex;
+                 align-items: center; justify-content: center; }
+  .recap .tick svg { width: 36px; height: 36px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Contact. */
+  .contact { background: linear-gradient(155deg, var(--theme) 0%, var(--deep) 100%); }
+  .contact .card { position: absolute; left: 100px; right: 100px; top: 230px; background: #fff; border-radius: 48px;
+                   padding: 80px 72px; text-align: center; box-shadow: 0 40px 80px -30px rgba(0,0,0,.45); }
+  .contact .card > img { width: 440px; }
+  .contact .save { font-size: 40px; font-weight: 800; color: var(--theme); margin-top: 40px; }
+  .contact .rows { margin-top: 50px; text-align: left; }
+  .contact .row { display: flex; align-items: center; gap: 28px; padding: 22px 0; border-top: 2px solid #eef0f3; }
+  .contact .row .icon { width: 84px; height: 84px; flex: 0 0 84px; }
+  .contact .row .icon svg { width: 44px; height: 44px; stroke-width: 2; }
+  .contact .row b { display: block; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; }
+  .contact .row span { display: block; font-size: 44px; font-weight: 800; color: #15171c; }
+  .contact .note { font-size: 26px; color: #6b7280; margin-top: 30px; }
+  .contact .count, .contact .foot .ai { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+  .contact .foot { color: rgba(255,255,255,.85); }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<script>
+  // Line icons on a 24px grid (Lucide-style strokes).
+  const ICONS = {
+    brush: '<rect x="2" y="14" width="20" height="3.2" rx="1.6"/><path d="M13 14v-4M15.7 14V9.2M18.4 14v-4.8M21 14v-4"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    tooth: '<path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.5 4.8.7 1.5.9 3.3 1.3 5.5.4 2.2 1 4.5 2.2 4.5 1.4 0 1.6-2.4 2-4.5.3-1.4.9-2.5 2-2.5s1.7 1.1 2 2.5c.4 2.1.6 4.5 2 4.5 1.2 0 1.8-2.3 2.2-4.5.4-2.2.6-4 1.3-5.5.7-1.4 1.5-2.8 1.5-4.8C21 4.8 19.2 3 17 3c-1.9 0-3 1-5 1S8.9 3 7 3z"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    floss: '<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2"/><path d="M14 8c3.5 0 7 2.5 7 6.5S18 21 14 21"/>',
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    x: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+    smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    wind: '<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+    snow: '<path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    pin: '<path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  };
+  const svg = (name) => `<svg viewBox="0 0 24 24">${ICONS[name]}</svg>`;
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const shade = (hex, f) => {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgb(${[n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * f)).join(',')})`;
+  };
+  const tint = (hex, a) => {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+  };
+  const withAccent = (title, accent) => {
+    const safe = esc(title);
+    if (!accent) return safe;
+    const i = safe.toLowerCase().indexOf(accent.toLowerCase());
+    if (i < 0) return safe;
+    return `${safe.slice(0, i)}<span class="accent">${safe.slice(i, i + accent.length)}</span>${safe.slice(i + accent.length)}`;
+  };
+
+  window.renderDeck = (deck, contact) => {
+    const total = 4 + deck.points.length;
+    const frame = (n, cls, inner) => `
+      <section class="slide ${cls}">
+        <div class="logo"><img src="assets/logo.png" alt=""></div>
+        <div class="count">${n}/${total}</div>
+        ${inner}
+        <div class="foot"><span>${contact.website}</span><span class="ai">AI-generated</span></div>
+      </section>`;
+    const slides = [];
+    slides.push(frame(1, 'cover', `
+      <div class="ring" style="width:900px;height:900px;right:-380px;top:-260px"></div>
+      <div class="ring" style="width:620px;height:620px;right:-240px;bottom:-200px"></div>
+      <div class="content">
+        <div class="icon">${svg(deck.cover.icon)}</div>
+        <h1>${withAccent(deck.cover.title, deck.cover.accent)}</h1>
+        <p class="sub">${esc(deck.cover.sub)}</p>
+      </div>
+      <div class="swipe">Swipe &rarr;</div>`));
+    slides.push(frame(2, 'stake', `
+      <div class="content">
+        <div class="bar"></div>
+        <h2>${esc(deck.stake.title)}</h2>
+        <p class="body">${esc(deck.stake.body)}</p>
+      </div>`));
+    deck.points.forEach((p, i) => {
+      slides.push(frame(3 + i, 'point', `
+        <div class="num">0${i + 1}</div>
+        <div class="content">
+          <div class="icon">${svg(p.icon)}</div>
+          ${p.kicker ? `<div class="kicker">${esc(p.kicker)}</div>` : ''}
+          <h2 style="${p.kicker ? '' : 'margin-top:60px'}">${esc(p.title)}</h2>
+          <p class="body">${esc(p.body)}</p>
+        </div>`));
+    });
+    slides.push(frame(total - 1, 'recap', `
+      <div class="content">
+        <div class="kicker">Save this</div>
+        <h2>${esc(deck.recap.title)}</h2>
+        <ul>${deck.recap.items.map((t) => `<li><span class="tick">${svg('check')}</span>${esc(t)}</li>`).join('')}</ul>
+      </div>`));
+    slides.push(frame(total, 'contact', `
+      <div class="card">
+        <img src="assets/logo.png" alt="">
+        <p class="save">Questions about your teeth? We're here.</p>
+        <div class="rows">
+          <div class="row"><div class="icon">${svg('phone')}</div><div><b>Call or WhatsApp</b><span>${contact.phone}</span></div></div>
+          <div class="row"><div class="icon">${svg('globe')}</div><div><b>Website</b><span>${contact.website}</span></div></div>
+          <div class="row"><div class="icon">${svg('pin')}</div><div><b>Clinics</b><span>${contact.places}</span></div></div>
+        </div>
+        <p class="note">${esc(contact.disclaimer)}</p>
+      </div>`));
+    const root = document.documentElement.style;
+    root.setProperty('--theme', deck.theme);
+    root.setProperty('--deep', shade(deck.theme, 0.55));
+    root.setProperty('--soft', tint(deck.theme, 0.12));
+    root.setProperty('--paper', '#ffffff');
+    document.getElementById('deck').innerHTML = slides.join('');
+    return total;
+  };
+</script>
+</body>
+</html>

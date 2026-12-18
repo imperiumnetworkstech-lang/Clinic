@@ -1,0 +1,293 @@
+{
+  "_note": "Educational Instagram carousels. Status: needs-doctor-review: Dr. Sandeep checks every medical statement before posting. Information only: no claims of results, 'painless/best/permanent', prices, offers, testimonials, patient images or calls to book (NMC public notice R-13014/01/2024-Ethics). Each slide carries an 'AI-generated' mark.",
+  "contact": {
+    "name": "Expressions Dental Clinic",
+    "places": "Duler, Mapusa · Candolim, Goa",
+    "phone": "+91 96570 61122",
+    "website": "expressionsdentalclinic.com",
+    "disclaimer": "General information, not medical advice."
+  },
+  "carousels": [
+    {
+      "id": "01-tooth-sensitivity",
+      "theme": "#059dc0",
+      "cover": {
+        "title": "Teeth zing with cold water?",
+        "accent": "zing",
+        "sub": "4 common reasons, and what helps.",
+        "icon": "snow"
+      },
+      "stake": {
+        "title": "It's common. But it's a signal.",
+        "body": "Sensitivity often means the inner layer of the tooth, the dentine, is exposed."
+      },
+      "points": [
+        {
+          "icon": "brush",
+          "title": "Worn enamel",
+          "body": "Brushing too hard and frequent acidic food or drinks can slowly wear enamel away."
+        },
+        {
+          "icon": "tooth",
+          "title": "Receding gums",
+          "body": "When gums pull back, the root surface shows. Roots are more sensitive than the crown."
+        },
+        {
+          "icon": "search",
+          "title": "A cavity or crack",
+          "body": "Sometimes sensitivity points to a problem that needs a dentist to look at it."
+        },
+        {
+          "icon": "shield",
+          "title": "What helps",
+          "body": "A soft brush, gentle strokes, and a toothpaste made for sensitive teeth."
+        }
+      ],
+      "recap": {
+        "title": "Sensitive teeth: the short version",
+        "items": [
+          "Worn enamel exposes dentine",
+          "Receding gums expose roots",
+          "Cavities or cracks can cause it",
+          "Soft brush + sensitive toothpaste",
+          "Lasting more than 2 weeks? Get it checked"
+        ]
+      }
+    },
+    {
+      "id": "02-root-canal-myths",
+      "theme": "#d2027f",
+      "cover": {
+        "title": "Root canal: myth vs fact",
+        "accent": "myth",
+        "sub": "4 things people get wrong.",
+        "icon": "tooth"
+      },
+      "stake": {
+        "title": "Fear makes people wait.",
+        "body": "And waiting can turn a treatable tooth into a bigger problem. Here are the facts."
+      },
+      "points": [
+        {
+          "icon": "x",
+          "kicker": "Myth",
+          "title": "\"It's always very painful.\"",
+          "body": "Fact: it's done under local anaesthesia, to keep you comfortable during treatment."
+        },
+        {
+          "icon": "x",
+          "kicker": "Myth",
+          "title": "\"Just pull the tooth out.\"",
+          "body": "Fact: keeping your natural tooth is usually preferred, whenever it can be saved."
+        },
+        {
+          "icon": "x",
+          "kicker": "Myth",
+          "title": "\"No pain means no problem.\"",
+          "body": "Fact: an infected tooth doesn't always hurt. A check-up and X-ray can show it."
+        },
+        {
+          "icon": "x",
+          "kicker": "Myth",
+          "title": "\"The tooth becomes useless.\"",
+          "body": "Fact: with a crown and good care, a treated tooth can keep working for years."
+        }
+      ],
+      "recap": {
+        "title": "Root canal: the facts",
+        "items": [
+          "Done under local anaesthesia",
+          "Saving a natural tooth is usually preferred",
+          "Infection doesn't always hurt",
+          "A crown helps protect the treated tooth",
+          "Ask your dentist about your options"
+        ]
+      }
+    },
+    {
+      "id": "03-kids-first-dental-visit",
+      "theme": "#ad0068",
+      "cover": {
+        "title": "Your child's first dental visit",
+        "accent": "first",
+        "sub": "When to go, and how to prepare.",
+        "icon": "smile"
+      },
+      "stake": {
+        "title": "Baby teeth matter.",
+        "body": "They help with chewing and speech, and hold space for the adult teeth coming in."
+      },
+      "points": [
+        {
+          "icon": "calendar",
+          "title": "When to go",
+          "body": "Around the time the first tooth appears, or by your child's first birthday."
+        },
+        {
+          "icon": "brush",
+          "title": "Start brushing early",
+          "body": "From the first tooth, twice a day, with just a smear of fluoride toothpaste."
+        },
+        {
+          "icon": "moon",
+          "title": "No bottle at bedtime",
+          "body": "Falling asleep with milk or juice leaves sugar on the teeth all night."
+        },
+        {
+          "icon": "clock",
+          "title": "Mind the sweet timing",
+          "body": "Keep sweets to mealtimes, rather than snacking on them through the day."
+        }
+      ],
+      "recap": {
+        "title": "Kids' teeth checklist",
+        "items": [
+          "First visit by the first birthday",
+          "Brush from the very first tooth",
+          "A smear of fluoride toothpaste",
+          "No milk bottle at bedtime",
+          "Sweets at mealtimes only"
+        ]
+      }
+    },
+    {
+      "id": "04-bad-breath-causes",
+      "theme": "#04768f",
+      "cover": {
+        "title": "Bad breath? Check these 4 causes",
+        "accent": "4",
+        "sub": "Most of them are easy to fix.",
+        "icon": "wind"
+      },
+      "stake": {
+        "title": "Mints only hide it.",
+        "body": "Fresh breath comes from fixing what's causing the smell in the first place."
+      },
+      "points": [
+        {
+          "icon": "tooth",
+          "title": "A coated tongue",
+          "body": "Bacteria build up on the back of the tongue. Clean it gently every day."
+        },
+        {
+          "icon": "floss",
+          "title": "Food between teeth",
+          "body": "Trapped food breaks down and smells. Floss or use interdental brushes daily."
+        },
+        {
+          "icon": "droplet",
+          "title": "A dry mouth",
+          "body": "Saliva keeps the mouth clean. Drink water through the day, especially in the heat."
+        },
+        {
+          "icon": "search",
+          "title": "Gum disease or decay",
+          "body": "If breath stays bad despite good cleaning, have your teeth and gums checked."
+        }
+      ],
+      "recap": {
+        "title": "Fresher breath, in 5 steps",
+        "items": [
+          "Clean your tongue daily",
+          "Floss between your teeth",
+          "Drink enough water",
+          "Cut down on tobacco",
+          "Still there? See a dentist"
+        ]
+      }
+    },
+    {
+      "id": "05-wisdom-teeth",
+      "theme": "#059dc0",
+      "cover": {
+        "title": "Do wisdom teeth always come out?",
+        "accent": "always",
+        "sub": "Not always. Here's how to tell.",
+        "icon": "tooth"
+      },
+      "stake": {
+        "title": "It depends on how they grow.",
+        "body": "Some wisdom teeth come in perfectly. Others get stuck or cause trouble."
+      },
+      "points": [
+        {
+          "icon": "calendar",
+          "title": "What they are",
+          "body": "Your third molars, at the very back. They usually appear between 17 and 25."
+        },
+        {
+          "icon": "check",
+          "title": "Often fine when...",
+          "body": "They grow in fully, sit in line with your other teeth, and you can clean them."
+        },
+        {
+          "icon": "alert",
+          "title": "Can cause trouble when...",
+          "body": "They're stuck in the jaw, only partly through, or trap food against the next tooth."
+        },
+        {
+          "icon": "search",
+          "title": "Signs to watch",
+          "body": "Pain at the back, swollen gums, a bad taste, or a stiff jaw."
+        }
+      ],
+      "recap": {
+        "title": "Wisdom teeth, simplified",
+        "items": [
+          "Third molars, usually 17 to 25",
+          "Not all need removal",
+          "Stuck or partly through can cause trouble",
+          "Watch for pain and swelling",
+          "An X-ray shows how they're growing"
+        ]
+      }
+    },
+    {
+      "id": "06-teeth-cleaning-scaling",
+      "theme": "#d2027f",
+      "cover": {
+        "title": "Your toothbrush can't remove this",
+        "accent": "can't",
+        "sub": "What scaling is, and why it matters.",
+        "icon": "shield"
+      },
+      "stake": {
+        "title": "Plaque hardens into tartar.",
+        "body": "Once it's hard, brushing and flossing can't remove it. A dentist has to."
+      },
+      "points": [
+        {
+          "icon": "search",
+          "title": "What tartar is",
+          "body": "Hardened plaque that sticks to teeth, often near the gum line, and irritates gums."
+        },
+        {
+          "icon": "tooth",
+          "title": "What scaling does",
+          "body": "Your dentist removes tartar above and just below the gum line, with special instruments."
+        },
+        {
+          "icon": "x",
+          "kicker": "Myth",
+          "title": "\"Scaling weakens teeth.\"",
+          "body": "Fact: it removes deposits, not enamel. Mild sensitivity for a few days can happen."
+        },
+        {
+          "icon": "calendar",
+          "title": "How often?",
+          "body": "Commonly every 6 months. Your dentist may suggest a different gap for you."
+        }
+      ],
+      "recap": {
+        "title": "Teeth cleaning, in short",
+        "items": [
+          "Plaque hardens into tartar",
+          "Brushing can't remove tartar",
+          "Scaling removes it safely",
+          "It doesn't weaken enamel",
+          "Usually every 6 months"
+        ]
+      }
+    }
+  ]
+}
