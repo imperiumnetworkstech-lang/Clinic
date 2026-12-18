@@ -1,0 +1,1629 @@
+{
+  "reels": [
+    {
+      "id": "brushing-mistakes",
+      "theme": "#d2027f",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "6625",
+          "focus": "50% 60%",
+          "kicker": "Quick check",
+          "title": "Brushing wrong for years?",
+          "accent": "wrong",
+          "vo": "Okay, quick question. You've brushed your teeth thousands of times. But are you actually doing it right?",
+          "voice": {
+            "src": "voice/brushing-mistakes/00.wav",
+            "length": 6.091,
+            "words": [
+              {
+                "w": "Okay",
+                "t": 0.05,
+                "d": 0.259
+              },
+              {
+                "w": "quick",
+                "t": 0.488,
+                "d": 0.298
+              },
+              {
+                "w": "question",
+                "t": 0.786,
+                "d": 0.418
+              },
+              {
+                "w": "You've",
+                "t": 1.562,
+                "d": 0.338
+              },
+              {
+                "w": "brushed",
+                "t": 1.901,
+                "d": 0.378
+              },
+              {
+                "w": "your",
+                "t": 2.279,
+                "d": 0.259
+              },
+              {
+                "w": "teeth",
+                "t": 2.537,
+                "d": 0.298
+              },
+              {
+                "w": "thousands",
+                "t": 2.836,
+                "d": 0.458
+              },
+              {
+                "w": "of",
+                "t": 3.294,
+                "d": 0.179
+              },
+              {
+                "w": "times",
+                "t": 3.473,
+                "d": 0.298
+              },
+              {
+                "w": "But",
+                "t": 4.129,
+                "d": 0.219
+              },
+              {
+                "w": "are",
+                "t": 4.348,
+                "d": 0.219
+              },
+              {
+                "w": "you",
+                "t": 4.567,
+                "d": 0.219
+              },
+              {
+                "w": "actually",
+                "t": 4.786,
+                "d": 0.418
+              },
+              {
+                "w": "doing",
+                "t": 5.204,
+                "d": 0.298
+              },
+              {
+                "w": "it",
+                "t": 5.502,
+                "d": 0.179
+              },
+              {
+                "w": "right",
+                "t": 5.682,
+                "d": 0.298
+              }
+            ]
+          }
+        },
+        {
+          "footage": "36105",
+          "focus": "50% 50%",
+          "kicker": "Mistake 1",
+          "title": "Rushing it",
+          "body": "Give it a full 2 minutes, morning and night.",
+          "vo": "Mistake number one. Rushing it. Give it a full two minutes, morning and night.",
+          "voice": {
+            "src": "voice/brushing-mistakes/01.wav",
+            "length": 4.352,
+            "words": [
+              {
+                "w": "Mistake",
+                "t": 0.05,
+                "d": 0.338
+              },
+              {
+                "w": "number",
+                "t": 0.388,
+                "d": 0.302
+              },
+              {
+                "w": "one",
+                "t": 0.689,
+                "d": 0.195
+              },
+              {
+                "w": "Rushing",
+                "t": 1.205,
+                "d": 0.338
+              },
+              {
+                "w": "it",
+                "t": 1.542,
+                "d": 0.16
+              },
+              {
+                "w": "Give",
+                "t": 2.022,
+                "d": 0.231
+              },
+              {
+                "w": "it",
+                "t": 2.253,
+                "d": 0.16
+              },
+              {
+                "w": "a",
+                "t": 2.413,
+                "d": 0.124
+              },
+              {
+                "w": "full",
+                "t": 2.537,
+                "d": 0.231
+              },
+              {
+                "w": "two",
+                "t": 2.768,
+                "d": 0.195
+              },
+              {
+                "w": "minutes",
+                "t": 2.963,
+                "d": 0.338
+              },
+              {
+                "w": "morning",
+                "t": 3.461,
+                "d": 0.338
+              },
+              {
+                "w": "and",
+                "t": 3.798,
+                "d": 0.195
+              },
+              {
+                "w": "night",
+                "t": 3.994,
+                "d": 0.266
+              }
+            ]
+          }
+        },
+        {
+          "footage": "48137",
+          "focus": "40% 40%",
+          "kicker": "Mistake 2",
+          "title": "Scrubbing hard",
+          "body": "Small, gentle circles at the gum line.",
+          "vo": "Two. Scrubbing too hard. Use small, gentle circles at the gum line instead.",
+          "voice": {
+            "src": "voice/brushing-mistakes/02.wav",
+            "length": 4.949,
+            "words": [
+              {
+                "w": "Two",
+                "t": 0.04,
+                "d": 0.232
+              },
+              {
+                "w": "Scrubbing",
+                "t": 0.651,
+                "d": 0.484
+              },
+              {
+                "w": "too",
+                "t": 1.135,
+                "d": 0.232
+              },
+              {
+                "w": "hard",
+                "t": 1.366,
+                "d": 0.274
+              },
+              {
+                "w": "Use",
+                "t": 2.019,
+                "d": 0.232
+              },
+              {
+                "w": "small",
+                "t": 2.251,
+                "d": 0.316
+              },
+              {
+                "w": "gentle",
+                "t": 2.756,
+                "d": 0.358
+              },
+              {
+                "w": "circles",
+                "t": 3.114,
+                "d": 0.4
+              },
+              {
+                "w": "at",
+                "t": 3.514,
+                "d": 0.189
+              },
+              {
+                "w": "the",
+                "t": 3.703,
+                "d": 0.232
+              },
+              {
+                "w": "gum",
+                "t": 3.935,
+                "d": 0.232
+              },
+              {
+                "w": "line",
+                "t": 4.166,
+                "d": 0.274
+              },
+              {
+                "w": "instead",
+                "t": 4.44,
+                "d": 0.4
+              }
+            ]
+          }
+        },
+        {
+          "footage": "48930",
+          "focus": "50% 50%",
+          "kicker": "Mistake 3",
+          "title": "Too much paste",
+          "body": "A pea-sized amount of fluoride toothpaste.",
+          "vo": "Three. Way too much paste. A pea-sized bit of fluoride toothpaste is plenty.",
+          "voice": {
+            "src": "voice/brushing-mistakes/03.wav",
+            "length": 4.858,
+            "words": [
+              {
+                "w": "Three",
+                "t": 0.05,
+                "d": 0.32
+              },
+              {
+                "w": "Way",
+                "t": 0.753,
+                "d": 0.234
+              },
+              {
+                "w": "too",
+                "t": 0.988,
+                "d": 0.234
+              },
+              {
+                "w": "much",
+                "t": 1.222,
+                "d": 0.277
+              },
+              {
+                "w": "paste",
+                "t": 1.499,
+                "d": 0.32
+              },
+              {
+                "w": "A",
+                "t": 2.203,
+                "d": 0.149
+              },
+              {
+                "w": "pea-sized",
+                "t": 2.352,
+                "d": 0.448
+              },
+              {
+                "w": "bit",
+                "t": 2.799,
+                "d": 0.234
+              },
+              {
+                "w": "of",
+                "t": 3.034,
+                "d": 0.192
+              },
+              {
+                "w": "fluoride",
+                "t": 3.226,
+                "d": 0.448
+              },
+              {
+                "w": "toothpaste",
+                "t": 3.673,
+                "d": 0.533
+              },
+              {
+                "w": "is",
+                "t": 4.206,
+                "d": 0.192
+              },
+              {
+                "w": "plenty",
+                "t": 4.398,
+                "d": 0.362
+              }
+            ]
+          }
+        },
+        {
+          "footage": "6625",
+          "focus": "35% 65%",
+          "kicker": "Mistake 4",
+          "title": "An old, frayed brush",
+          "body": "Swap it every 3 months.",
+          "vo": "And four. An old, frayed brush. Swap it out every three months.",
+          "voice": {
+            "src": "voice/brushing-mistakes/04.wav",
+            "length": 4.053,
+            "words": [
+              {
+                "w": "And",
+                "t": 0.03,
+                "d": 0.216
+              },
+              {
+                "w": "four",
+                "t": 0.246,
+                "d": 0.255
+              },
+              {
+                "w": "An",
+                "t": 0.855,
+                "d": 0.177
+              },
+              {
+                "w": "old",
+                "t": 1.032,
+                "d": 0.216
+              },
+              {
+                "w": "frayed",
+                "t": 1.425,
+                "d": 0.334
+              },
+              {
+                "w": "brush",
+                "t": 1.759,
+                "d": 0.295
+              },
+              {
+                "w": "Swap",
+                "t": 2.408,
+                "d": 0.255
+              },
+              {
+                "w": "it",
+                "t": 2.663,
+                "d": 0.177
+              },
+              {
+                "w": "out",
+                "t": 2.84,
+                "d": 0.216
+              },
+              {
+                "w": "every",
+                "t": 3.056,
+                "d": 0.295
+              },
+              {
+                "w": "three",
+                "t": 3.351,
+                "d": 0.295
+              },
+              {
+                "w": "months",
+                "t": 3.646,
+                "d": 0.334
+              }
+            ]
+          }
+        },
+        {
+          "kind": "outro",
+          "footage": "39480",
+          "focus": "60% 60%",
+          "kicker": "Save this",
+          "title": "Send it to a fast brusher",
+          "accent": "Send",
+          "vo": "Save this, and send it to someone who brushes in ten seconds flat.",
+          "voice": {
+            "src": "voice/brushing-mistakes/05.wav",
+            "length": 3.7,
+            "words": [
+              {
+                "w": "Save",
+                "t": 0.04,
+                "d": 0.259
+              },
+              {
+                "w": "this",
+                "t": 0.299,
+                "d": 0.259
+              },
+              {
+                "w": "and",
+                "t": 0.736,
+                "d": 0.219
+              },
+              {
+                "w": "send",
+                "t": 0.955,
+                "d": 0.259
+              },
+              {
+                "w": "it",
+                "t": 1.213,
+                "d": 0.179
+              },
+              {
+                "w": "to",
+                "t": 1.392,
+                "d": 0.179
+              },
+              {
+                "w": "someone",
+                "t": 1.571,
+                "d": 0.378
+              },
+              {
+                "w": "who",
+                "t": 1.949,
+                "d": 0.219
+              },
+              {
+                "w": "brushes",
+                "t": 2.168,
+                "d": 0.378
+              },
+              {
+                "w": "in",
+                "t": 2.546,
+                "d": 0.179
+              },
+              {
+                "w": "ten",
+                "t": 2.725,
+                "d": 0.219
+              },
+              {
+                "w": "seconds",
+                "t": 2.944,
+                "d": 0.378
+              },
+              {
+                "w": "flat",
+                "t": 3.321,
+                "d": 0.259
+              }
+            ]
+          }
+        }
+      ],
+      "endVoice": {
+        "src": "voice/brushing-mistakes/06.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    },
+    {
+      "id": "bleeding-gums",
+      "theme": "#ad0068",
+      "music": "audio/music-digital-clouds.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "110",
+          "focus": "50% 50%",
+          "kicker": "Don't ignore it",
+          "title": "Spit pink after brushing?",
+          "accent": "pink",
+          "vo": "Ever spit pink after brushing? Yeah. Don't ignore that.",
+          "voice": {
+            "src": "voice/bleeding-gums/00.wav",
+            "length": 3.531,
+            "words": [
+              {
+                "w": "Ever",
+                "t": 0.05,
+                "d": 0.261
+              },
+              {
+                "w": "spit",
+                "t": 0.311,
+                "d": 0.261
+              },
+              {
+                "w": "pink",
+                "t": 0.572,
+                "d": 0.261
+              },
+              {
+                "w": "after",
+                "t": 0.832,
+                "d": 0.301
+              },
+              {
+                "w": "brushing",
+                "t": 1.133,
+                "d": 0.421
+              },
+              {
+                "w": "Yeah",
+                "t": 1.916,
+                "d": 0.261
+              },
+              {
+                "w": "Don't",
+                "t": 2.537,
+                "d": 0.301
+              },
+              {
+                "w": "ignore",
+                "t": 2.838,
+                "d": 0.341
+              },
+              {
+                "w": "that",
+                "t": 3.179,
+                "d": 0.261
+              }
+            ]
+          }
+        },
+        {
+          "footage": "39480",
+          "focus": "75% 55%",
+          "kicker": "What it means",
+          "title": "Often an early sign",
+          "body": "of gum inflammation, called gingivitis.",
+          "vo": "It's often an early sign of gum inflammation, called gingivitis.",
+          "voice": {
+            "src": "voice/bleeding-gums/01.wav",
+            "length": 3.947,
+            "words": [
+              {
+                "w": "It's",
+                "t": 0.03,
+                "d": 0.303
+              },
+              {
+                "w": "often",
+                "t": 0.333,
+                "d": 0.35
+              },
+              {
+                "w": "an",
+                "t": 0.683,
+                "d": 0.21
+              },
+              {
+                "w": "early",
+                "t": 0.893,
+                "d": 0.35
+              },
+              {
+                "w": "sign",
+                "t": 1.243,
+                "d": 0.303
+              },
+              {
+                "w": "of",
+                "t": 1.547,
+                "d": 0.21
+              },
+              {
+                "w": "gum",
+                "t": 1.757,
+                "d": 0.257
+              },
+              {
+                "w": "inflammation",
+                "t": 2.013,
+                "d": 0.677
+              },
+              {
+                "w": "called",
+                "t": 2.9,
+                "d": 0.397
+              },
+              {
+                "w": "gingivitis",
+                "t": 3.297,
+                "d": 0.583
+              }
+            ]
+          }
+        },
+        {
+          "footage": "36105",
+          "focus": "50% 50%",
+          "kicker": "Step 1",
+          "title": "Keep brushing",
+          "body": "Gently, twice a day. Don't skip the area.",
+          "vo": "Most people stop brushing that spot. Don't. Just keep it gentle, twice a day.",
+          "voice": {
+            "src": "voice/bleeding-gums/02.wav",
+            "length": 5.003,
+            "words": [
+              {
+                "w": "Most",
+                "t": 0.05,
+                "d": 0.268
+              },
+              {
+                "w": "people",
+                "t": 0.318,
+                "d": 0.351
+              },
+              {
+                "w": "stop",
+                "t": 0.669,
+                "d": 0.268
+              },
+              {
+                "w": "brushing",
+                "t": 0.937,
+                "d": 0.433
+              },
+              {
+                "w": "that",
+                "t": 1.371,
+                "d": 0.268
+              },
+              {
+                "w": "spot",
+                "t": 1.639,
+                "d": 0.268
+              },
+              {
+                "w": "Don't",
+                "t": 2.279,
+                "d": 0.31
+              },
+              {
+                "w": "Just",
+                "t": 2.96,
+                "d": 0.268
+              },
+              {
+                "w": "keep",
+                "t": 3.228,
+                "d": 0.268
+              },
+              {
+                "w": "it",
+                "t": 3.497,
+                "d": 0.186
+              },
+              {
+                "w": "gentle",
+                "t": 3.682,
+                "d": 0.351
+              },
+              {
+                "w": "twice",
+                "t": 4.219,
+                "d": 0.31
+              },
+              {
+                "w": "a",
+                "t": 4.529,
+                "d": 0.144
+              },
+              {
+                "w": "day",
+                "t": 4.673,
+                "d": 0.227
+              }
+            ]
+          }
+        },
+        {
+          "footage": "48930",
+          "focus": "40% 50%",
+          "kicker": "Step 2",
+          "title": "Clean between teeth",
+          "body": "Daily, with floss or interdental brushes.",
+          "vo": "Then clean between your teeth every day, with floss or little interdental brushes.",
+          "voice": {
+            "src": "voice/bleeding-gums/03.wav",
+            "length": 4.715,
+            "words": [
+              {
+                "w": "Then",
+                "t": 0.04,
+                "d": 0.285
+              },
+              {
+                "w": "clean",
+                "t": 0.325,
+                "d": 0.329
+              },
+              {
+                "w": "between",
+                "t": 0.653,
+                "d": 0.416
+              },
+              {
+                "w": "your",
+                "t": 1.07,
+                "d": 0.285
+              },
+              {
+                "w": "teeth",
+                "t": 1.354,
+                "d": 0.329
+              },
+              {
+                "w": "every",
+                "t": 1.683,
+                "d": 0.329
+              },
+              {
+                "w": "day",
+                "t": 2.011,
+                "d": 0.241
+              },
+              {
+                "w": "with",
+                "t": 2.45,
+                "d": 0.285
+              },
+              {
+                "w": "floss",
+                "t": 2.734,
+                "d": 0.329
+              },
+              {
+                "w": "or",
+                "t": 3.063,
+                "d": 0.197
+              },
+              {
+                "w": "little",
+                "t": 3.26,
+                "d": 0.372
+              },
+              {
+                "w": "interdental",
+                "t": 3.632,
+                "d": 0.591
+              },
+              {
+                "w": "brushes",
+                "t": 4.224,
+                "d": 0.416
+              }
+            ]
+          }
+        },
+        {
+          "footage": "9027",
+          "focus": "60% 45%",
+          "kicker": "The 2-week rule",
+          "title": "Still bleeding?",
+          "body": "Have your gums checked by a dentist.",
+          "vo": "Still bleeding after two weeks? Get your gums checked by a dentist.",
+          "voice": {
+            "src": "voice/bleeding-gums/04.wav",
+            "length": 3.904,
+            "words": [
+              {
+                "w": "Still",
+                "t": 0.04,
+                "d": 0.304
+              },
+              {
+                "w": "bleeding",
+                "t": 0.344,
+                "d": 0.426
+              },
+              {
+                "w": "after",
+                "t": 0.77,
+                "d": 0.304
+              },
+              {
+                "w": "two",
+                "t": 1.074,
+                "d": 0.223
+              },
+              {
+                "w": "weeks",
+                "t": 1.297,
+                "d": 0.304
+              },
+              {
+                "w": "Get",
+                "t": 1.966,
+                "d": 0.223
+              },
+              {
+                "w": "your",
+                "t": 2.188,
+                "d": 0.263
+              },
+              {
+                "w": "gums",
+                "t": 2.452,
+                "d": 0.263
+              },
+              {
+                "w": "checked",
+                "t": 2.715,
+                "d": 0.385
+              },
+              {
+                "w": "by",
+                "t": 3.101,
+                "d": 0.182
+              },
+              {
+                "w": "a",
+                "t": 3.283,
+                "d": 0.142
+              },
+              {
+                "w": "dentist",
+                "t": 3.425,
+                "d": 0.385
+              }
+            ]
+          }
+        },
+        {
+          "kind": "outro",
+          "footage": "6625",
+          "focus": "50% 60%",
+          "kicker": "Share",
+          "title": "Send this to someone",
+          "accent": "Send",
+          "vo": "Send this to someone who needs to hear it.",
+          "voice": {
+            "src": "voice/bleeding-gums/05.wav",
+            "length": 2.25,
+            "words": [
+              {
+                "w": "Send",
+                "t": 0.05,
+                "d": 0.244
+              },
+              {
+                "w": "this",
+                "t": 0.294,
+                "d": 0.244
+              },
+              {
+                "w": "to",
+                "t": 0.537,
+                "d": 0.169
+              },
+              {
+                "w": "someone",
+                "t": 0.706,
+                "d": 0.356
+              },
+              {
+                "w": "who",
+                "t": 1.062,
+                "d": 0.206
+              },
+              {
+                "w": "needs",
+                "t": 1.268,
+                "d": 0.281
+              },
+              {
+                "w": "to",
+                "t": 1.549,
+                "d": 0.169
+              },
+              {
+                "w": "hear",
+                "t": 1.718,
+                "d": 0.244
+              },
+              {
+                "w": "it",
+                "t": 1.961,
+                "d": 0.169
+              }
+            ]
+          }
+        }
+      ],
+      "endVoice": {
+        "src": "voice/bleeding-gums/06.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    },
+    {
+      "id": "knocked-out-tooth",
+      "theme": "#059dc0",
+      "music": "audio/music-running-out-of-time.mp3",
+      "timer": true,
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "39480",
+          "focus": "62% 60%",
+          "kicker": "Dental first aid",
+          "title": "Tooth knocked out?",
+          "accent": "out",
+          "vo": "If a tooth gets knocked out, the clock starts now. Here's exactly what to do.",
+          "voice": {
+            "src": "voice/knocked-out-tooth/00.wav",
+            "length": 4.565,
+            "words": [
+              {
+                "w": "If",
+                "t": 0.04,
+                "d": 0.18
+              },
+              {
+                "w": "a",
+                "t": 0.22,
+                "d": 0.14
+              },
+              {
+                "w": "tooth",
+                "t": 0.359,
+                "d": 0.299
+              },
+              {
+                "w": "gets",
+                "t": 0.659,
+                "d": 0.259
+              },
+              {
+                "w": "knocked",
+                "t": 0.918,
+                "d": 0.379
+              },
+              {
+                "w": "out",
+                "t": 1.297,
+                "d": 0.22
+              },
+              {
+                "w": "the",
+                "t": 1.696,
+                "d": 0.22
+              },
+              {
+                "w": "clock",
+                "t": 1.916,
+                "d": 0.299
+              },
+              {
+                "w": "starts",
+                "t": 2.215,
+                "d": 0.339
+              },
+              {
+                "w": "now",
+                "t": 2.554,
+                "d": 0.22
+              },
+              {
+                "w": "Here's",
+                "t": 3.133,
+                "d": 0.339
+              },
+              {
+                "w": "exactly",
+                "t": 3.472,
+                "d": 0.379
+              },
+              {
+                "w": "what",
+                "t": 3.851,
+                "d": 0.259
+              },
+              {
+                "w": "to",
+                "t": 4.111,
+                "d": 0.18
+              },
+              {
+                "w": "do",
+                "t": 4.29,
+                "d": 0.18
+              }
+            ]
+          }
+        },
+        {
+          "footage": "39480",
+          "focus": "75% 55%",
+          "kicker": "Step 1",
+          "title": "Hold it by the crown",
+          "body": "The white part. Never touch the root.",
+          "vo": "Pick it up by the crown, the white part. Never touch the root.",
+          "voice": {
+            "src": "voice/knocked-out-tooth/01.wav",
+            "length": 3.435,
+            "words": [
+              {
+                "w": "Pick",
+                "t": 0.04,
+                "d": 0.231
+              },
+              {
+                "w": "it",
+                "t": 0.271,
+                "d": 0.16
+              },
+              {
+                "w": "up",
+                "t": 0.432,
+                "d": 0.16
+              },
+              {
+                "w": "by",
+                "t": 0.592,
+                "d": 0.16
+              },
+              {
+                "w": "the",
+                "t": 0.752,
+                "d": 0.196
+              },
+              {
+                "w": "crown",
+                "t": 0.948,
+                "d": 0.267
+              },
+              {
+                "w": "the",
+                "t": 1.375,
+                "d": 0.196
+              },
+              {
+                "w": "white",
+                "t": 1.57,
+                "d": 0.267
+              },
+              {
+                "w": "part",
+                "t": 1.837,
+                "d": 0.231
+              },
+              {
+                "w": "Never",
+                "t": 2.389,
+                "d": 0.267
+              },
+              {
+                "w": "touch",
+                "t": 2.656,
+                "d": 0.267
+              },
+              {
+                "w": "the",
+                "t": 2.923,
+                "d": 0.196
+              },
+              {
+                "w": "root",
+                "t": 3.119,
+                "d": 0.231
+              }
+            ]
+          }
+        },
+        {
+          "footage": "8425",
+          "focus": "50% 60%",
+          "kicker": "Step 2",
+          "title": "Rinse briefly if dirty",
+          "body": "Milk or clean water. Don't scrub.",
+          "vo": "If it's dirty, rinse it quickly in milk or clean water. No scrubbing.",
+          "voice": {
+            "src": "voice/knocked-out-tooth/02.wav",
+            "length": 4.18,
+            "words": [
+              {
+                "w": "If",
+                "t": 0.04,
+                "d": 0.181
+              },
+              {
+                "w": "it's",
+                "t": 0.221,
+                "d": 0.261
+              },
+              {
+                "w": "dirty",
+                "t": 0.482,
+                "d": 0.302
+              },
+              {
+                "w": "rinse",
+                "t": 0.965,
+                "d": 0.302
+              },
+              {
+                "w": "it",
+                "t": 1.266,
+                "d": 0.181
+              },
+              {
+                "w": "quickly",
+                "t": 1.447,
+                "d": 0.382
+              },
+              {
+                "w": "in",
+                "t": 1.829,
+                "d": 0.181
+              },
+              {
+                "w": "milk",
+                "t": 2.01,
+                "d": 0.261
+              },
+              {
+                "w": "or",
+                "t": 2.271,
+                "d": 0.181
+              },
+              {
+                "w": "clean",
+                "t": 2.452,
+                "d": 0.302
+              },
+              {
+                "w": "water",
+                "t": 2.754,
+                "d": 0.302
+              },
+              {
+                "w": "No",
+                "t": 3.417,
+                "d": 0.181
+              },
+              {
+                "w": "scrubbing",
+                "t": 3.598,
+                "d": 0.462
+              }
+            ]
+          }
+        },
+        {
+          "footage": "20031",
+          "focus": "50% 50%",
+          "kicker": "Step 3",
+          "title": "Put it back, or keep it in milk",
+          "body": "Don't let it dry out.",
+          "vo": "Then gently put it back in place, or keep it in a cup of milk.",
+          "voice": {
+            "src": "voice/knocked-out-tooth/03.wav",
+            "length": 3.489,
+            "words": [
+              {
+                "w": "Then",
+                "t": 0.05,
+                "d": 0.245
+              },
+              {
+                "w": "gently",
+                "t": 0.295,
+                "d": 0.321
+              },
+              {
+                "w": "put",
+                "t": 0.616,
+                "d": 0.208
+              },
+              {
+                "w": "it",
+                "t": 0.823,
+                "d": 0.17
+              },
+              {
+                "w": "back",
+                "t": 0.993,
+                "d": 0.245
+              },
+              {
+                "w": "in",
+                "t": 1.238,
+                "d": 0.17
+              },
+              {
+                "w": "place",
+                "t": 1.408,
+                "d": 0.283
+              },
+              {
+                "w": "or",
+                "t": 1.861,
+                "d": 0.17
+              },
+              {
+                "w": "keep",
+                "t": 2.031,
+                "d": 0.245
+              },
+              {
+                "w": "it",
+                "t": 2.276,
+                "d": 0.17
+              },
+              {
+                "w": "in",
+                "t": 2.446,
+                "d": 0.17
+              },
+              {
+                "w": "a",
+                "t": 2.615,
+                "d": 0.132
+              },
+              {
+                "w": "cup",
+                "t": 2.748,
+                "d": 0.208
+              },
+              {
+                "w": "of",
+                "t": 2.955,
+                "d": 0.17
+              },
+              {
+                "w": "milk",
+                "t": 3.125,
+                "d": 0.245
+              }
+            ]
+          }
+        },
+        {
+          "footage": "9027",
+          "focus": "35% 50%",
+          "kicker": "Step 4",
+          "title": "See a dentist fast",
+          "body": "Ideally within the hour.",
+          "vo": "And see a dentist fast. Ideally within the hour.",
+          "voice": {
+            "src": "voice/knocked-out-tooth/04.wav",
+            "length": 2.987,
+            "words": [
+              {
+                "w": "And",
+                "t": 0.03,
+                "d": 0.226
+              },
+              {
+                "w": "see",
+                "t": 0.256,
+                "d": 0.226
+              },
+              {
+                "w": "a",
+                "t": 0.481,
+                "d": 0.144
+              },
+              {
+                "w": "dentist",
+                "t": 0.625,
+                "d": 0.39
+              },
+              {
+                "w": "fast",
+                "t": 1.014,
+                "d": 0.267
+              },
+              {
+                "w": "Ideally",
+                "t": 1.65,
+                "d": 0.39
+              },
+              {
+                "w": "within",
+                "t": 2.039,
+                "d": 0.349
+              },
+              {
+                "w": "the",
+                "t": 2.388,
+                "d": 0.226
+              },
+              {
+                "w": "hour",
+                "t": 2.613,
+                "d": 0.267
+              }
+            ]
+          }
+        },
+        {
+          "footage": "48137",
+          "focus": "40% 40%",
+          "kicker": "Important",
+          "title": "Baby teeth: don't put back",
+          "body": "Keep the child calm and see a dentist.",
+          "vo": "One exception. Never put a baby tooth back in. Keep the child calm, and see a dentist.",
+          "voice": {
+            "src": "voice/knocked-out-tooth/05.wav",
+            "length": 5.653,
+            "words": [
+              {
+                "w": "One",
+                "t": 0.05,
+                "d": 0.231
+              },
+              {
+                "w": "exception",
+                "t": 0.281,
+                "d": 0.484
+              },
+              {
+                "w": "Never",
+                "t": 1.144,
+                "d": 0.315
+              },
+              {
+                "w": "put",
+                "t": 1.459,
+                "d": 0.231
+              },
+              {
+                "w": "a",
+                "t": 1.69,
+                "d": 0.147
+              },
+              {
+                "w": "baby",
+                "t": 1.838,
+                "d": 0.273
+              },
+              {
+                "w": "tooth",
+                "t": 2.111,
+                "d": 0.315
+              },
+              {
+                "w": "back",
+                "t": 2.426,
+                "d": 0.273
+              },
+              {
+                "w": "in",
+                "t": 2.7,
+                "d": 0.189
+              },
+              {
+                "w": "Keep",
+                "t": 3.268,
+                "d": 0.273
+              },
+              {
+                "w": "the",
+                "t": 3.541,
+                "d": 0.231
+              },
+              {
+                "w": "child",
+                "t": 3.772,
+                "d": 0.315
+              },
+              {
+                "w": "calm",
+                "t": 4.088,
+                "d": 0.273
+              },
+              {
+                "w": "and",
+                "t": 4.551,
+                "d": 0.231
+              },
+              {
+                "w": "see",
+                "t": 4.782,
+                "d": 0.231
+              },
+              {
+                "w": "a",
+                "t": 5.013,
+                "d": 0.147
+              },
+              {
+                "w": "dentist",
+                "t": 5.16,
+                "d": 0.4
+              }
+            ]
+          }
+        },
+        {
+          "kind": "outro",
+          "footage": "8425",
+          "focus": "50% 35%",
+          "kicker": "Save this",
+          "title": "You might need it one day",
+          "accent": "need",
+          "vo": "Save this. Seriously, you might need it one day.",
+          "voice": {
+            "src": "voice/knocked-out-tooth/06.wav",
+            "length": 2.84,
+            "words": [
+              {
+                "w": "Save",
+                "t": 0.05,
+                "d": 0.238
+              },
+              {
+                "w": "this",
+                "t": 0.288,
+                "d": 0.238
+              },
+              {
+                "w": "Seriously",
+                "t": 0.855,
+                "d": 0.421
+              },
+              {
+                "w": "you",
+                "t": 1.44,
+                "d": 0.201
+              },
+              {
+                "w": "might",
+                "t": 1.641,
+                "d": 0.274
+              },
+              {
+                "w": "need",
+                "t": 1.915,
+                "d": 0.238
+              },
+              {
+                "w": "it",
+                "t": 2.153,
+                "d": 0.165
+              },
+              {
+                "w": "one",
+                "t": 2.318,
+                "d": 0.201
+              },
+              {
+                "w": "day",
+                "t": 2.519,
+                "d": 0.201
+              }
+            ]
+          }
+        }
+      ],
+      "endVoice": {
+        "src": "voice/knocked-out-tooth/07.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    }
+  ],
+  "endCard": {
+    "clinics": ["Duler, Mapusa", "Candolim"],
+    "region": "Goa",
+    "phone": "+91 96570 61122",
+    "website": "expressionsdentalclinic.com",
+    "disclaimer": "General information, not medical advice. AI-generated video and voice.",
+    "vo": "Expressions Dental Clinic. Mapusa and Candolim, Goa."
+  }
+}

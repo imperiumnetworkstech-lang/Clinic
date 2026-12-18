@@ -1,0 +1,198 @@
+{
+  "_note": "Educational dental-health reels. Status: needs-doctor-review. Every frame carries an 'AI-generated' mark and the voice is AI-generated (NMC public notice R-13014/01/2024-Ethics, para 7.2). No claims, offers, prices, testimonials, patient images or calls to book. Footage: Mixkit free stock video (no patients in a dental chair).",
+  "voice": {
+    "engine": "kokoro",
+    "name": "af_heart",
+    "speed": 0.94
+  },
+  "reels": [
+    {
+      "id": "brushing-mistakes",
+      "theme": "#d2027f",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "6625",
+          "focus": "50% 60%",
+          "kicker": "Quick check",
+          "title": "Brushing wrong for years?",
+          "accent": "wrong",
+          "vo": "Okay, quick question. You've brushed your teeth thousands of times. But are you actually doing it right?"
+        },
+        {
+          "footage": "36105",
+          "focus": "50% 50%",
+          "kicker": "Mistake 1",
+          "title": "Rushing it",
+          "body": "Give it a full 2 minutes, morning and night.",
+          "vo": "Mistake number one. Rushing it. Give it a full two minutes, morning and night."
+        },
+        {
+          "footage": "48137",
+          "focus": "40% 40%",
+          "kicker": "Mistake 2",
+          "title": "Scrubbing hard",
+          "body": "Small, gentle circles at the gum line.",
+          "vo": "Two. Scrubbing too hard. Use small, gentle circles at the gum line instead."
+        },
+        {
+          "footage": "48930",
+          "focus": "50% 50%",
+          "kicker": "Mistake 3",
+          "title": "Too much paste",
+          "body": "A pea-sized amount of fluoride toothpaste.",
+          "vo": "Three. Way too much paste. A pea-sized bit of fluoride toothpaste is plenty."
+        },
+        {
+          "footage": "6625",
+          "focus": "35% 65%",
+          "kicker": "Mistake 4",
+          "title": "An old, frayed brush",
+          "body": "Swap it every 3 months.",
+          "vo": "And four. An old, frayed brush. Swap it out every three months."
+        },
+        {
+          "kind": "outro",
+          "footage": "39480",
+          "focus": "60% 60%",
+          "kicker": "Save this",
+          "title": "Send it to a fast brusher",
+          "accent": "Send",
+          "vo": "Save this, and send it to someone who brushes in ten seconds flat."
+        }
+      ]
+    },
+    {
+      "id": "bleeding-gums",
+      "theme": "#ad0068",
+      "music": "audio/music-digital-clouds.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "110",
+          "focus": "50% 50%",
+          "kicker": "Don't ignore it",
+          "title": "Spit pink after brushing?",
+          "accent": "pink",
+          "vo": "Ever spit pink after brushing? Yeah. Don't ignore that."
+        },
+        {
+          "footage": "39480",
+          "focus": "75% 55%",
+          "kicker": "What it means",
+          "title": "Often an early sign",
+          "body": "of gum inflammation, called gingivitis.",
+          "vo": "It's often an early sign of gum inflammation, called gingivitis."
+        },
+        {
+          "footage": "36105",
+          "focus": "50% 50%",
+          "kicker": "Step 1",
+          "title": "Keep brushing",
+          "body": "Gently, twice a day. Don't skip the area.",
+          "vo": "Most people stop brushing that spot. Don't. Just keep it gentle, twice a day."
+        },
+        {
+          "footage": "48930",
+          "focus": "40% 50%",
+          "kicker": "Step 2",
+          "title": "Clean between teeth",
+          "body": "Daily, with floss or interdental brushes.",
+          "vo": "Then clean between your teeth every day, with floss or little interdental brushes."
+        },
+        {
+          "footage": "9027",
+          "focus": "60% 45%",
+          "kicker": "The 2-week rule",
+          "title": "Still bleeding?",
+          "body": "Have your gums checked by a dentist.",
+          "vo": "Still bleeding after two weeks? Get your gums checked by a dentist."
+        },
+        {
+          "kind": "outro",
+          "footage": "6625",
+          "focus": "50% 60%",
+          "kicker": "Share",
+          "title": "Send this to someone",
+          "accent": "Send",
+          "vo": "Send this to someone who needs to hear it."
+        }
+      ]
+    },
+    {
+      "id": "knocked-out-tooth",
+      "theme": "#059dc0",
+      "music": "audio/music-running-out-of-time.mp3",
+      "timer": true,
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "39480",
+          "focus": "62% 60%",
+          "kicker": "Dental first aid",
+          "title": "Tooth knocked out?",
+          "accent": "out",
+          "vo": "If a tooth gets knocked out, the clock starts now. Here's exactly what to do."
+        },
+        {
+          "footage": "39480",
+          "focus": "75% 55%",
+          "kicker": "Step 1",
+          "title": "Hold it by the crown",
+          "body": "The white part. Never touch the root.",
+          "vo": "Pick it up by the crown, the white part. Never touch the root."
+        },
+        {
+          "footage": "8425",
+          "focus": "50% 60%",
+          "kicker": "Step 2",
+          "title": "Rinse briefly if dirty",
+          "body": "Milk or clean water. Don't scrub.",
+          "vo": "If it's dirty, rinse it quickly in milk or clean water. No scrubbing."
+        },
+        {
+          "footage": "20031",
+          "focus": "50% 50%",
+          "kicker": "Step 3",
+          "title": "Put it back, or keep it in milk",
+          "body": "Don't let it dry out.",
+          "vo": "Then gently put it back in place, or keep it in a cup of milk."
+        },
+        {
+          "footage": "9027",
+          "focus": "35% 50%",
+          "kicker": "Step 4",
+          "title": "See a dentist fast",
+          "body": "Ideally within the hour.",
+          "vo": "And see a dentist fast. Ideally within the hour."
+        },
+        {
+          "footage": "48137",
+          "focus": "40% 40%",
+          "kicker": "Important",
+          "title": "Baby teeth: don't put back",
+          "body": "Keep the child calm and see a dentist.",
+          "vo": "One exception. Never put a baby tooth back in. Keep the child calm, and see a dentist."
+        },
+        {
+          "kind": "outro",
+          "footage": "8425",
+          "focus": "50% 35%",
+          "kicker": "Save this",
+          "title": "You might need it one day",
+          "accent": "need",
+          "vo": "Save this. Seriously, you might need it one day."
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "clinics": ["Duler, Mapusa", "Candolim"],
+    "region": "Goa",
+    "phone": "+91 96570 61122",
+    "website": "expressionsdentalclinic.com",
+    "disclaimer": "General information, not medical advice. AI-generated video and voice.",
+    "vo": "Expressions Dental Clinic. Mapusa and Candolim, Goa."
+  }
+}

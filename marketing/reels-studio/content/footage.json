@@ -1,0 +1,185 @@
+{
+  "_note": "Treatment footage, matched to what each voice line says. All free to use: Pexels licence (pexels.com/license) and Pixabay content licence (pixabay.com/service/license-summary). 'cover' fills the 9:16 frame; 'band' keeps a landscape shot whole in a framed band above the captions. Run: python scripts/footage.py",
+  "videos": [
+    {
+      "id": "4014",
+      "src": "https://cdn.pixabay.com/video/2016/07/26/4014-176369901_large.mp4",
+      "fit": "band",
+      "what": "3D animation: implant post placed, crown fitted (Pixabay)"
+    },
+    {
+      "id": "4018",
+      "src": "https://cdn.pixabay.com/video/2016/07/26/4018-176369913_large.mp4",
+      "fit": "band",
+      "what": "3D animation: dental bridge on neighbouring teeth (Pixabay)"
+    },
+    {
+      "id": "8724231",
+      "src": "https://videos.pexels.com/video-files/8724231/8724231-hd_2048_1080_25fps.mp4",
+      "fit": "band",
+      "what": "Smile with gaps and uneven teeth"
+    },
+    {
+      "id": "6631153",
+      "src": "https://videos.pexels.com/video-files/6631153/6631153-hd_2048_1080_25fps.mp4",
+      "fit": "band",
+      "what": "Partial denture on a table"
+    },
+    {
+      "id": "8413547",
+      "src": "https://videos.pexels.com/video-files/8413547/8413547-hd_1920_1080_25fps.mp4",
+      "fit": "band",
+      "what": "3D jaw scan on screen"
+    },
+    {
+      "id": "6502008",
+      "src": "https://videos.pexels.com/video-files/6502008/6502008-hd_2048_1080_25fps.mp4",
+      "fit": "band",
+      "what": "Dental X-ray and 3D scan on a monitor"
+    },
+    {
+      "id": "5889027",
+      "src": "https://videos.pexels.com/video-files/5889027/5889027-hd_1920_1080_30fps.mp4",
+      "fit": "band",
+      "what": "Gloved hands holding dental veneers"
+    },
+    {
+      "id": "5889018",
+      "src": "https://videos.pexels.com/video-files/5889018/5889018-hd_1920_1080_30fps.mp4",
+      "fit": "band",
+      "what": "Checking teeth in a hand mirror"
+    },
+    {
+      "id": "6630295",
+      "src": "https://videos.pexels.com/video-files/6630295/6630295-hd_2048_1080_25fps.mp4",
+      "fit": "band",
+      "what": "Shade guide held against a smile"
+    },
+    {
+      "id": "6967714",
+      "src": "https://videos.pexels.com/video-files/6967714/6967714-uhd_3840_2160_25fps.mp4",
+      "fit": "cover",
+      "focusX": 0.5,
+      "what": "Smile with metal braces"
+    },
+    {
+      "id": "15895643",
+      "src": "https://videos.pexels.com/video-files/15895643/15895643-uhd_3840_2160_25fps.mp4",
+      "fit": "cover",
+      "focusX": 0.5,
+      "what": "Woman smiling, pointing at her teeth"
+    },
+    {
+      "id": "7297817",
+      "src": "https://videos.pexels.com/video-files/7297817/7297817-uhd_3840_2160_30fps.mp4",
+      "fit": "cover",
+      "focusX": 0.55,
+      "what": "Close-up smile"
+    },
+    {
+      "id": "9709780",
+      "src": "https://videos.pexels.com/video-files/9709780/9709780-uhd_3840_2160_25fps.mp4",
+      "fit": "cover",
+      "focusX": 0.5,
+      "what": "Close-up of a man smiling"
+    },
+    {
+      "id": "33590028",
+      "src": "https://videos.pexels.com/video-files/33590028/14278699_1080_1920_30fps.mp4",
+      "fit": "cover",
+      "what": "Dental X-ray on a clinic monitor"
+    },
+    {
+      "id": "6763399",
+      "src": "https://videos.pexels.com/video-files/6763399/6763399-hd_1080_1920_25fps.mp4",
+      "fit": "cover",
+      "what": "Veneers being placed"
+    },
+    {
+      "id": "9786456",
+      "src": "https://videos.pexels.com/video-files/9786456/9786456-hd_1080_1920_25fps.mp4",
+      "fit": "cover",
+      "what": "Woman brushing her teeth"
+    },
+    {
+      "id": "30365278",
+      "src": "https://videos.pexels.com/video-files/30365278/13014547_1080_1920_60fps.mp4",
+      "fit": "cover",
+      "what": "Intraoral digital scan"
+    },
+    {
+      "id": "19389080",
+      "src": "https://videos.pexels.com/video-files/19389080/19389080-hd_1080_1920_60fps.mp4",
+      "fit": "cover",
+      "what": "Coffee being poured"
+    },
+    {
+      "id": "33337555",
+      "src": "https://videos.pexels.com/video-files/33337555/14195543_1080_1920_30fps.mp4",
+      "fit": "cover",
+      "what": "Professional whitening light"
+    },
+    {
+      "id": "6630291",
+      "src": "https://videos.pexels.com/video-files/6630291/6630291-hd_1080_2048_25fps.mp4",
+      "fit": "cover",
+      "what": "Teeth shade guide"
+    },
+    {
+      "id": "10568206",
+      "src": "https://videos.pexels.com/video-files/10568206/10568206-hd_1080_2048_25fps.mp4",
+      "fit": "cover",
+      "what": "Tea cup on a table"
+    },
+    {
+      "id": "7803490",
+      "src": "https://videos.pexels.com/video-files/7803490/7803490-hd_1080_1920_30fps.mp4",
+      "fit": "cover",
+      "what": "Shade palette held up during a check-up"
+    }
+  ],
+  "photos": [
+    {
+      "id": "33800640",
+      "fit": "cover",
+      "focusX": 0.5,
+      "what": "Full-arch implant-supported teeth models"
+    },
+    {
+      "id": "6627599",
+      "fit": "cover",
+      "focusX": 0.55,
+      "what": "Close-up of veneer shells"
+    },
+    {
+      "id": "39842774",
+      "fit": "cover",
+      "focusX": 0.5,
+      "what": "Close-up of natural, slightly yellow teeth"
+    },
+    {
+      "id": "13207280",
+      "fit": "band",
+      "focusX": 0.5,
+      "what": "Clear aligner beside a teeth model and an Invisalign box",
+      "focusY": 0.78
+    },
+    {
+      "id": "28407748",
+      "fit": "band",
+      "what": "Two clear aligners in open hands"
+    },
+    {
+      "id": "28470229",
+      "fit": "cover",
+      "focusX": 0.4,
+      "what": "Woman holding a clear aligner"
+    },
+    {
+      "id": "10896051",
+      "fit": "cover",
+      "focusX": 0.5,
+      "what": "Gloved hands holding a clear aligner"
+    }
+  ]
+}

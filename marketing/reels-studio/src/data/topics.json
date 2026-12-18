@@ -1,0 +1,3484 @@
+{
+  "reels": [
+    {
+      "id": "dental-implants",
+      "layout": "full",
+      "theme": "#059dc0",
+      "music": "audio/music-digital-clouds.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "n/4014",
+          "kicker": "Tooth replacement",
+          "title": "Missing a tooth?",
+          "accent": "Missing",
+          "vo": "Missing a tooth? Here's how a dental implant replaces it, from the root up.",
+          "voice": {
+            "src": "voice/dental-implants/00.wav",
+            "length": 4.203,
+            "words": [
+              {
+                "w": "Missing",
+                "t": 0.05,
+                "d": 0.359
+              },
+              {
+                "w": "a",
+                "t": 0.409,
+                "d": 0.132
+              },
+              {
+                "w": "tooth",
+                "t": 0.541,
+                "d": 0.283
+              },
+              {
+                "w": "Here's",
+                "t": 1.164,
+                "d": 0.321
+              },
+              {
+                "w": "how",
+                "t": 1.485,
+                "d": 0.208
+              },
+              {
+                "w": "a",
+                "t": 1.693,
+                "d": 0.132
+              },
+              {
+                "w": "dental",
+                "t": 1.825,
+                "d": 0.321
+              },
+              {
+                "w": "implant",
+                "t": 2.146,
+                "d": 0.359
+              },
+              {
+                "w": "replaces",
+                "t": 2.505,
+                "d": 0.397
+              },
+              {
+                "w": "it",
+                "t": 2.901,
+                "d": 0.17
+              },
+              {
+                "w": "from",
+                "t": 3.241,
+                "d": 0.245
+              },
+              {
+                "w": "the",
+                "t": 3.487,
+                "d": 0.208
+              },
+              {
+                "w": "root",
+                "t": 3.695,
+                "d": 0.245
+              },
+              {
+                "w": "up",
+                "t": 3.94,
+                "d": 0.17
+              }
+            ]
+          },
+          "start": 0,
+          "rate": 0.35,
+          "fit": "band"
+        },
+        {
+          "footage": "n/4014",
+          "kicker": "What it is",
+          "title": "A new root for your tooth",
+          "body": "A small titanium post placed in the jawbone.",
+          "vo": "An implant is a small titanium post, placed in the jawbone, where the tooth's root used to be.",
+          "voice": {
+            "src": "voice/dental-implants/01.wav",
+            "length": 5.952,
+            "words": [
+              {
+                "w": "An",
+                "t": 0.03,
+                "d": 0.205
+              },
+              {
+                "w": "implant",
+                "t": 0.235,
+                "d": 0.432
+              },
+              {
+                "w": "is",
+                "t": 0.667,
+                "d": 0.205
+              },
+              {
+                "w": "a",
+                "t": 0.871,
+                "d": 0.159
+              },
+              {
+                "w": "small",
+                "t": 1.03,
+                "d": 0.341
+              },
+              {
+                "w": "titanium",
+                "t": 1.371,
+                "d": 0.477
+              },
+              {
+                "w": "post",
+                "t": 1.849,
+                "d": 0.296
+              },
+              {
+                "w": "placed",
+                "t": 2.349,
+                "d": 0.386
+              },
+              {
+                "w": "in",
+                "t": 2.735,
+                "d": 0.205
+              },
+              {
+                "w": "the",
+                "t": 2.94,
+                "d": 0.25
+              },
+              {
+                "w": "jawbone",
+                "t": 3.19,
+                "d": 0.432
+              },
+              {
+                "w": "where",
+                "t": 3.827,
+                "d": 0.341
+              },
+              {
+                "w": "the",
+                "t": 4.168,
+                "d": 0.25
+              },
+              {
+                "w": "tooth's",
+                "t": 4.418,
+                "d": 0.432
+              },
+              {
+                "w": "root",
+                "t": 4.85,
+                "d": 0.296
+              },
+              {
+                "w": "used",
+                "t": 5.145,
+                "d": 0.296
+              },
+              {
+                "w": "to",
+                "t": 5.441,
+                "d": 0.205
+              },
+              {
+                "w": "be",
+                "t": 5.645,
+                "d": 0.205
+              }
+            ]
+          },
+          "start": 1.5,
+          "rate": 1.0,
+          "fit": "band"
+        },
+        {
+          "footage": "n/4014",
+          "kicker": "How it works",
+          "title": "It heals into the bone",
+          "body": "Healing usually takes a few months.",
+          "vo": "Over the next few months, the bone heals around it, so it becomes a stable base.",
+          "voice": {
+            "src": "voice/dental-implants/02.wav",
+            "length": 4.544,
+            "words": [
+              {
+                "w": "Over",
+                "t": 0.03,
+                "d": 0.26
+              },
+              {
+                "w": "the",
+                "t": 0.29,
+                "d": 0.22
+              },
+              {
+                "w": "next",
+                "t": 0.51,
+                "d": 0.26
+              },
+              {
+                "w": "few",
+                "t": 0.77,
+                "d": 0.22
+              },
+              {
+                "w": "months",
+                "t": 0.99,
+                "d": 0.34
+              },
+              {
+                "w": "the",
+                "t": 1.51,
+                "d": 0.22
+              },
+              {
+                "w": "bone",
+                "t": 1.73,
+                "d": 0.26
+              },
+              {
+                "w": "heals",
+                "t": 1.99,
+                "d": 0.3
+              },
+              {
+                "w": "around",
+                "t": 2.29,
+                "d": 0.34
+              },
+              {
+                "w": "it",
+                "t": 2.63,
+                "d": 0.18
+              },
+              {
+                "w": "so",
+                "t": 2.99,
+                "d": 0.18
+              },
+              {
+                "w": "it",
+                "t": 3.17,
+                "d": 0.18
+              },
+              {
+                "w": "becomes",
+                "t": 3.35,
+                "d": 0.38
+              },
+              {
+                "w": "a",
+                "t": 3.73,
+                "d": 0.14
+              },
+              {
+                "w": "stable",
+                "t": 3.87,
+                "d": 0.34
+              },
+              {
+                "w": "base",
+                "t": 4.21,
+                "d": 0.26
+              }
+            ]
+          },
+          "start": 7,
+          "rate": 0.4,
+          "fit": "band"
+        },
+        {
+          "footage": "n/4014",
+          "kicker": "The final step",
+          "title": "A crown on top",
+          "body": "Shaded to match your other teeth.",
+          "vo": "Then a crown is fixed on top, shaded to match your other teeth.",
+          "voice": {
+            "src": "voice/dental-implants/03.wav",
+            "length": 3.5,
+            "words": [
+              {
+                "w": "Then",
+                "t": 0.04,
+                "d": 0.252
+              },
+              {
+                "w": "a",
+                "t": 0.292,
+                "d": 0.136
+              },
+              {
+                "w": "crown",
+                "t": 0.428,
+                "d": 0.291
+              },
+              {
+                "w": "is",
+                "t": 0.72,
+                "d": 0.175
+              },
+              {
+                "w": "fixed",
+                "t": 0.894,
+                "d": 0.291
+              },
+              {
+                "w": "on",
+                "t": 1.186,
+                "d": 0.175
+              },
+              {
+                "w": "top",
+                "t": 1.36,
+                "d": 0.214
+              },
+              {
+                "w": "shaded",
+                "t": 1.749,
+                "d": 0.33
+              },
+              {
+                "w": "to",
+                "t": 2.079,
+                "d": 0.175
+              },
+              {
+                "w": "match",
+                "t": 2.254,
+                "d": 0.291
+              },
+              {
+                "w": "your",
+                "t": 2.545,
+                "d": 0.252
+              },
+              {
+                "w": "other",
+                "t": 2.797,
+                "d": 0.291
+              },
+              {
+                "w": "teeth",
+                "t": 3.089,
+                "d": 0.291
+              }
+            ]
+          },
+          "start": 9,
+          "rate": 0.6,
+          "fit": "band"
+        },
+        {
+          "footage": "n/4018",
+          "kicker": "Good to know",
+          "title": "Neighbouring teeth stay untouched",
+          "body": "Care for it like a natural tooth.",
+          "vo": "Unlike a bridge, it doesn't need support from the teeth next to it. And you care for it just like a natural tooth.",
+          "voice": {
+            "src": "voice/dental-implants/04.wav",
+            "length": 6.45,
+            "words": [
+              {
+                "w": "Unlike",
+                "t": 0.03,
+                "d": 0.335
+              },
+              {
+                "w": "a",
+                "t": 0.365,
+                "d": 0.138
+              },
+              {
+                "w": "bridge",
+                "t": 0.503,
+                "d": 0.335
+              },
+              {
+                "w": "it",
+                "t": 1.014,
+                "d": 0.177
+              },
+              {
+                "w": "doesn't",
+                "t": 1.192,
+                "d": 0.374
+              },
+              {
+                "w": "need",
+                "t": 1.566,
+                "d": 0.256
+              },
+              {
+                "w": "support",
+                "t": 1.822,
+                "d": 0.374
+              },
+              {
+                "w": "from",
+                "t": 2.196,
+                "d": 0.256
+              },
+              {
+                "w": "the",
+                "t": 2.452,
+                "d": 0.217
+              },
+              {
+                "w": "teeth",
+                "t": 2.668,
+                "d": 0.295
+              },
+              {
+                "w": "next",
+                "t": 2.963,
+                "d": 0.256
+              },
+              {
+                "w": "to",
+                "t": 3.219,
+                "d": 0.177
+              },
+              {
+                "w": "it",
+                "t": 3.397,
+                "d": 0.177
+              },
+              {
+                "w": "And",
+                "t": 3.928,
+                "d": 0.217
+              },
+              {
+                "w": "you",
+                "t": 4.145,
+                "d": 0.217
+              },
+              {
+                "w": "care",
+                "t": 4.361,
+                "d": 0.256
+              },
+              {
+                "w": "for",
+                "t": 4.617,
+                "d": 0.217
+              },
+              {
+                "w": "it",
+                "t": 4.834,
+                "d": 0.177
+              },
+              {
+                "w": "just",
+                "t": 5.011,
+                "d": 0.256
+              },
+              {
+                "w": "like",
+                "t": 5.267,
+                "d": 0.256
+              },
+              {
+                "w": "a",
+                "t": 5.523,
+                "d": 0.138
+              },
+              {
+                "w": "natural",
+                "t": 5.661,
+                "d": 0.374
+              },
+              {
+                "w": "tooth",
+                "t": 6.035,
+                "d": 0.295
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "kind": "outro",
+          "footage": "n/33590028",
+          "kicker": "Is it right for you?",
+          "title": "It starts with a check-up",
+          "accent": "check-up",
+          "vo": "Whether an implant suits you depends on your bone and gum health. Your dentist can check that with an exam and X-rays.",
+          "voice": {
+            "src": "voice/dental-implants/05.wav",
+            "length": 7.275,
+            "words": [
+              {
+                "w": "Whether",
+                "t": 0.05,
+                "d": 0.431
+              },
+              {
+                "w": "an",
+                "t": 0.481,
+                "d": 0.204
+              },
+              {
+                "w": "implant",
+                "t": 0.684,
+                "d": 0.431
+              },
+              {
+                "w": "suits",
+                "t": 1.115,
+                "d": 0.34
+              },
+              {
+                "w": "you",
+                "t": 1.455,
+                "d": 0.249
+              },
+              {
+                "w": "depends",
+                "t": 1.704,
+                "d": 0.431
+              },
+              {
+                "w": "on",
+                "t": 2.135,
+                "d": 0.204
+              },
+              {
+                "w": "your",
+                "t": 2.338,
+                "d": 0.295
+              },
+              {
+                "w": "bone",
+                "t": 2.633,
+                "d": 0.295
+              },
+              {
+                "w": "and",
+                "t": 2.928,
+                "d": 0.249
+              },
+              {
+                "w": "gum",
+                "t": 3.177,
+                "d": 0.249
+              },
+              {
+                "w": "health",
+                "t": 3.426,
+                "d": 0.385
+              },
+              {
+                "w": "Your",
+                "t": 4.219,
+                "d": 0.295
+              },
+              {
+                "w": "dentist",
+                "t": 4.514,
+                "d": 0.431
+              },
+              {
+                "w": "can",
+                "t": 4.944,
+                "d": 0.249
+              },
+              {
+                "w": "check",
+                "t": 5.193,
+                "d": 0.34
+              },
+              {
+                "w": "that",
+                "t": 5.533,
+                "d": 0.295
+              },
+              {
+                "w": "with",
+                "t": 5.828,
+                "d": 0.295
+              },
+              {
+                "w": "an",
+                "t": 6.122,
+                "d": 0.204
+              },
+              {
+                "w": "exam",
+                "t": 6.326,
+                "d": 0.295
+              },
+              {
+                "w": "and",
+                "t": 6.621,
+                "d": 0.249
+              },
+              {
+                "w": "X-rays",
+                "t": 6.87,
+                "d": 0.34
+              }
+            ]
+          }
+        }
+      ],
+      "endVoice": {
+        "src": "voice/dental-implants/06.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    },
+    {
+      "id": "all-on-4-implants",
+      "layout": "full",
+      "theme": "#04768f",
+      "music": "audio/music-digital-clouds.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "v/6631144",
+          "kicker": "Full-arch replacement",
+          "title": "Missing most of your teeth?",
+          "accent": "most",
+          "vo": "Missing most, or all, of your teeth in one jaw? Let's talk about All-on-4.",
+          "voice": {
+            "src": "voice/all-on-4-implants/00.wav",
+            "length": 4.736,
+            "words": [
+              {
+                "w": "Missing",
+                "t": 0.04,
+                "d": 0.404
+              },
+              {
+                "w": "most",
+                "t": 0.444,
+                "d": 0.276
+              },
+              {
+                "w": "or",
+                "t": 0.911,
+                "d": 0.191
+              },
+              {
+                "w": "all",
+                "t": 1.102,
+                "d": 0.234
+              },
+              {
+                "w": "of",
+                "t": 1.527,
+                "d": 0.191
+              },
+              {
+                "w": "your",
+                "t": 1.719,
+                "d": 0.276
+              },
+              {
+                "w": "teeth",
+                "t": 1.995,
+                "d": 0.319
+              },
+              {
+                "w": "in",
+                "t": 2.314,
+                "d": 0.191
+              },
+              {
+                "w": "one",
+                "t": 2.505,
+                "d": 0.234
+              },
+              {
+                "w": "jaw",
+                "t": 2.739,
+                "d": 0.234
+              },
+              {
+                "w": "Let's",
+                "t": 3.355,
+                "d": 0.319
+              },
+              {
+                "w": "talk",
+                "t": 3.674,
+                "d": 0.276
+              },
+              {
+                "w": "about",
+                "t": 3.95,
+                "d": 0.319
+              },
+              {
+                "w": "All-on-4",
+                "t": 4.269,
+                "d": 0.361
+              }
+            ]
+          }
+        },
+        {
+          "footage": "p/33800640",
+          "kicker": "What it is",
+          "title": "A full set on four implants",
+          "body": "One fixed arch of teeth, held by four implants.",
+          "vo": "All-on-4 uses just four implants to hold a complete, fixed arch of teeth.",
+          "voice": {
+            "src": "voice/all-on-4-implants/01.wav",
+            "length": 4.71,
+            "words": [
+              {
+                "w": "All-on-4",
+                "t": 0.03,
+                "d": 0.412
+              },
+              {
+                "w": "uses",
+                "t": 0.442,
+                "d": 0.315
+              },
+              {
+                "w": "just",
+                "t": 0.758,
+                "d": 0.315
+              },
+              {
+                "w": "four",
+                "t": 1.073,
+                "d": 0.315
+              },
+              {
+                "w": "implants",
+                "t": 1.388,
+                "d": 0.509
+              },
+              {
+                "w": "to",
+                "t": 1.898,
+                "d": 0.218
+              },
+              {
+                "w": "hold",
+                "t": 2.116,
+                "d": 0.315
+              },
+              {
+                "w": "a",
+                "t": 2.431,
+                "d": 0.17
+              },
+              {
+                "w": "complete",
+                "t": 2.601,
+                "d": 0.509
+              },
+              {
+                "w": "fixed",
+                "t": 3.329,
+                "d": 0.364
+              },
+              {
+                "w": "arch",
+                "t": 3.693,
+                "d": 0.315
+              },
+              {
+                "w": "of",
+                "t": 4.008,
+                "d": 0.218
+              },
+              {
+                "w": "teeth",
+                "t": 4.226,
+                "d": 0.364
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/6631153",
+          "kicker": "Fixed, not removable",
+          "title": "It stays in place",
+          "body": "Only your dentist removes it.",
+          "vo": "It's fixed in place, so you don't take it out at night, like a regular denture.",
+          "voice": {
+            "src": "voice/all-on-4-implants/02.wav",
+            "length": 4.245,
+            "words": [
+              {
+                "w": "It's",
+                "t": 0.04,
+                "d": 0.242
+              },
+              {
+                "w": "fixed",
+                "t": 0.282,
+                "d": 0.28
+              },
+              {
+                "w": "in",
+                "t": 0.562,
+                "d": 0.168
+              },
+              {
+                "w": "place",
+                "t": 0.73,
+                "d": 0.28
+              },
+              {
+                "w": "so",
+                "t": 1.177,
+                "d": 0.168
+              },
+              {
+                "w": "you",
+                "t": 1.345,
+                "d": 0.205
+              },
+              {
+                "w": "don't",
+                "t": 1.55,
+                "d": 0.28
+              },
+              {
+                "w": "take",
+                "t": 1.829,
+                "d": 0.242
+              },
+              {
+                "w": "it",
+                "t": 2.071,
+                "d": 0.168
+              },
+              {
+                "w": "out",
+                "t": 2.239,
+                "d": 0.205
+              },
+              {
+                "w": "at",
+                "t": 2.444,
+                "d": 0.168
+              },
+              {
+                "w": "night",
+                "t": 2.612,
+                "d": 0.28
+              },
+              {
+                "w": "like",
+                "t": 3.059,
+                "d": 0.242
+              },
+              {
+                "w": "a",
+                "t": 3.301,
+                "d": 0.13
+              },
+              {
+                "w": "regular",
+                "t": 3.432,
+                "d": 0.354
+              },
+              {
+                "w": "denture",
+                "t": 3.786,
+                "d": 0.354
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "footage": "n/8413547",
+          "kicker": "Careful planning",
+          "title": "Planned with 3D scans",
+          "body": "To place each implant at the right angle.",
+          "vo": "Every case is planned with 3D scans, to place each implant at the right angle.",
+          "voice": {
+            "src": "voice/all-on-4-implants/03.wav",
+            "length": 5.013,
+            "words": [
+              {
+                "w": "Every",
+                "t": 0.03,
+                "d": 0.353
+              },
+              {
+                "w": "case",
+                "t": 0.383,
+                "d": 0.306
+              },
+              {
+                "w": "is",
+                "t": 0.688,
+                "d": 0.212
+              },
+              {
+                "w": "planned",
+                "t": 0.9,
+                "d": 0.447
+              },
+              {
+                "w": "with",
+                "t": 1.347,
+                "d": 0.306
+              },
+              {
+                "w": "3D",
+                "t": 1.652,
+                "d": 0.212
+              },
+              {
+                "w": "scans",
+                "t": 1.864,
+                "d": 0.353
+              },
+              {
+                "w": "to",
+                "t": 2.428,
+                "d": 0.212
+              },
+              {
+                "w": "place",
+                "t": 2.64,
+                "d": 0.353
+              },
+              {
+                "w": "each",
+                "t": 2.992,
+                "d": 0.306
+              },
+              {
+                "w": "implant",
+                "t": 3.298,
+                "d": 0.447
+              },
+              {
+                "w": "at",
+                "t": 3.745,
+                "d": 0.212
+              },
+              {
+                "w": "the",
+                "t": 3.956,
+                "d": 0.259
+              },
+              {
+                "w": "right",
+                "t": 4.215,
+                "d": 0.353
+              },
+              {
+                "w": "angle",
+                "t": 4.567,
+                "d": 0.353
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "footage": "n/6502008",
+          "kicker": "Good to know",
+          "title": "Not right for everyone",
+          "body": "It depends on your bone and overall health.",
+          "vo": "It isn't right for everyone. It depends on your bone, your gums, and your overall health.",
+          "voice": {
+            "src": "voice/all-on-4-implants/04.wav",
+            "length": 5.01,
+            "words": [
+              {
+                "w": "It",
+                "t": 0.05,
+                "d": 0.17
+              },
+              {
+                "w": "isn't",
+                "t": 0.22,
+                "d": 0.284
+              },
+              {
+                "w": "right",
+                "t": 0.504,
+                "d": 0.284
+              },
+              {
+                "w": "for",
+                "t": 0.787,
+                "d": 0.208
+              },
+              {
+                "w": "everyone",
+                "t": 0.995,
+                "d": 0.397
+              },
+              {
+                "w": "It",
+                "t": 1.733,
+                "d": 0.17
+              },
+              {
+                "w": "depends",
+                "t": 1.903,
+                "d": 0.359
+              },
+              {
+                "w": "on",
+                "t": 2.262,
+                "d": 0.17
+              },
+              {
+                "w": "your",
+                "t": 2.432,
+                "d": 0.246
+              },
+              {
+                "w": "bone",
+                "t": 2.678,
+                "d": 0.246
+              },
+              {
+                "w": "your",
+                "t": 3.094,
+                "d": 0.246
+              },
+              {
+                "w": "gums",
+                "t": 3.34,
+                "d": 0.246
+              },
+              {
+                "w": "and",
+                "t": 3.756,
+                "d": 0.208
+              },
+              {
+                "w": "your",
+                "t": 3.964,
+                "d": 0.246
+              },
+              {
+                "w": "overall",
+                "t": 4.209,
+                "d": 0.359
+              },
+              {
+                "w": "health",
+                "t": 4.569,
+                "d": 0.321
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "kind": "outro",
+          "footage": "n/33590028",
+          "kicker": "Next step",
+          "title": "Ask for a full assessment",
+          "accent": "assessment",
+          "vo": "So if you're thinking about it, ask your dentist for a full assessment first.",
+          "voice": {
+            "src": "voice/all-on-4-implants/05.wav",
+            "length": 4.032,
+            "words": [
+              {
+                "w": "So",
+                "t": 0.04,
+                "d": 0.173
+              },
+              {
+                "w": "if",
+                "t": 0.213,
+                "d": 0.173
+              },
+              {
+                "w": "you're",
+                "t": 0.386,
+                "d": 0.327
+              },
+              {
+                "w": "thinking",
+                "t": 0.712,
+                "d": 0.403
+              },
+              {
+                "w": "about",
+                "t": 1.116,
+                "d": 0.288
+              },
+              {
+                "w": "it",
+                "t": 1.404,
+                "d": 0.173
+              },
+              {
+                "w": "ask",
+                "t": 1.75,
+                "d": 0.211
+              },
+              {
+                "w": "your",
+                "t": 1.961,
+                "d": 0.25
+              },
+              {
+                "w": "dentist",
+                "t": 2.211,
+                "d": 0.365
+              },
+              {
+                "w": "for",
+                "t": 2.576,
+                "d": 0.211
+              },
+              {
+                "w": "a",
+                "t": 2.787,
+                "d": 0.134
+              },
+              {
+                "w": "full",
+                "t": 2.922,
+                "d": 0.25
+              },
+              {
+                "w": "assessment",
+                "t": 3.172,
+                "d": 0.48
+              },
+              {
+                "w": "first",
+                "t": 3.652,
+                "d": 0.288
+              }
+            ]
+          }
+        }
+      ],
+      "endVoice": {
+        "src": "voice/all-on-4-implants/06.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    },
+    {
+      "id": "dental-veneers",
+      "layout": "full",
+      "theme": "#d2027f",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "n/5889027",
+          "kicker": "Cosmetic dentistry",
+          "title": "What are veneers, really?",
+          "accent": "veneers",
+          "vo": "Everyone talks about veneers. But what are they, really?",
+          "voice": {
+            "src": "voice/dental-veneers/00.wav",
+            "length": 3.06,
+            "words": [
+              {
+                "w": "Everyone",
+                "t": 0.03,
+                "d": 0.377
+              },
+              {
+                "w": "talks",
+                "t": 0.407,
+                "d": 0.269
+              },
+              {
+                "w": "about",
+                "t": 0.677,
+                "d": 0.269
+              },
+              {
+                "w": "veneers",
+                "t": 0.946,
+                "d": 0.341
+              },
+              {
+                "w": "But",
+                "t": 1.611,
+                "d": 0.198
+              },
+              {
+                "w": "what",
+                "t": 1.808,
+                "d": 0.234
+              },
+              {
+                "w": "are",
+                "t": 2.042,
+                "d": 0.198
+              },
+              {
+                "w": "they",
+                "t": 2.239,
+                "d": 0.234
+              },
+              {
+                "w": "really",
+                "t": 2.635,
+                "d": 0.305
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "footage": "p/6627599",
+          "kicker": "What they are",
+          "title": "Thin, tooth-coloured shells",
+          "body": "Bonded to the front of your teeth.",
+          "vo": "Veneers are thin, tooth-coloured shells, bonded to the front surface of your teeth.",
+          "voice": {
+            "src": "voice/dental-veneers/01.wav",
+            "length": 4.6,
+            "words": [
+              {
+                "w": "Veneers",
+                "t": 0.03,
+                "d": 0.39
+              },
+              {
+                "w": "are",
+                "t": 0.42,
+                "d": 0.226
+              },
+              {
+                "w": "thin",
+                "t": 0.645,
+                "d": 0.267
+              },
+              {
+                "w": "tooth-coloured",
+                "t": 1.096,
+                "d": 0.636
+              },
+              {
+                "w": "shells",
+                "t": 1.732,
+                "d": 0.349
+              },
+              {
+                "w": "bonded",
+                "t": 2.265,
+                "d": 0.349
+              },
+              {
+                "w": "to",
+                "t": 2.614,
+                "d": 0.185
+              },
+              {
+                "w": "the",
+                "t": 2.798,
+                "d": 0.226
+              },
+              {
+                "w": "front",
+                "t": 3.024,
+                "d": 0.308
+              },
+              {
+                "w": "surface",
+                "t": 3.332,
+                "d": 0.39
+              },
+              {
+                "w": "of",
+                "t": 3.721,
+                "d": 0.185
+              },
+              {
+                "w": "your",
+                "t": 3.906,
+                "d": 0.267
+              },
+              {
+                "w": "teeth",
+                "t": 4.172,
+                "d": 0.308
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/8724231",
+          "kicker": "What they cover",
+          "title": "Chips, gaps and stains",
+          "body": "And teeth with an uneven shape.",
+          "vo": "They can cover chips, small gaps, stains that won't whiten, and uneven shapes.",
+          "voice": {
+            "src": "voice/dental-veneers/02.wav",
+            "length": 4.726,
+            "words": [
+              {
+                "w": "They",
+                "t": 0.05,
+                "d": 0.277
+              },
+              {
+                "w": "can",
+                "t": 0.327,
+                "d": 0.235
+              },
+              {
+                "w": "cover",
+                "t": 0.562,
+                "d": 0.32
+              },
+              {
+                "w": "chips",
+                "t": 0.882,
+                "d": 0.32
+              },
+              {
+                "w": "small",
+                "t": 1.395,
+                "d": 0.32
+              },
+              {
+                "w": "gaps",
+                "t": 1.715,
+                "d": 0.277
+              },
+              {
+                "w": "stains",
+                "t": 2.184,
+                "d": 0.363
+              },
+              {
+                "w": "that",
+                "t": 2.547,
+                "d": 0.277
+              },
+              {
+                "w": "won't",
+                "t": 2.825,
+                "d": 0.32
+              },
+              {
+                "w": "whiten",
+                "t": 3.145,
+                "d": 0.363
+              },
+              {
+                "w": "and",
+                "t": 3.7,
+                "d": 0.235
+              },
+              {
+                "w": "uneven",
+                "t": 3.934,
+                "d": 0.363
+              },
+              {
+                "w": "shapes",
+                "t": 4.297,
+                "d": 0.363
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "footage": "n/6763399",
+          "kicker": "Worth knowing",
+          "title": "Usually not reversible",
+          "body": "A thin layer of enamel is often removed.",
+          "vo": "Here's the part people miss. A thin layer of enamel is often removed first, so it's usually not reversible.",
+          "voice": {
+            "src": "voice/dental-veneers/03.wav",
+            "length": 6.72,
+            "words": [
+              {
+                "w": "Here's",
+                "t": 0.05,
+                "d": 0.38
+              },
+              {
+                "w": "the",
+                "t": 0.43,
+                "d": 0.246
+              },
+              {
+                "w": "part",
+                "t": 0.677,
+                "d": 0.291
+              },
+              {
+                "w": "people",
+                "t": 0.968,
+                "d": 0.38
+              },
+              {
+                "w": "miss",
+                "t": 1.348,
+                "d": 0.291
+              },
+              {
+                "w": "A",
+                "t": 2.042,
+                "d": 0.157
+              },
+              {
+                "w": "thin",
+                "t": 2.199,
+                "d": 0.291
+              },
+              {
+                "w": "layer",
+                "t": 2.49,
+                "d": 0.336
+              },
+              {
+                "w": "of",
+                "t": 2.825,
+                "d": 0.201
+              },
+              {
+                "w": "enamel",
+                "t": 3.027,
+                "d": 0.38
+              },
+              {
+                "w": "is",
+                "t": 3.407,
+                "d": 0.201
+              },
+              {
+                "w": "often",
+                "t": 3.609,
+                "d": 0.336
+              },
+              {
+                "w": "removed",
+                "t": 3.944,
+                "d": 0.425
+              },
+              {
+                "w": "first",
+                "t": 4.37,
+                "d": 0.336
+              },
+              {
+                "w": "so",
+                "t": 4.907,
+                "d": 0.201
+              },
+              {
+                "w": "it's",
+                "t": 5.108,
+                "d": 0.291
+              },
+              {
+                "w": "usually",
+                "t": 5.399,
+                "d": 0.425
+              },
+              {
+                "w": "not",
+                "t": 5.824,
+                "d": 0.246
+              },
+              {
+                "w": "reversible",
+                "t": 6.07,
+                "d": 0.56
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/9786456",
+          "kicker": "Aftercare",
+          "title": "Brush, floss, don't bite hard things",
+          "body": "Treat them like your natural teeth.",
+          "vo": "Look after them like natural teeth. Brush, floss, and don't bite on hard things like ice or pens.",
+          "voice": {
+            "src": "voice/dental-veneers/04.wav",
+            "length": 6.65,
+            "words": [
+              {
+                "w": "Look",
+                "t": 0.05,
+                "d": 0.303
+              },
+              {
+                "w": "after",
+                "t": 0.353,
+                "d": 0.35
+              },
+              {
+                "w": "them",
+                "t": 0.703,
+                "d": 0.303
+              },
+              {
+                "w": "like",
+                "t": 1.006,
+                "d": 0.303
+              },
+              {
+                "w": "natural",
+                "t": 1.309,
+                "d": 0.443
+              },
+              {
+                "w": "teeth",
+                "t": 1.752,
+                "d": 0.35
+              },
+              {
+                "w": "Brush",
+                "t": 2.521,
+                "d": 0.35
+              },
+              {
+                "w": "floss",
+                "t": 3.08,
+                "d": 0.35
+              },
+              {
+                "w": "and",
+                "t": 3.64,
+                "d": 0.256
+              },
+              {
+                "w": "don't",
+                "t": 3.896,
+                "d": 0.35
+              },
+              {
+                "w": "bite",
+                "t": 4.246,
+                "d": 0.303
+              },
+              {
+                "w": "on",
+                "t": 4.549,
+                "d": 0.21
+              },
+              {
+                "w": "hard",
+                "t": 4.758,
+                "d": 0.303
+              },
+              {
+                "w": "things",
+                "t": 5.062,
+                "d": 0.396
+              },
+              {
+                "w": "like",
+                "t": 5.458,
+                "d": 0.303
+              },
+              {
+                "w": "ice",
+                "t": 5.761,
+                "d": 0.256
+              },
+              {
+                "w": "or",
+                "t": 6.017,
+                "d": 0.21
+              },
+              {
+                "w": "pens",
+                "t": 6.227,
+                "d": 0.303
+              }
+            ]
+          }
+        },
+        {
+          "kind": "outro",
+          "footage": "n/5889018",
+          "kicker": "Before you decide",
+          "title": "Talk through your options",
+          "accent": "options",
+          "vo": "Thinking about veneers? Talk it through with your dentist, and ask about every option first.",
+          "voice": {
+            "src": "voice/dental-veneers/05.wav",
+            "length": 5.124,
+            "words": [
+              {
+                "w": "Thinking",
+                "t": 0.05,
+                "d": 0.417
+              },
+              {
+                "w": "about",
+                "t": 0.467,
+                "d": 0.298
+              },
+              {
+                "w": "veneers",
+                "t": 0.764,
+                "d": 0.377
+              },
+              {
+                "w": "Talk",
+                "t": 1.498,
+                "d": 0.258
+              },
+              {
+                "w": "it",
+                "t": 1.756,
+                "d": 0.179
+              },
+              {
+                "w": "through",
+                "t": 1.935,
+                "d": 0.377
+              },
+              {
+                "w": "with",
+                "t": 2.312,
+                "d": 0.258
+              },
+              {
+                "w": "your",
+                "t": 2.57,
+                "d": 0.258
+              },
+              {
+                "w": "dentist",
+                "t": 2.828,
+                "d": 0.377
+              },
+              {
+                "w": "and",
+                "t": 3.383,
+                "d": 0.218
+              },
+              {
+                "w": "ask",
+                "t": 3.602,
+                "d": 0.218
+              },
+              {
+                "w": "about",
+                "t": 3.82,
+                "d": 0.298
+              },
+              {
+                "w": "every",
+                "t": 4.117,
+                "d": 0.298
+              },
+              {
+                "w": "option",
+                "t": 4.415,
+                "d": 0.337
+              },
+              {
+                "w": "first",
+                "t": 4.752,
+                "d": 0.298
+              }
+            ]
+          },
+          "fit": "band"
+        }
+      ],
+      "endVoice": {
+        "src": "voice/dental-veneers/06.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    },
+    {
+      "id": "smile-design",
+      "layout": "full",
+      "theme": "#ad0068",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "n/15895643",
+          "kicker": "Cosmetic smile design",
+          "title": "What is smile designing?",
+          "accent": "smile",
+          "vo": "You've probably heard of smile designing. So, what is it exactly?",
+          "voice": {
+            "src": "voice/smile-design/00.wav",
+            "length": 4.117,
+            "words": [
+              {
+                "w": "You've",
+                "t": 0.05,
+                "d": 0.361
+              },
+              {
+                "w": "probably",
+                "t": 0.411,
+                "d": 0.446
+              },
+              {
+                "w": "heard",
+                "t": 0.857,
+                "d": 0.319
+              },
+              {
+                "w": "of",
+                "t": 1.176,
+                "d": 0.191
+              },
+              {
+                "w": "smile",
+                "t": 1.367,
+                "d": 0.319
+              },
+              {
+                "w": "designing",
+                "t": 1.685,
+                "d": 0.488
+              },
+              {
+                "w": "So",
+                "t": 2.556,
+                "d": 0.191
+              },
+              {
+                "w": "what",
+                "t": 2.938,
+                "d": 0.276
+              },
+              {
+                "w": "is",
+                "t": 3.214,
+                "d": 0.191
+              },
+              {
+                "w": "it",
+                "t": 3.405,
+                "d": 0.191
+              },
+              {
+                "w": "exactly",
+                "t": 3.597,
+                "d": 0.403
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/7297817",
+          "kicker": "The idea",
+          "title": "Planning the whole smile",
+          "body": "Not just one tooth at a time.",
+          "vo": "It means planning your smile as a whole, instead of fixing one tooth at a time.",
+          "voice": {
+            "src": "voice/smile-design/01.wav",
+            "length": 4.352,
+            "words": [
+              {
+                "w": "It",
+                "t": 0.03,
+                "d": 0.179
+              },
+              {
+                "w": "means",
+                "t": 0.209,
+                "d": 0.298
+              },
+              {
+                "w": "planning",
+                "t": 0.507,
+                "d": 0.417
+              },
+              {
+                "w": "your",
+                "t": 0.924,
+                "d": 0.258
+              },
+              {
+                "w": "smile",
+                "t": 1.182,
+                "d": 0.298
+              },
+              {
+                "w": "as",
+                "t": 1.48,
+                "d": 0.179
+              },
+              {
+                "w": "a",
+                "t": 1.658,
+                "d": 0.139
+              },
+              {
+                "w": "whole",
+                "t": 1.797,
+                "d": 0.298
+              },
+              {
+                "w": "instead",
+                "t": 2.274,
+                "d": 0.377
+              },
+              {
+                "w": "of",
+                "t": 2.651,
+                "d": 0.179
+              },
+              {
+                "w": "fixing",
+                "t": 2.83,
+                "d": 0.338
+              },
+              {
+                "w": "one",
+                "t": 3.168,
+                "d": 0.218
+              },
+              {
+                "w": "tooth",
+                "t": 3.386,
+                "d": 0.298
+              },
+              {
+                "w": "at",
+                "t": 3.684,
+                "d": 0.179
+              },
+              {
+                "w": "a",
+                "t": 3.863,
+                "d": 0.139
+              },
+              {
+                "w": "time",
+                "t": 4.002,
+                "d": 0.258
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/6630295",
+          "kicker": "What's considered",
+          "title": "Shape, size, shade and gums",
+          "body": "Matched to your face and features.",
+          "vo": "Your dentist looks at the shape, size and shade of your teeth, your gum line, and how it all fits your face.",
+          "voice": {
+            "src": "voice/smile-design/02.wav",
+            "length": 6.251,
+            "words": [
+              {
+                "w": "Your",
+                "t": 0.05,
+                "d": 0.262
+              },
+              {
+                "w": "dentist",
+                "t": 0.312,
+                "d": 0.383
+              },
+              {
+                "w": "looks",
+                "t": 0.695,
+                "d": 0.302
+              },
+              {
+                "w": "at",
+                "t": 0.998,
+                "d": 0.181
+              },
+              {
+                "w": "the",
+                "t": 1.179,
+                "d": 0.222
+              },
+              {
+                "w": "shape",
+                "t": 1.401,
+                "d": 0.302
+              },
+              {
+                "w": "size",
+                "t": 1.885,
+                "d": 0.262
+              },
+              {
+                "w": "and",
+                "t": 2.147,
+                "d": 0.222
+              },
+              {
+                "w": "shade",
+                "t": 2.369,
+                "d": 0.302
+              },
+              {
+                "w": "of",
+                "t": 2.671,
+                "d": 0.181
+              },
+              {
+                "w": "your",
+                "t": 2.853,
+                "d": 0.262
+              },
+              {
+                "w": "teeth",
+                "t": 3.115,
+                "d": 0.302
+              },
+              {
+                "w": "your",
+                "t": 3.599,
+                "d": 0.262
+              },
+              {
+                "w": "gum",
+                "t": 3.861,
+                "d": 0.222
+              },
+              {
+                "w": "line",
+                "t": 4.083,
+                "d": 0.262
+              },
+              {
+                "w": "and",
+                "t": 4.527,
+                "d": 0.222
+              },
+              {
+                "w": "how",
+                "t": 4.748,
+                "d": 0.222
+              },
+              {
+                "w": "it",
+                "t": 4.97,
+                "d": 0.181
+              },
+              {
+                "w": "all",
+                "t": 5.152,
+                "d": 0.222
+              },
+              {
+                "w": "fits",
+                "t": 5.374,
+                "d": 0.262
+              },
+              {
+                "w": "your",
+                "t": 5.636,
+                "d": 0.262
+              },
+              {
+                "w": "face",
+                "t": 5.898,
+                "d": 0.262
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "footage": "n/30365278",
+          "kicker": "Digital planning",
+          "title": "See the plan first",
+          "body": "Using photos and 3D scans.",
+          "vo": "With photos and digital scans, you can often see the plan before any treatment starts.",
+          "voice": {
+            "src": "voice/smile-design/03.wav",
+            "length": 5.077,
+            "words": [
+              {
+                "w": "With",
+                "t": 0.05,
+                "d": 0.288
+              },
+              {
+                "w": "photos",
+                "t": 0.338,
+                "d": 0.376
+              },
+              {
+                "w": "and",
+                "t": 0.714,
+                "d": 0.244
+              },
+              {
+                "w": "digital",
+                "t": 0.958,
+                "d": 0.421
+              },
+              {
+                "w": "scans",
+                "t": 1.379,
+                "d": 0.332
+              },
+              {
+                "w": "you",
+                "t": 1.91,
+                "d": 0.244
+              },
+              {
+                "w": "can",
+                "t": 2.154,
+                "d": 0.244
+              },
+              {
+                "w": "often",
+                "t": 2.397,
+                "d": 0.332
+              },
+              {
+                "w": "see",
+                "t": 2.729,
+                "d": 0.244
+              },
+              {
+                "w": "the",
+                "t": 2.973,
+                "d": 0.244
+              },
+              {
+                "w": "plan",
+                "t": 3.216,
+                "d": 0.288
+              },
+              {
+                "w": "before",
+                "t": 3.504,
+                "d": 0.376
+              },
+              {
+                "w": "any",
+                "t": 3.881,
+                "d": 0.244
+              },
+              {
+                "w": "treatment",
+                "t": 4.124,
+                "d": 0.509
+              },
+              {
+                "w": "starts",
+                "t": 4.634,
+                "d": 0.376
+              }
+            ]
+          }
+        },
+        {
+          "footage": "p/28407748",
+          "kicker": "How it's done",
+          "title": "Often a mix of treatments",
+          "body": "Like whitening, aligners or veneers.",
+          "vo": "The plan might combine a few treatments, like whitening, aligners, or veneers.",
+          "voice": {
+            "src": "voice/smile-design/04.wav",
+            "length": 4.821,
+            "words": [
+              {
+                "w": "The",
+                "t": 0.04,
+                "d": 0.244
+              },
+              {
+                "w": "plan",
+                "t": 0.284,
+                "d": 0.288
+              },
+              {
+                "w": "might",
+                "t": 0.572,
+                "d": 0.332
+              },
+              {
+                "w": "combine",
+                "t": 0.904,
+                "d": 0.421
+              },
+              {
+                "w": "a",
+                "t": 1.325,
+                "d": 0.155
+              },
+              {
+                "w": "few",
+                "t": 1.48,
+                "d": 0.244
+              },
+              {
+                "w": "treatments",
+                "t": 1.724,
+                "d": 0.554
+              },
+              {
+                "w": "like",
+                "t": 2.478,
+                "d": 0.288
+              },
+              {
+                "w": "whitening",
+                "t": 2.766,
+                "d": 0.51
+              },
+              {
+                "w": "aligners",
+                "t": 3.475,
+                "d": 0.465
+              },
+              {
+                "w": "or",
+                "t": 4.14,
+                "d": 0.199
+              },
+              {
+                "w": "veneers",
+                "t": 4.339,
+                "d": 0.421
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "kind": "outro",
+          "footage": "n/9709780",
+          "kicker": "Curious?",
+          "title": "Start with a conversation",
+          "accent": "conversation",
+          "vo": "Every smile is different. So it starts with a conversation with your dentist.",
+          "voice": {
+            "src": "voice/smile-design/05.wav",
+            "length": 4.416,
+            "words": [
+              {
+                "w": "Every",
+                "t": 0.03,
+                "d": 0.309
+              },
+              {
+                "w": "smile",
+                "t": 0.339,
+                "d": 0.309
+              },
+              {
+                "w": "is",
+                "t": 0.649,
+                "d": 0.186
+              },
+              {
+                "w": "different",
+                "t": 0.834,
+                "d": 0.474
+              },
+              {
+                "w": "So",
+                "t": 1.68,
+                "d": 0.186
+              },
+              {
+                "w": "it",
+                "t": 1.865,
+                "d": 0.186
+              },
+              {
+                "w": "starts",
+                "t": 2.051,
+                "d": 0.351
+              },
+              {
+                "w": "with",
+                "t": 2.402,
+                "d": 0.268
+              },
+              {
+                "w": "a",
+                "t": 2.67,
+                "d": 0.144
+              },
+              {
+                "w": "conversation",
+                "t": 2.814,
+                "d": 0.598
+              },
+              {
+                "w": "with",
+                "t": 3.412,
+                "d": 0.268
+              },
+              {
+                "w": "your",
+                "t": 3.68,
+                "d": 0.268
+              },
+              {
+                "w": "dentist",
+                "t": 3.948,
+                "d": 0.392
+              }
+            ]
+          }
+        }
+      ],
+      "endVoice": {
+        "src": "voice/smile-design/06.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    },
+    {
+      "id": "teeth-whitening",
+      "layout": "full",
+      "theme": "#059dc0",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "p/39842774",
+          "kicker": "Teeth whitening",
+          "title": "Teeth looking darker?",
+          "accent": "darker",
+          "vo": "Feel like your teeth are looking darker than before? You're not imagining it.",
+          "voice": {
+            "src": "voice/teeth-whitening/00.wav",
+            "length": 4.119,
+            "words": [
+              {
+                "w": "Feel",
+                "t": 0.05,
+                "d": 0.248
+              },
+              {
+                "w": "like",
+                "t": 0.298,
+                "d": 0.248
+              },
+              {
+                "w": "your",
+                "t": 0.545,
+                "d": 0.248
+              },
+              {
+                "w": "teeth",
+                "t": 0.793,
+                "d": 0.286
+              },
+              {
+                "w": "are",
+                "t": 1.078,
+                "d": 0.209
+              },
+              {
+                "w": "looking",
+                "t": 1.288,
+                "d": 0.362
+              },
+              {
+                "w": "darker",
+                "t": 1.65,
+                "d": 0.324
+              },
+              {
+                "w": "than",
+                "t": 1.973,
+                "d": 0.248
+              },
+              {
+                "w": "before",
+                "t": 2.221,
+                "d": 0.324
+              },
+              {
+                "w": "You're",
+                "t": 2.887,
+                "d": 0.324
+              },
+              {
+                "w": "not",
+                "t": 3.211,
+                "d": 0.209
+              },
+              {
+                "w": "imagining",
+                "t": 3.421,
+                "d": 0.438
+              },
+              {
+                "w": "it",
+                "t": 3.859,
+                "d": 0.171
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/19389080",
+          "kicker": "Why it happens",
+          "title": "Tea, coffee and tobacco",
+          "body": "Stains build up over time.",
+          "vo": "Tea, coffee, and tobacco all leave stains that build up over time.",
+          "voice": {
+            "src": "voice/teeth-whitening/01.wav",
+            "length": 4.181,
+            "words": [
+              {
+                "w": "Tea",
+                "t": 0.04,
+                "d": 0.245
+              },
+              {
+                "w": "coffee",
+                "t": 0.485,
+                "d": 0.378
+              },
+              {
+                "w": "and",
+                "t": 1.064,
+                "d": 0.245
+              },
+              {
+                "w": "tobacco",
+                "t": 1.308,
+                "d": 0.423
+              },
+              {
+                "w": "all",
+                "t": 1.731,
+                "d": 0.245
+              },
+              {
+                "w": "leave",
+                "t": 1.976,
+                "d": 0.334
+              },
+              {
+                "w": "stains",
+                "t": 2.31,
+                "d": 0.378
+              },
+              {
+                "w": "that",
+                "t": 2.688,
+                "d": 0.289
+              },
+              {
+                "w": "build",
+                "t": 2.977,
+                "d": 0.334
+              },
+              {
+                "w": "up",
+                "t": 3.311,
+                "d": 0.2
+              },
+              {
+                "w": "over",
+                "t": 3.511,
+                "d": 0.289
+              },
+              {
+                "w": "time",
+                "t": 3.801,
+                "d": 0.289
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/33337555",
+          "kicker": "Professional whitening",
+          "title": "Done under supervision",
+          "body": "Using whitening gels, after a check-up.",
+          "vo": "Professional whitening uses special gels, under a dentist's supervision, after a check-up.",
+          "voice": {
+            "src": "voice/teeth-whitening/02.wav",
+            "length": 5.653,
+            "words": [
+              {
+                "w": "Professional",
+                "t": 0.03,
+                "d": 0.702
+              },
+              {
+                "w": "whitening",
+                "t": 0.732,
+                "d": 0.557
+              },
+              {
+                "w": "uses",
+                "t": 1.289,
+                "d": 0.315
+              },
+              {
+                "w": "special",
+                "t": 1.604,
+                "d": 0.46
+              },
+              {
+                "w": "gels",
+                "t": 2.064,
+                "d": 0.315
+              },
+              {
+                "w": "under",
+                "t": 2.596,
+                "d": 0.363
+              },
+              {
+                "w": "a",
+                "t": 2.959,
+                "d": 0.169
+              },
+              {
+                "w": "dentist's",
+                "t": 3.129,
+                "d": 0.557
+              },
+              {
+                "w": "supervision",
+                "t": 3.686,
+                "d": 0.654
+              },
+              {
+                "w": "after",
+                "t": 4.557,
+                "d": 0.363
+              },
+              {
+                "w": "a",
+                "t": 4.921,
+                "d": 0.169
+              },
+              {
+                "w": "check-up",
+                "t": 5.09,
+                "d": 0.46
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/6630291",
+          "kicker": "Worth knowing",
+          "title": "Crowns and fillings don't whiten",
+          "body": "Some sensitivity for a few days is common.",
+          "vo": "Worth knowing. Crowns and fillings don't change colour, and some sensitivity for a few days is common.",
+          "voice": {
+            "src": "voice/teeth-whitening/03.wav",
+            "length": 6.123,
+            "words": [
+              {
+                "w": "Worth",
+                "t": 0.04,
+                "d": 0.322
+              },
+              {
+                "w": "knowing",
+                "t": 0.362,
+                "d": 0.408
+              },
+              {
+                "w": "Crowns",
+                "t": 1.157,
+                "d": 0.365
+              },
+              {
+                "w": "and",
+                "t": 1.522,
+                "d": 0.236
+              },
+              {
+                "w": "fillings",
+                "t": 1.758,
+                "d": 0.451
+              },
+              {
+                "w": "don't",
+                "t": 2.209,
+                "d": 0.322
+              },
+              {
+                "w": "change",
+                "t": 2.531,
+                "d": 0.365
+              },
+              {
+                "w": "colour",
+                "t": 2.896,
+                "d": 0.365
+              },
+              {
+                "w": "and",
+                "t": 3.454,
+                "d": 0.236
+              },
+              {
+                "w": "some",
+                "t": 3.691,
+                "d": 0.279
+              },
+              {
+                "w": "sensitivity",
+                "t": 3.97,
+                "d": 0.58
+              },
+              {
+                "w": "for",
+                "t": 4.55,
+                "d": 0.236
+              },
+              {
+                "w": "a",
+                "t": 4.786,
+                "d": 0.15
+              },
+              {
+                "w": "few",
+                "t": 4.936,
+                "d": 0.236
+              },
+              {
+                "w": "days",
+                "t": 5.172,
+                "d": 0.279
+              },
+              {
+                "w": "is",
+                "t": 5.452,
+                "d": 0.193
+              },
+              {
+                "w": "common",
+                "t": 5.645,
+                "d": 0.365
+              }
+            ]
+          }
+        },
+        {
+          "footage": "n/10568206",
+          "kicker": "Make it last",
+          "title": "Results fade with time",
+          "body": "Cut down on stain-causing food and drinks.",
+          "vo": "Results fade with time. Cutting down on tea, coffee and tobacco helps them last longer.",
+          "voice": {
+            "src": "voice/teeth-whitening/04.wav",
+            "length": 5.44,
+            "words": [
+              {
+                "w": "Results",
+                "t": 0.05,
+                "d": 0.415
+              },
+              {
+                "w": "fade",
+                "t": 0.465,
+                "d": 0.284
+              },
+              {
+                "w": "with",
+                "t": 0.748,
+                "d": 0.284
+              },
+              {
+                "w": "time",
+                "t": 1.032,
+                "d": 0.284
+              },
+              {
+                "w": "Cutting",
+                "t": 1.708,
+                "d": 0.415
+              },
+              {
+                "w": "down",
+                "t": 2.123,
+                "d": 0.284
+              },
+              {
+                "w": "on",
+                "t": 2.406,
+                "d": 0.196
+              },
+              {
+                "w": "tea",
+                "t": 2.603,
+                "d": 0.24
+              },
+              {
+                "w": "coffee",
+                "t": 3.039,
+                "d": 0.371
+              },
+              {
+                "w": "and",
+                "t": 3.41,
+                "d": 0.24
+              },
+              {
+                "w": "tobacco",
+                "t": 3.65,
+                "d": 0.415
+              },
+              {
+                "w": "helps",
+                "t": 4.065,
+                "d": 0.327
+              },
+              {
+                "w": "them",
+                "t": 4.392,
+                "d": 0.284
+              },
+              {
+                "w": "last",
+                "t": 4.675,
+                "d": 0.284
+              },
+              {
+                "w": "longer",
+                "t": 4.959,
+                "d": 0.371
+              }
+            ]
+          }
+        },
+        {
+          "kind": "outro",
+          "footage": "n/7803490",
+          "kicker": "First step",
+          "title": "Get your teeth checked first",
+          "accent": "checked",
+          "vo": "So before you whiten, get your teeth checked. It makes all the difference.",
+          "voice": {
+            "src": "voice/teeth-whitening/05.wav",
+            "length": 3.925,
+            "words": [
+              {
+                "w": "So",
+                "t": 0.04,
+                "d": 0.162
+              },
+              {
+                "w": "before",
+                "t": 0.202,
+                "d": 0.307
+              },
+              {
+                "w": "you",
+                "t": 0.509,
+                "d": 0.199
+              },
+              {
+                "w": "whiten",
+                "t": 0.708,
+                "d": 0.307
+              },
+              {
+                "w": "get",
+                "t": 1.177,
+                "d": 0.199
+              },
+              {
+                "w": "your",
+                "t": 1.376,
+                "d": 0.235
+              },
+              {
+                "w": "teeth",
+                "t": 1.61,
+                "d": 0.271
+              },
+              {
+                "w": "checked",
+                "t": 1.881,
+                "d": 0.343
+              },
+              {
+                "w": "It",
+                "t": 2.549,
+                "d": 0.162
+              },
+              {
+                "w": "makes",
+                "t": 2.711,
+                "d": 0.271
+              },
+              {
+                "w": "all",
+                "t": 2.982,
+                "d": 0.199
+              },
+              {
+                "w": "the",
+                "t": 3.18,
+                "d": 0.199
+              },
+              {
+                "w": "difference",
+                "t": 3.379,
+                "d": 0.451
+              }
+            ]
+          }
+        }
+      ],
+      "endVoice": {
+        "src": "voice/teeth-whitening/06.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-aligners",
+      "layout": "full",
+      "theme": "#d2027f",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "n/6967714",
+          "kicker": "An alternative to braces",
+          "title": "Straighter teeth, no wires?",
+          "accent": "wires",
+          "vo": "Want straighter teeth, but not the wires and brackets? Let's talk about clear aligners.",
+          "voice": {
+            "src": "voice/clear-aligners/00.wav",
+            "length": 5.056,
+            "words": [
+              {
+                "w": "Want",
+                "t": 0.04,
+                "d": 0.268
+              },
+              {
+                "w": "straighter",
+                "t": 0.308,
+                "d": 0.516
+              },
+              {
+                "w": "teeth",
+                "t": 0.824,
+                "d": 0.309
+              },
+              {
+                "w": "but",
+                "t": 1.319,
+                "d": 0.227
+              },
+              {
+                "w": "not",
+                "t": 1.546,
+                "d": 0.227
+              },
+              {
+                "w": "the",
+                "t": 1.773,
+                "d": 0.227
+              },
+              {
+                "w": "wires",
+                "t": 2.0,
+                "d": 0.309
+              },
+              {
+                "w": "and",
+                "t": 2.309,
+                "d": 0.227
+              },
+              {
+                "w": "brackets",
+                "t": 2.536,
+                "d": 0.433
+              },
+              {
+                "w": "Let's",
+                "t": 3.34,
+                "d": 0.309
+              },
+              {
+                "w": "talk",
+                "t": 3.65,
+                "d": 0.268
+              },
+              {
+                "w": "about",
+                "t": 3.918,
+                "d": 0.309
+              },
+              {
+                "w": "clear",
+                "t": 4.227,
+                "d": 0.309
+              },
+              {
+                "w": "aligners",
+                "t": 4.537,
+                "d": 0.433
+              }
+            ]
+          }
+        },
+        {
+          "footage": "p/13207280",
+          "kicker": "What they are",
+          "title": "Clear, removable trays",
+          "body": "Brands like Invisalign are one example.",
+          "vo": "Aligners are clear, removable trays. Invisalign is one well-known brand.",
+          "voice": {
+            "src": "voice/clear-aligners/01.wav",
+            "length": 5.013,
+            "words": [
+              {
+                "w": "Aligners",
+                "t": 0.04,
+                "d": 0.526
+              },
+              {
+                "w": "are",
+                "t": 0.566,
+                "d": 0.275
+              },
+              {
+                "w": "clear",
+                "t": 0.841,
+                "d": 0.375
+              },
+              {
+                "w": "removable",
+                "t": 1.441,
+                "d": 0.576
+              },
+              {
+                "w": "trays",
+                "t": 2.017,
+                "d": 0.375
+              },
+              {
+                "w": "Invisalign",
+                "t": 2.843,
+                "d": 0.626
+              },
+              {
+                "w": "is",
+                "t": 3.469,
+                "d": 0.225
+              },
+              {
+                "w": "one",
+                "t": 3.694,
+                "d": 0.275
+              },
+              {
+                "w": "well-known",
+                "t": 3.969,
+                "d": 0.576
+              },
+              {
+                "w": "brand",
+                "t": 4.545,
+                "d": 0.375
+              }
+            ]
+          },
+          "fit": "band"
+        },
+        {
+          "footage": "p/10896051",
+          "kicker": "How they work",
+          "title": "Small moves, step by step",
+          "body": "A new set every week or two.",
+          "vo": "Each set moves your teeth a tiny bit. You switch to a new set every week or two.",
+          "voice": {
+            "src": "voice/clear-aligners/02.wav",
+            "length": 4.779,
+            "words": [
+              {
+                "w": "Each",
+                "t": 0.03,
+                "d": 0.263
+              },
+              {
+                "w": "set",
+                "t": 0.293,
+                "d": 0.223
+              },
+              {
+                "w": "moves",
+                "t": 0.516,
+                "d": 0.304
+              },
+              {
+                "w": "your",
+                "t": 0.82,
+                "d": 0.263
+              },
+              {
+                "w": "teeth",
+                "t": 1.084,
+                "d": 0.304
+              },
+              {
+                "w": "a",
+                "t": 1.387,
+                "d": 0.142
+              },
+              {
+                "w": "tiny",
+                "t": 1.529,
+                "d": 0.263
+              },
+              {
+                "w": "bit",
+                "t": 1.793,
+                "d": 0.223
+              },
+              {
+                "w": "You",
+                "t": 2.38,
+                "d": 0.223
+              },
+              {
+                "w": "switch",
+                "t": 2.603,
+                "d": 0.344
+              },
+              {
+                "w": "to",
+                "t": 2.948,
+                "d": 0.182
+              },
+              {
+                "w": "a",
+                "t": 3.13,
+                "d": 0.142
+              },
+              {
+                "w": "new",
+                "t": 3.272,
+                "d": 0.223
+              },
+              {
+                "w": "set",
+                "t": 3.495,
+                "d": 0.223
+              },
+              {
+                "w": "every",
+                "t": 3.717,
+                "d": 0.304
+              },
+              {
+                "w": "week",
+                "t": 4.021,
+                "d": 0.263
+              },
+              {
+                "w": "or",
+                "t": 4.285,
+                "d": 0.182
+              },
+              {
+                "w": "two",
+                "t": 4.467,
+                "d": 0.223
+              }
+            ]
+          }
+        },
+        {
+          "footage": "p/28470229",
+          "kicker": "The commitment",
+          "title": "Worn 20 to 22 hours a day",
+          "body": "Out only to eat, drink and brush.",
+          "vo": "The key is wearing them twenty to twenty-two hours a day. You take them out only to eat and brush.",
+          "voice": {
+            "src": "voice/clear-aligners/03.wav",
+            "length": 5.643,
+            "words": [
+              {
+                "w": "The",
+                "t": 0.05,
+                "d": 0.225
+              },
+              {
+                "w": "key",
+                "t": 0.275,
+                "d": 0.225
+              },
+              {
+                "w": "is",
+                "t": 0.5,
+                "d": 0.184
+              },
+              {
+                "w": "wearing",
+                "t": 0.684,
+                "d": 0.388
+              },
+              {
+                "w": "them",
+                "t": 1.072,
+                "d": 0.266
+              },
+              {
+                "w": "twenty",
+                "t": 1.338,
+                "d": 0.348
+              },
+              {
+                "w": "to",
+                "t": 1.686,
+                "d": 0.184
+              },
+              {
+                "w": "twenty-two",
+                "t": 1.87,
+                "d": 0.47
+              },
+              {
+                "w": "hours",
+                "t": 2.34,
+                "d": 0.307
+              },
+              {
+                "w": "a",
+                "t": 2.646,
+                "d": 0.143
+              },
+              {
+                "w": "day",
+                "t": 2.79,
+                "d": 0.225
+              },
+              {
+                "w": "You",
+                "t": 3.382,
+                "d": 0.225
+              },
+              {
+                "w": "take",
+                "t": 3.607,
+                "d": 0.266
+              },
+              {
+                "w": "them",
+                "t": 3.873,
+                "d": 0.266
+              },
+              {
+                "w": "out",
+                "t": 4.139,
+                "d": 0.225
+              },
+              {
+                "w": "only",
+                "t": 4.364,
+                "d": 0.266
+              },
+              {
+                "w": "to",
+                "t": 4.63,
+                "d": 0.184
+              },
+              {
+                "w": "eat",
+                "t": 4.814,
+                "d": 0.225
+              },
+              {
+                "w": "and",
+                "t": 5.038,
+                "d": 0.225
+              },
+              {
+                "w": "brush",
+                "t": 5.263,
+                "d": 0.307
+              }
+            ]
+          }
+        },
+        {
+          "footage": "v/6528789",
+          "kicker": "Good to know",
+          "title": "Not every case suits aligners",
+          "body": "Some need traditional braces.",
+          "vo": "Not every case suits aligners. Some still need traditional braces.",
+          "voice": {
+            "src": "voice/clear-aligners/04.wav",
+            "length": 4.181,
+            "words": [
+              {
+                "w": "Not",
+                "t": 0.03,
+                "d": 0.252
+              },
+              {
+                "w": "every",
+                "t": 0.282,
+                "d": 0.344
+              },
+              {
+                "w": "case",
+                "t": 0.626,
+                "d": 0.298
+              },
+              {
+                "w": "suits",
+                "t": 0.924,
+                "d": 0.344
+              },
+              {
+                "w": "aligners",
+                "t": 1.268,
+                "d": 0.481
+              },
+              {
+                "w": "Some",
+                "t": 2.162,
+                "d": 0.298
+              },
+              {
+                "w": "still",
+                "t": 2.46,
+                "d": 0.344
+              },
+              {
+                "w": "need",
+                "t": 2.803,
+                "d": 0.298
+              },
+              {
+                "w": "traditional",
+                "t": 3.101,
+                "d": 0.619
+              },
+              {
+                "w": "braces",
+                "t": 3.72,
+                "d": 0.39
+              }
+            ]
+          }
+        },
+        {
+          "kind": "outro",
+          "footage": "p/28407748",
+          "kicker": "Find out",
+          "title": "Ask which option fits you",
+          "accent": "fits",
+          "vo": "Your dentist can tell you which option fits your teeth best.",
+          "voice": {
+            "src": "voice/clear-aligners/05.wav",
+            "length": 3.477,
+            "words": [
+              {
+                "w": "Your",
+                "t": 0.05,
+                "d": 0.284
+              },
+              {
+                "w": "dentist",
+                "t": 0.334,
+                "d": 0.415
+              },
+              {
+                "w": "can",
+                "t": 0.749,
+                "d": 0.24
+              },
+              {
+                "w": "tell",
+                "t": 0.989,
+                "d": 0.284
+              },
+              {
+                "w": "you",
+                "t": 1.272,
+                "d": 0.24
+              },
+              {
+                "w": "which",
+                "t": 1.513,
+                "d": 0.327
+              },
+              {
+                "w": "option",
+                "t": 1.84,
+                "d": 0.371
+              },
+              {
+                "w": "fits",
+                "t": 2.211,
+                "d": 0.284
+              },
+              {
+                "w": "your",
+                "t": 2.495,
+                "d": 0.284
+              },
+              {
+                "w": "teeth",
+                "t": 2.779,
+                "d": 0.327
+              },
+              {
+                "w": "best",
+                "t": 3.106,
+                "d": 0.284
+              }
+            ]
+          },
+          "fit": "band"
+        }
+      ],
+      "endVoice": {
+        "src": "voice/clear-aligners/06.wav",
+        "length": 3.733,
+        "words": [
+          {
+            "w": "Expressions",
+            "t": 0.03,
+            "d": 0.655
+          },
+          {
+            "w": "Dental",
+            "t": 0.685,
+            "d": 0.412
+          },
+          {
+            "w": "Clinic",
+            "t": 1.097,
+            "d": 0.412
+          },
+          {
+            "w": "Mapusa",
+            "t": 1.946,
+            "d": 0.412
+          },
+          {
+            "w": "and",
+            "t": 2.359,
+            "d": 0.267
+          },
+          {
+            "w": "Candolim",
+            "t": 2.625,
+            "d": 0.509
+          },
+          {
+            "w": "Goa",
+            "t": 3.353,
+            "d": 0.267
+          }
+        ]
+      }
+    }
+  ],
+  "endCard": {
+    "clinics": ["Duler, Mapusa", "Candolim"],
+    "region": "Goa",
+    "phone": "+91 96570 61122",
+    "website": "expressionsdentalclinic.com",
+    "disclaimer": "General information, not medical advice. AI-generated video and voice.",
+    "vo": "Expressions Dental Clinic. Mapusa and Candolim, Goa."
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "_note": "Treatment-awareness reels (full-screen). Status: needs-doctor-review: Dr. Sandeep must check every medical statement before posting. Educational only: no claims of results, success rates, 'painless', 'best', 'permanent', prices, offers, before/after, testimonials, patient images or calls to book (NMC public notice R-13014/01/2024-Ethics). Every frame carries an 'AI-generated' mark. Footage: Pexels free stock video, no patients.",
+  "voice": {
+    "engine": "kokoro",
+    "name": "af_heart",
+    "speed": 0.94
+  },
+  "reels": [
+    {
+      "id": "dental-implants",
+      "layout": "full",
+      "theme": "#059dc0",
+      "music": "audio/music-digital-clouds.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "n/4014",
+          "kicker": "Tooth replacement",
+          "title": "Missing a tooth?",
+          "accent": "Missing",
+          "vo": "Missing a tooth? Here's how a dental implant replaces it, from the root up.",
+          "start": 0,
+          "rate": 0.35,
+          "fit": "band"
+        },
+        {
+          "footage": "n/4014",
+          "kicker": "What it is",
+          "title": "A new root for your tooth",
+          "body": "A small titanium post placed in the jawbone.",
+          "vo": "An implant is a small titanium post, placed in the jawbone, where the tooth's root used to be.",
+          "start": 1.5,
+          "rate": 1.0,
+          "fit": "band"
+        },
+        {
+          "footage": "n/4014",
+          "kicker": "How it works",
+          "title": "It heals into the bone",
+          "body": "Healing usually takes a few months.",
+          "vo": "Over the next few months, the bone heals around it, so it becomes a stable base.",
+          "start": 7,
+          "rate": 0.4,
+          "fit": "band"
+        },
+        {
+          "footage": "n/4014",
+          "kicker": "The final step",
+          "title": "A crown on top",
+          "body": "Shaded to match your other teeth.",
+          "vo": "Then a crown is fixed on top, shaded to match your other teeth.",
+          "start": 9,
+          "rate": 0.6,
+          "fit": "band"
+        },
+        {
+          "footage": "n/4018",
+          "kicker": "Good to know",
+          "title": "Neighbouring teeth stay untouched",
+          "body": "Care for it like a natural tooth.",
+          "vo": "Unlike a bridge, it doesn't need support from the teeth next to it. And you care for it just like a natural tooth.",
+          "fit": "band"
+        },
+        {
+          "kind": "outro",
+          "footage": "n/33590028",
+          "kicker": "Is it right for you?",
+          "title": "It starts with a check-up",
+          "accent": "check-up",
+          "vo": "Whether an implant suits you depends on your bone and gum health. Your dentist can check that with an exam and X-rays."
+        }
+      ]
+    },
+    {
+      "id": "all-on-4-implants",
+      "layout": "full",
+      "theme": "#04768f",
+      "music": "audio/music-digital-clouds.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "v/6631144",
+          "kicker": "Full-arch replacement",
+          "title": "Missing most of your teeth?",
+          "accent": "most",
+          "vo": "Missing most, or all, of your teeth in one jaw? Let's talk about All-on-4."
+        },
+        {
+          "footage": "p/33800640",
+          "kicker": "What it is",
+          "title": "A full set on four implants",
+          "body": "One fixed arch of teeth, held by four implants.",
+          "vo": "All-on-4 uses just four implants to hold a complete, fixed arch of teeth."
+        },
+        {
+          "footage": "n/6631153",
+          "kicker": "Fixed, not removable",
+          "title": "It stays in place",
+          "body": "Only your dentist removes it.",
+          "vo": "It's fixed in place, so you don't take it out at night, like a regular denture.",
+          "fit": "band"
+        },
+        {
+          "footage": "n/8413547",
+          "kicker": "Careful planning",
+          "title": "Planned with 3D scans",
+          "body": "To place each implant at the right angle.",
+          "vo": "Every case is planned with 3D scans, to place each implant at the right angle.",
+          "fit": "band"
+        },
+        {
+          "footage": "n/6502008",
+          "kicker": "Good to know",
+          "title": "Not right for everyone",
+          "body": "It depends on your bone and overall health.",
+          "vo": "It isn't right for everyone. It depends on your bone, your gums, and your overall health.",
+          "fit": "band"
+        },
+        {
+          "kind": "outro",
+          "footage": "n/33590028",
+          "kicker": "Next step",
+          "title": "Ask for a full assessment",
+          "accent": "assessment",
+          "vo": "So if you're thinking about it, ask your dentist for a full assessment first."
+        }
+      ]
+    },
+    {
+      "id": "dental-veneers",
+      "layout": "full",
+      "theme": "#d2027f",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "n/5889027",
+          "kicker": "Cosmetic dentistry",
+          "title": "What are veneers, really?",
+          "accent": "veneers",
+          "vo": "Everyone talks about veneers. But what are they, really?",
+          "fit": "band"
+        },
+        {
+          "footage": "p/6627599",
+          "kicker": "What they are",
+          "title": "Thin, tooth-coloured shells",
+          "body": "Bonded to the front of your teeth.",
+          "vo": "Veneers are thin, tooth-coloured shells, bonded to the front surface of your teeth."
+        },
+        {
+          "footage": "n/8724231",
+          "kicker": "What they cover",
+          "title": "Chips, gaps and stains",
+          "body": "And teeth with an uneven shape.",
+          "vo": "They can cover chips, small gaps, stains that won't whiten, and uneven shapes.",
+          "fit": "band"
+        },
+        {
+          "footage": "n/6763399",
+          "kicker": "Worth knowing",
+          "title": "Usually not reversible",
+          "body": "A thin layer of enamel is often removed.",
+          "vo": "Here's the part people miss. A thin layer of enamel is often removed first, so it's usually not reversible."
+        },
+        {
+          "footage": "n/9786456",
+          "kicker": "Aftercare",
+          "title": "Brush, floss, don't bite hard things",
+          "body": "Treat them like your natural teeth.",
+          "vo": "Look after them like natural teeth. Brush, floss, and don't bite on hard things like ice or pens."
+        },
+        {
+          "kind": "outro",
+          "footage": "n/5889018",
+          "kicker": "Before you decide",
+          "title": "Talk through your options",
+          "accent": "options",
+          "vo": "Thinking about veneers? Talk it through with your dentist, and ask about every option first.",
+          "fit": "band"
+        }
+      ]
+    },
+    {
+      "id": "smile-design",
+      "layout": "full",
+      "theme": "#ad0068",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "n/15895643",
+          "kicker": "Cosmetic smile design",
+          "title": "What is smile designing?",
+          "accent": "smile",
+          "vo": "You've probably heard of smile designing. So, what is it exactly?"
+        },
+        {
+          "footage": "n/7297817",
+          "kicker": "The idea",
+          "title": "Planning the whole smile",
+          "body": "Not just one tooth at a time.",
+          "vo": "It means planning your smile as a whole, instead of fixing one tooth at a time."
+        },
+        {
+          "footage": "n/6630295",
+          "kicker": "What's considered",
+          "title": "Shape, size, shade and gums",
+          "body": "Matched to your face and features.",
+          "vo": "Your dentist looks at the shape, size and shade of your teeth, your gum line, and how it all fits your face.",
+          "fit": "band"
+        },
+        {
+          "footage": "n/30365278",
+          "kicker": "Digital planning",
+          "title": "See the plan first",
+          "body": "Using photos and 3D scans.",
+          "vo": "With photos and digital scans, you can often see the plan before any treatment starts."
+        },
+        {
+          "footage": "p/28407748",
+          "kicker": "How it's done",
+          "title": "Often a mix of treatments",
+          "body": "Like whitening, aligners or veneers.",
+          "vo": "The plan might combine a few treatments, like whitening, aligners, or veneers.",
+          "fit": "band"
+        },
+        {
+          "kind": "outro",
+          "footage": "n/9709780",
+          "kicker": "Curious?",
+          "title": "Start with a conversation",
+          "accent": "conversation",
+          "vo": "Every smile is different. So it starts with a conversation with your dentist."
+        }
+      ]
+    },
+    {
+      "id": "teeth-whitening",
+      "layout": "full",
+      "theme": "#059dc0",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "p/39842774",
+          "kicker": "Teeth whitening",
+          "title": "Teeth looking darker?",
+          "accent": "darker",
+          "vo": "Feel like your teeth are looking darker than before? You're not imagining it."
+        },
+        {
+          "footage": "n/19389080",
+          "kicker": "Why it happens",
+          "title": "Tea, coffee and tobacco",
+          "body": "Stains build up over time.",
+          "vo": "Tea, coffee, and tobacco all leave stains that build up over time."
+        },
+        {
+          "footage": "n/33337555",
+          "kicker": "Professional whitening",
+          "title": "Done under supervision",
+          "body": "Using whitening gels, after a check-up.",
+          "vo": "Professional whitening uses special gels, under a dentist's supervision, after a check-up."
+        },
+        {
+          "footage": "n/6630291",
+          "kicker": "Worth knowing",
+          "title": "Crowns and fillings don't whiten",
+          "body": "Some sensitivity for a few days is common.",
+          "vo": "Worth knowing. Crowns and fillings don't change colour, and some sensitivity for a few days is common."
+        },
+        {
+          "footage": "n/10568206",
+          "kicker": "Make it last",
+          "title": "Results fade with time",
+          "body": "Cut down on stain-causing food and drinks.",
+          "vo": "Results fade with time. Cutting down on tea, coffee and tobacco helps them last longer."
+        },
+        {
+          "kind": "outro",
+          "footage": "n/7803490",
+          "kicker": "First step",
+          "title": "Get your teeth checked first",
+          "accent": "checked",
+          "vo": "So before you whiten, get your teeth checked. It makes all the difference."
+        }
+      ]
+    },
+    {
+      "id": "clear-aligners",
+      "layout": "full",
+      "theme": "#d2027f",
+      "music": "audio/music-motivating-mornings.mp3",
+      "scenes": [
+        {
+          "kind": "hook",
+          "footage": "n/6967714",
+          "kicker": "An alternative to braces",
+          "title": "Straighter teeth, no wires?",
+          "accent": "wires",
+          "vo": "Want straighter teeth, but not the wires and brackets? Let's talk about clear aligners."
+        },
+        {
+          "footage": "p/13207280",
+          "kicker": "What they are",
+          "title": "Clear, removable trays",
+          "body": "Brands like Invisalign are one example.",
+          "vo": "Aligners are clear, removable trays. Invisalign is one well-known brand.",
+          "fit": "band"
+        },
+        {
+          "footage": "p/10896051",
+          "kicker": "How they work",
+          "title": "Small moves, step by step",
+          "body": "A new set every week or two.",
+          "vo": "Each set moves your teeth a tiny bit. You switch to a new set every week or two."
+        },
+        {
+          "footage": "p/28470229",
+          "kicker": "The commitment",
+          "title": "Worn 20 to 22 hours a day",
+          "body": "Out only to eat, drink and brush.",
+          "vo": "The key is wearing them twenty to twenty-two hours a day. You take them out only to eat and brush."
+        },
+        {
+          "footage": "v/6528789",
+          "kicker": "Good to know",
+          "title": "Not every case suits aligners",
+          "body": "Some need traditional braces.",
+          "vo": "Not every case suits aligners. Some still need traditional braces."
+        },
+        {
+          "kind": "outro",
+          "footage": "p/28407748",
+          "kicker": "Find out",
+          "title": "Ask which option fits you",
+          "accent": "fits",
+          "vo": "Your dentist can tell you which option fits your teeth best.",
+          "fit": "band"
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "clinics": ["Duler, Mapusa", "Candolim"],
+    "region": "Goa",
+    "phone": "+91 96570 61122",
+    "website": "expressionsdentalclinic.com",
+    "disclaimer": "General information, not medical advice. AI-generated video and voice.",
+    "vo": "Expressions Dental Clinic. Mapusa and Candolim, Goa."
+  }
+}

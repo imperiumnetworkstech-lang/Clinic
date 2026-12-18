@@ -7,6 +7,13 @@
       "runtimeArgs": ["react-router", "dev", "--port", "5173"],
       "cwd": "frontend",
       "port": 5173
+    },
+    {
+      "name": "reels-studio",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["remotion", "studio", "--no-open", "--port", "3001"],
+      "cwd": "marketing/reels-studio",
+      "port": 3001
     }
   ]
 }
