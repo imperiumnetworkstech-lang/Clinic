@@ -30,7 +30,7 @@ const SLIDES: Slide[] = [
     alt: 'Dr. Sandeep Rajalbandi and Dr. Santosh Rajalbandi smiling in blue scrubs',
     caption: 'Meet your dentists',
     fromReviews: false,
-    focus: 'object-top lg:object-[75%_45%] xl:object-[100%_45%]',
+    focus: 'object-top lg:object-[75%_45%]',
     ms: 5000,
   },
   {

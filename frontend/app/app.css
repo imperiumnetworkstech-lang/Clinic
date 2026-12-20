@@ -228,8 +228,8 @@ html[data-contrast='high'] footer {
       linear-gradient(
         to right,
         rgb(20 24 29 / 0.9) 0%,
-        rgb(20 24 29 / 0.82) 42%,
-        rgb(20 24 29 / 0) 62%
+        rgb(20 24 29 / 0.82) 40%,
+        rgb(20 24 29 / 0) 56%
       );
   }
 }
