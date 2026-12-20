@@ -71,6 +71,7 @@ The slugs are chosen for search intent, not legacy wording: "teeth-whitening" ov
 | Legacy                          | New                                                    |
 | ------------------------------- | ------------------------------------------------------ |
 | `/about`                        | `/about`                                               |
+| (new)                           | `/team`                                                |
 | `/service`                      | `/treatments`                                          |
 | `/service/view/1`               | `/treatments/general`                                  |
 | `/service/view/2`               | `/treatments/advanced`                                 |

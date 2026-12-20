@@ -16,7 +16,8 @@ import { WhatsAppIcon } from '../components/icons';
 import { Picture, type ImageName } from '../components/Picture';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { ClinicTour } from '../components/ClinicTour';
-import { DentistsFeature } from '../components/DentistsFeature';
+import { OpgFeature } from '../components/OpgFeature';
+import { TeamSection } from '../components/TeamSection';
 import { HeroSlider } from '../components/HeroSlider';
 import { WorkVideos } from '../components/WorkVideos';
 import { TreatmentMarquee } from '../components/TreatmentMarquee';
@@ -430,8 +431,9 @@ export default function Home() {
       <JsonLd data={[organizationSchema(), websiteSchema(), ...dentistSchemas()]} />
       <HeroSlider />
       <TreatmentMarquee />
-      <DentistsFeature />
+      <TeamSection />
       <ClinicTour />
+      <OpgFeature />
       <SmileResults />
       <WorkVideos />
       <ReviewThemes />

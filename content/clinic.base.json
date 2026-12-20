@@ -41,7 +41,11 @@
     },
     "contact": {
       "phones": [
-        { "display": "+91 96570 41122", "e164": "+919657041122", "label": "Helpdesk" },
+        {
+          "display": "+91 96570 41122",
+          "e164": "+919657041122",
+          "label": "Helpdesk"
+        },
         {
           "display": "+91 96570 61122",
           "e164": "+919657061122",
@@ -79,19 +83,53 @@
       "locality": "Mapusa",
       "region": "Goa",
       "country": "IN",
-      "geo": { "lat": 15.601039, "lng": 73.8156292, "source": "Google Maps place" },
+      "geo": {
+        "lat": 15.601039,
+        "lng": 73.8156292,
+        "source": "Google Maps place"
+      },
       "plusCode": "JR28+C7 Mapusa, Goa",
       "googlePlaceId": "ChIJmYZR3xjrvzsRqAmnoJfHNzA",
       "phone": "+919657061122",
       "openingHours": {
         "source": "Google Business Profile, read 2026-11-03 (client: use Google's hours)",
         "weekly": {
-          "monday": [{ "open": "10:00", "close": "20:00" }],
-          "tuesday": [{ "open": "10:00", "close": "20:00" }],
-          "wednesday": [{ "open": "10:00", "close": "20:00" }],
-          "thursday": [{ "open": "10:00", "close": "20:00" }],
-          "friday": [{ "open": "10:00", "close": "20:00" }],
-          "saturday": [{ "open": "10:00", "close": "20:00" }],
+          "monday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "tuesday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "wednesday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "thursday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "friday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "saturday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
           "sunday": []
         },
         "breaks": "[[CLIENT TO CONFIRM: lunch break?]]"
@@ -106,7 +144,11 @@
       "locality": "Candolim",
       "region": "Goa",
       "country": "IN",
-      "geo": { "lat": 15.5183639, "lng": 73.7648465, "source": "Google Maps place" },
+      "geo": {
+        "lat": 15.5183639,
+        "lng": 73.7648465,
+        "source": "Google Maps place"
+      },
       "googlePlaceId": "ChIJoVQsLpTBvzsRfnzH8QEw1sA",
       "phone": "+919657061122",
       "phoneNote": "Client: use the numbers from the website (both helpdesk numbers apply to both branches).",
@@ -117,22 +159,24 @@
     {
       "slug": "dr-sandeep",
       "name": "Dr. Sandeep",
-      "fullName": "[[CLIENT TO PROVIDE: full name]]",
+      "fullName": "Dr. Sandeep Rajalbandi",
       "qualifications": "M.D.S.",
-      "specialisation": "Root Canal & Cosmetic Specialist",
-      "evidence": "Named in website testimonials; listed on the 'Our Specialists' board visible in gallery photo photo-42.jpg; appears to be the doctor in most gallery photos (to confirm).",
+      "specialisation": "Root canal specialist and cosmetic dentist",
+      "evidence": "Named in website testimonials; listed on the 'Our Specialists' board visible in gallery photo photo-42.jpg; appears to be the doctor in most gallery photos (to confirm).; Name, photo and speciality supplied by the client on 2026-12-20",
       "registrationNumber": "[[CLIENT TO PROVIDE: Goa Dental Council registration no.]]",
       "experienceYears": "[[CLIENT TO PROVIDE]]",
       "bio": "[[CLIENT TO PROVIDE]]",
-      "photo": "[[CLIENT TO CONFIRM: is photo-38.jpg / photo-47.jpg Dr. Sandeep?]]",
+      "photo": "dentist-portrait-2.jpg (client, 2026-12-20)",
       "publish": false
     },
     {
       "slug": "dr-santosh",
       "name": "Dr. Santosh",
+      "fullName": "Dr. Santosh Rajalbandi",
+      "photo": "dentist-portrait-1.jpg (client, 2026-12-20)",
       "qualifications": "M.D.S.",
-      "specialisation": "Prosthodontist and Implantologist",
-      "evidence": "Signage photo only",
+      "specialisation": "Prosthodontist and implant specialist",
+      "evidence": "Signage photo only; Name, photo and speciality supplied by the client on 2026-12-20",
       "publish": false
     },
     {
@@ -146,9 +190,21 @@
     {
       "slug": "dr-sravani",
       "name": "Dr. Sravani",
+      "photo": "team-sravani.jpg (client, 2026-12-20)",
       "qualifications": "[[partly obscured on signage]]",
-      "specialisation": "Dental Surgeon",
-      "evidence": "Signage photo only",
+      "specialisation": "Dental surgeon",
+      "evidence": "Signage photo only; Name, photo and speciality supplied by the client on 2026-12-20",
+      "publish": false,
+      "fullName": "Dr. Sravani Rajalbandi"
+    },
+    {
+      "slug": "dr-yshanna-de-souza",
+      "name": "Dr. Yshanna De Souza",
+      "fullName": "Dr. Yshanna De Souza",
+      "photo": "team-yshanna.jpg (client, 2026-12-20)",
+      "qualifications": "[[CLIENT TO PROVIDE]]",
+      "specialisation": "Pediatric dentist",
+      "evidence": "Name, photo and speciality supplied by the client on 2026-12-20",
       "publish": false
     },
     {
@@ -166,9 +222,19 @@
       "specialisation": "Pedodontist (Kids Specialist)",
       "evidence": "Signage photo only",
       "publish": false
+    },
+    {
+      "slug": "dr-revanth-soonthodu",
+      "name": "Dr. Revanth S. Soonthodu",
+      "fullName": "Dr. Revanth S. Soonthodu",
+      "photo": "team-revanth.jpg (client, 2026-12-20)",
+      "qualifications": "[[CLIENT TO PROVIDE]]",
+      "specialisation": "Orthodontist (braces and Invisalign provider)",
+      "evidence": "Name, photo and speciality supplied by the client on 2026-12-20",
+      "publish": false
     }
   ],
-  "doctorsNote": "The legacy site has NO doctors page. These names were read from the specialists board in a shop-front photo of unknown date. None will be published until the client confirms the current team, full names, registration numbers, photos and bios.",
+  "doctorsNote": "The legacy site has NO doctors page. These names were read from the specialists board in a shop-front photo of unknown date. On 2026-12-20 the client supplied names, photos and specialities of Dr. Sandeep, Dr. Santosh and Dr. Sravani Rajalbandi, Dr. Yshanna De Souza and Dr. Revanth S. Soonthodu, which the website shows. Nothing else will be published until the client confirms the current team, full names, registration numbers, photos and bios.",
   "stats": {
     "note": "The legacy site shows no numeric stats. '100% Satisfaction' is a slider headline, not a measured stat, and will not be used.",
     "happyPatients": "[[CLIENT TO PROVIDE]]",
@@ -177,13 +243,41 @@
   "images": {
     "directory": "/frontend/public/images/original/",
     "items": [
-      { "file": "logo.png", "size": "500x176", "subject": "Logo" },
-      { "file": "favicon.png", "size": "100x100", "subject": "Favicon" },
-      { "file": "slider-1.jpg", "size": "1200x800", "subject": "Hero slider" },
-      { "file": "slider-2.jpg", "size": "1200x800", "subject": "Hero slider" },
-      { "file": "slider-3.jpg", "size": "1200x800", "subject": "Hero slider (doctor at desk)" },
-      { "file": "about-img.jpg", "size": "800x810", "subject": "Doctor portrait, arms crossed" },
-      { "file": "photo-38.jpg", "size": "1013x1350", "subject": "Doctor portrait at desk" },
+      {
+        "file": "logo.png",
+        "size": "500x176",
+        "subject": "Logo"
+      },
+      {
+        "file": "favicon.png",
+        "size": "100x100",
+        "subject": "Favicon"
+      },
+      {
+        "file": "slider-1.jpg",
+        "size": "1200x800",
+        "subject": "Hero slider"
+      },
+      {
+        "file": "slider-2.jpg",
+        "size": "1200x800",
+        "subject": "Hero slider"
+      },
+      {
+        "file": "slider-3.jpg",
+        "size": "1200x800",
+        "subject": "Hero slider (doctor at desk)"
+      },
+      {
+        "file": "about-img.jpg",
+        "size": "800x810",
+        "subject": "Doctor portrait, arms crossed"
+      },
+      {
+        "file": "photo-38.jpg",
+        "size": "1013x1350",
+        "subject": "Doctor portrait at desk"
+      },
       {
         "file": "photo-39.jpg",
         "size": "1013x1350",
@@ -199,8 +293,16 @@
         "size": "900x1200",
         "subject": "Shop front (Duler, Mapusa) with specialists board"
       },
-      { "file": "photo-47.jpg", "size": "800x1200", "subject": "Doctor standing in operatory" },
-      { "file": "photo-49.jpg", "size": "800x1200", "subject": "Microscope-assisted treatment" },
+      {
+        "file": "photo-47.jpg",
+        "size": "800x1200",
+        "subject": "Doctor standing in operatory"
+      },
+      {
+        "file": "photo-49.jpg",
+        "size": "800x1200",
+        "subject": "Microscope-assisted treatment"
+      },
       {
         "file": "photo-51.jpg",
         "size": "800x1200",
@@ -216,7 +318,11 @@
         "size": "800x1200",
         "subject": "Consultation in chair, patient visible"
       },
-      { "file": "photo-55.jpg", "size": "800x1200", "subject": "Treatment, patient visible" },
+      {
+        "file": "photo-55.jpg",
+        "size": "800x1200",
+        "subject": "Treatment, patient visible"
+      },
       {
         "file": "photo-56.jpg",
         "size": "1200x800",
@@ -232,14 +338,26 @@
         "size": "1200x800",
         "subject": "Doctor at desk with X-ray on screen"
       },
-      { "file": "photo-62.jpg", "size": "1200x800", "subject": "Doctor at desk with model" },
-      { "file": "news-2.png", "size": "320x226", "subject": "Blog: cartoon man brushing" },
+      {
+        "file": "photo-62.jpg",
+        "size": "1200x800",
+        "subject": "Doctor at desk with model"
+      },
+      {
+        "file": "news-2.png",
+        "size": "320x226",
+        "subject": "Blog: cartoon man brushing"
+      },
       {
         "file": "news-4.jpg",
         "size": "320x216",
         "subject": "Blog: clinical photo of oral cancer lesion on tongue"
       },
-      { "file": "news-6.png", "size": "320x160", "subject": "Blog: toothbrush clipart" }
+      {
+        "file": "news-6.png",
+        "size": "320x160",
+        "subject": "Blog: toothbrush clipart"
+      }
     ],
     "notes": "All alt text on the legacy site is 'portfolio', 'logo' or empty. Gallery contains clinic/doctor photos, not before/after cases. Photos with identifiable patients need written consent before reuse."
   },

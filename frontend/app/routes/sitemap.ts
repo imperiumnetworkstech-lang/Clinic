@@ -10,6 +10,7 @@ const STATIC_PATHS = [
   { path: '/contact', priority: '0.8' },
   { path: '/gallery', priority: '0.8' },
   { path: '/about', priority: '0.7' },
+  { path: '/team', priority: '0.7' },
   { path: '/emergency-dentist-goa', priority: '0.7' },
   { path: '/faq', priority: '0.5' },
   { path: '/reviews', priority: '0.6' },

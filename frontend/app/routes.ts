@@ -10,6 +10,7 @@ export default [
   route('treatments/:slug', 'routes/treatment.tsx'),
   route('gallery', 'routes/gallery.tsx'),
   route('about', 'routes/about.tsx'),
+  route('team', 'routes/team.tsx'),
   route('contact', 'routes/contact.tsx'),
   route('faq', 'routes/faq.tsx'),
   route('reviews', 'routes/reviews.tsx'),

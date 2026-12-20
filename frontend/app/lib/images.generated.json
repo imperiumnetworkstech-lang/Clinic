@@ -29,15 +29,15 @@
     "height": 715,
     "widths": [400, 536]
   },
-  "dentists-together": {
-    "width": 1280,
-    "height": 960,
-    "widths": [400, 640, 960, 1280]
-  },
   "favicon": {
     "width": 100,
     "height": 100,
     "widths": [100]
+  },
+  "hero-consultation": {
+    "width": 1080,
+    "height": 1300,
+    "widths": [400, 640, 960, 1080]
   },
   "hero-dentists-phone": {
     "width": 1000,
@@ -45,9 +45,9 @@
     "widths": [400, 640, 960, 1000]
   },
   "hero-dentists": {
-    "width": 2300,
-    "height": 1204,
-    "widths": [400, 640, 960, 1280, 2300]
+    "width": 3000,
+    "height": 1450,
+    "widths": [400, 640, 960, 1280, 3000]
   },
   "logo": {
     "width": 500,
@@ -68,6 +68,11 @@
     "width": 320,
     "height": 160,
     "widths": [320]
+  },
+  "opg-poster": {
+    "width": 480,
+    "height": 600,
+    "widths": [400, 480]
   },
   "photo-38": {
     "width": 1013,
@@ -118,11 +123,6 @@
     "width": 800,
     "height": 1200,
     "widths": [400, 640, 800]
-  },
-  "photo-56": {
-    "width": 1200,
-    "height": 800,
-    "widths": [400, 640, 960, 1200]
   },
   "photo-57": {
     "width": 1200,
@@ -479,20 +479,20 @@
     "height": 960,
     "widths": [400, 640, 720]
   },
-  "slider-1": {
-    "width": 1200,
-    "height": 800,
-    "widths": [400, 640, 960, 1200]
+  "team-revanth": {
+    "width": 1086,
+    "height": 1449,
+    "widths": [400, 640, 960, 1086]
   },
-  "slider-2": {
-    "width": 1200,
-    "height": 800,
-    "widths": [400, 640, 960, 1200]
+  "team-sravani": {
+    "width": 1004,
+    "height": 1339,
+    "widths": [400, 640, 960, 1004]
   },
-  "slider-3": {
-    "width": 1200,
-    "height": 800,
-    "widths": [400, 640, 960, 1200]
+  "team-yshanna": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [400, 640, 960, 1086]
   },
   "tour-stop-1": {
     "width": 720,

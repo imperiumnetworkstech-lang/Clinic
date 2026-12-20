@@ -235,9 +235,6 @@ html[data-contrast='high'] footer {
     transform: scale(1.1) translate3d(-1.5%, -1%, 0);
     transition: transform 5s linear;
   }
-  .hero-photo-alt.is-active {
-    transform: scale(1.1) translate3d(1.5%, 1%, 0);
-  }
 
   /* Text rises in once on load. The heading moves without fading so it never delays LCP. */
   .hero-rise {

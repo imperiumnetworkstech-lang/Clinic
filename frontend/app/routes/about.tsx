@@ -2,6 +2,7 @@ import { ArrowRight, HeartHandshake, MessageCircleQuestion, ShieldCheck } from '
 import { Link } from 'react-router';
 import clinicData from '../../../content/clinic.json';
 import { ClinicTour } from '../components/ClinicTour';
+import { OpgFeature } from '../components/OpgFeature';
 import { PageHeader } from '../components/PageHeader';
 import { Picture, type ImageName } from '../components/Picture';
 import { Card, IconTile } from '../components/ui/primitives';
@@ -95,6 +96,8 @@ export default function About() {
 
       <ClinicTour />
 
+      <OpgFeature />
+
       <section className="bg-surface py-16 md:py-20">
         <div className={container}>
           <h2 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] font-bold">
@@ -116,6 +119,9 @@ export default function About() {
             </Link>
             <Link to="/treatments" viewTransition className={button.secondary}>
               See our treatments
+            </Link>
+            <Link to="/team" viewTransition className={button.secondary}>
+              Meet our team
             </Link>
           </div>
         </div>

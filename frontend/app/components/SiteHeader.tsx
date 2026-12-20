@@ -28,7 +28,12 @@ function useHideOnScroll(): boolean {
 }
 
 const navLink =
-  'inline-flex min-h-11 items-center gap-1 rounded-full px-2 font-medium whitespace-nowrap lg:px-4 text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 data-[state=open]:bg-neutral-100 data-[state=open]:text-neutral-950';
+  'inline-flex min-h-11 items-center gap-1 rounded-full px-2 font-medium whitespace-nowrap lg:px-3 text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 data-[state=open]:bg-neutral-100 data-[state=open]:text-neutral-950';
+
+const NARROW_HIDDEN: Record<string, string> = {
+  '/team': 'hidden lg:block',
+  '/faq': 'hidden xl:block',
+};
 
 function TreatmentsMenu() {
   return (
@@ -146,8 +151,8 @@ export function SiteHeader() {
             {NAV_LINKS.slice(1).map((link) => (
               <NavigationMenu.Item
                 key={link.href}
-                // Tablets and small laptops have no room for every link; the FAQ is still in the footer.
-                className={link.href === '/faq' ? 'hidden xl:block' : undefined}
+                // Tablets and small laptops have no room for every link; the footer has them all.
+                className={NARROW_HIDDEN[link.href]}
               >
                 <NavigationMenu.Link asChild>
                   <Link to={link.href} prefetch="intent" viewTransition className={navLink}>

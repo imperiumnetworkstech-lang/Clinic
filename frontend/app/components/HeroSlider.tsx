@@ -1,5 +1,5 @@
 import { ArrowRight, MapPin, Pause, Play, Star } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { WhatsAppIcon } from './icons';
 import { Picture, type ImageName } from './Picture';
@@ -7,66 +7,101 @@ import { branches, googleRating, whatsappLink } from '../lib/clinic';
 import { treatmentCount } from '../lib/treatments';
 import { button, container } from '../lib/ui';
 
-/** How long each photo stays up; the progress bar's CSS animation is the single clock. */
-const SLIDE_MS = 4000;
-
 const GENERAL_ENQUIRY = 'Hello Expressions Dental Clinic, I would like to book an appointment.';
 
 interface Slide {
   image: ImageName;
   phoneImage?: ImageName;
+  /** Upright clip, shown at the top on phones and on the right on desktops; `image` is its poster. */
+  video?: string;
   alt: string;
   caption: string;
   /** The caption is a recurring theme of the clinic's Google reviews, not a new claim. */
   fromReviews: boolean;
   focus: string;
+  /** How long the slide stays up; the progress bar's CSS animation is the single clock. */
+  ms: number;
 }
 
 const SLIDES: Slide[] = [
   {
     image: 'hero-dentists',
     phoneImage: 'hero-dentists-phone',
-    alt: 'The two dentists at Expressions Dental Clinic in blue scrubs, arms crossed and smiling',
+    alt: 'Dr. Sandeep Rajalbandi and Dr. Santosh Rajalbandi smiling in blue scrubs',
     caption: 'Meet your dentists',
     fromReviews: false,
-    focus: 'object-top lg:object-right-top',
+    focus: 'object-top lg:object-[100%_45%]',
+    ms: 5000,
   },
   {
-    image: 'slider-1',
-    alt: 'A dentist treating a patient in the dental chair at Expressions Dental Clinic',
-    caption: 'A pain-free experience',
-    fromReviews: true,
-    focus: 'object-[70%_center]',
-  },
-  {
-    image: 'photo-56',
-    alt: 'The dentist explaining an X-ray to two patients at his desk',
+    image: 'hero-consultation',
+    video: '/videos/hero-consultation.mp4',
+    alt: 'A dentist explaining an X-ray on a large screen to two patients',
     caption: 'Options explained clearly',
     fromReviews: true,
-    focus: 'object-[75%_center]',
-  },
-  {
-    image: 'slider-2',
-    alt: 'The dentist showing a dental model to two patients',
-    caption: 'Questions answered before we begin',
-    fromReviews: true,
-    focus: 'object-[55%_30%]',
-  },
-  {
-    image: 'slider-3',
-    alt: 'The dentist smiling at his desk in the clinic',
-    caption: 'A friendly, at-home atmosphere',
-    fromReviews: true,
-    focus: 'object-[65%_30%]',
+    focus: 'object-[50%_70%] sm:object-[50%_22%]',
+    ms: 6500,
   },
 ];
+
+/** Plays from the start each time its slide comes up, and stops with the slideshow. */
+function SlideVideo({
+  slide,
+  src,
+  active,
+  running,
+  onEnded,
+}: {
+  slide: Slide;
+  src: string;
+  active: boolean;
+  running: boolean;
+  onEnded: () => void;
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    if (active && video.current) video.current.currentTime = 0;
+  }, [active]);
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (active && running) element.play().catch(() => undefined);
+    else element.pause();
+  }, [active, running]);
+
+  return (
+    <div className="absolute inset-x-0 top-0 h-[26rem] [mask-image:linear-gradient(to_top,transparent,black_45%)] md:h-[36rem] lg:left-auto lg:h-full lg:w-[58%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]">
+      <Picture
+        name={slide.image}
+        alt={slide.alt}
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        className="block size-full"
+        imgClassName={`size-full object-cover ${slide.focus}`}
+      />
+      <video
+        ref={video}
+        src={src}
+        muted
+        playsInline
+        preload="auto"
+        tabIndex={-1}
+        aria-hidden="true"
+        onPlaying={() => setStarted(true)}
+        onEnded={onEnded}
+        className={`absolute inset-0 size-full object-cover ${slide.focus} ${started ? '' : 'opacity-0'}`}
+      />
+    </div>
+  );
+}
 
 export function HeroSlider() {
   const [active, setActive] = useState(0);
   // Nothing moves until the client has checked the visitor's motion preference.
   const [canAutoplay, setCanAutoplay] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -78,8 +113,10 @@ export function HeroSlider() {
     return () => query.removeEventListener('change', sync);
   }, []);
 
-  const running = canAutoplay && !paused && !hovered;
-  const next = () => setActive((index) => (index + 1) % SLIDES.length);
+  const running = canAutoplay && !paused;
+  // Ignored unless that slide is still showing, so the bar and the video never both move it on.
+  const advanceFrom = (slide: number) =>
+    setActive((index) => (index === slide ? (index + 1) % SLIDES.length : index));
   const current = SLIDES[active];
 
   return (
@@ -88,11 +125,9 @@ export function HeroSlider() {
       aria-labelledby="hero-title"
       aria-roledescription="carousel"
       className="relative isolate overflow-hidden bg-neutral-950 text-white"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
     >
       {SLIDES.map((slide, index) =>
-        // The first photo is the LCP image; the rest load after hydration so they never compete.
+        // The first photo is the LCP image; the video loads after hydration so it never competes.
         index === 0 || mounted ? (
           <div
             key={slide.image}
@@ -101,17 +136,27 @@ export function HeroSlider() {
               index === active ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <Picture
-              name={slide.image}
-              phoneName={slide.phoneImage}
-              alt={slide.alt}
-              sizes="100vw"
-              priority={index === 0}
-              className="block size-full"
-              imgClassName={`hero-photo size-full object-cover ${slide.focus} ${
-                index % 2 === 1 ? 'hero-photo-alt' : ''
-              } ${mounted && index === active ? 'is-active' : ''}`}
-            />
+            {slide.video ? (
+              <SlideVideo
+                slide={slide}
+                src={slide.video}
+                active={index === active}
+                running={running}
+                onEnded={() => advanceFrom(index)}
+              />
+            ) : (
+              <Picture
+                name={slide.image}
+                phoneName={slide.phoneImage}
+                alt={slide.alt}
+                sizes="100vw"
+                priority={index === 0}
+                className="block size-full"
+                imgClassName={`hero-photo size-full object-cover ${slide.focus} ${
+                  mounted && index === active ? 'is-active' : ''
+                }`}
+              />
+            )}
           </div>
         ) : null,
       )}
@@ -195,7 +240,7 @@ export function HeroSlider() {
           </dl>
         </div>
 
-        {/* Slide controls: caption, one progress bar per photo, and a pause button (WCAG 2.2.2). */}
+        {/* Slide controls: caption, one progress bar per slide, and a pause button (WCAG 2.2.2). */}
         <div className="mt-10 flex items-center gap-4 lg:absolute lg:inset-x-8 lg:bottom-8 lg:mt-0">
           <div className="min-w-0 flex-1">
             <p className="flex items-baseline gap-3 text-sm" aria-live="polite">
@@ -215,7 +260,7 @@ export function HeroSlider() {
                   key={slide.image}
                   type="button"
                   onClick={() => setActive(index)}
-                  aria-label={`Show photo ${index + 1}: ${slide.caption}`}
+                  aria-label={`Show slide ${index + 1}: ${slide.caption}`}
                   aria-current={index === active}
                   className="group relative -my-5 flex h-11 flex-1 items-center"
                 >
@@ -230,12 +275,12 @@ export function HeroSlider() {
                       style={
                         index === active && canAutoplay
                           ? {
-                              animationDuration: `${SLIDE_MS}ms`,
+                              animationDuration: `${slide.ms}ms`,
                               animationPlayState: running ? 'running' : 'paused',
                             }
                           : undefined
                       }
-                      onAnimationEnd={index === active ? next : undefined}
+                      onAnimationEnd={() => advanceFrom(index)}
                     />
                   </span>
                 </button>
@@ -246,7 +291,7 @@ export function HeroSlider() {
             <button
               type="button"
               onClick={() => setPaused((value) => !value)}
-              aria-label={paused ? 'Play the photo slideshow' : 'Pause the photo slideshow'}
+              aria-label={paused ? 'Play the slideshow' : 'Pause the slideshow'}
               className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur-md transition-colors hover:bg-white/20"
             >
               {paused ? <Play size={18} fill="currentColor" /> : <Pause size={18} />}
