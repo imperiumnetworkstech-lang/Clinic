@@ -30,7 +30,7 @@ const SLIDES: Slide[] = [
     alt: 'Dr. Sandeep Rajalbandi and Dr. Santosh Rajalbandi smiling in blue scrubs',
     caption: 'Meet your dentists',
     fromReviews: false,
-    focus: 'object-top lg:object-[100%_45%]',
+    focus: 'object-top lg:object-[75%_45%] xl:object-[100%_45%]',
     ms: 5000,
   },
   {
@@ -161,11 +161,8 @@ export function HeroSlider() {
         ) : null,
       )}
 
-      {/* Legibility: darkest where the text sits (bottom on phones, left on desktops). */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-neutral-950 via-neutral-950/70 to-neutral-950/25 lg:bg-gradient-to-r lg:from-neutral-950/90 lg:via-neutral-950/60 lg:to-neutral-950/5"
-      />
+      {/* Legibility: dark only where the text sits, so the faces keep their natural brightness. */}
+      <div aria-hidden="true" className="hero-shade absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
         className="hero-glow absolute -top-40 -left-40 -z-10 hidden size-[34rem] rounded-full bg-primary-600/15 blur-3xl lg:block"
@@ -184,7 +181,7 @@ export function HeroSlider() {
           </p>
           <h1
             id="hero-title"
-            className="hero-rise-still mt-6 text-[clamp(2.4rem,1.6rem+3.6vw,4.5rem)] leading-[1.04] font-extrabold tracking-[-0.035em]"
+            className="hero-rise-still mt-6 text-[clamp(2.4rem,1.6rem+3.6vw,4.5rem)] lg:max-xl:max-w-[26rem] lg:max-xl:text-[3.2rem] leading-[1.04] font-extrabold tracking-[-0.035em]"
           >
             Gentle, modern dentistry for{' '}
             <span className="hero-shimmer bg-gradient-to-r from-primary-300 via-primary-200 to-primary-300 bg-[length:200%_auto] bg-clip-text text-transparent">
@@ -192,7 +189,7 @@ export function HeroSlider() {
             </span>
           </h1>
           <p
-            className="hero-rise mt-6 max-w-xl lg:max-w-[21rem] xl:max-w-xl text-[clamp(1.075rem,1rem+0.35vw,1.25rem)] leading-relaxed text-white/85"
+            className="hero-rise mt-6 max-w-xl lg:max-w-[21rem] xl:max-w-[30rem] text-[clamp(1.075rem,1rem+0.35vw,1.25rem)] leading-relaxed text-white/85"
             style={{ animationDelay: '120ms' }}
           >
             From check-ups and root canals to implants and smile makeovers, we explain every option

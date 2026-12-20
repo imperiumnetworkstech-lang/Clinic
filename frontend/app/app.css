@@ -211,6 +211,29 @@ html[data-contrast='high'] footer {
 
 /* Home hero slider. The progress bar is the slideshow's clock, so it runs whenever autoplay is
    on (the component only enables autoplay when the visitor has not asked for reduced motion). */
+/* Cover text backing: bottom-up on phones; on desktops the left side, the heading and the controls. */
+.hero-shade {
+  background: linear-gradient(
+    to top,
+    rgb(20 24 29) 0%,
+    rgb(20 24 29 / 0.75) 45%,
+    rgb(20 24 29 / 0) 72%
+  );
+}
+@media (min-width: 1024px) {
+  .hero-shade {
+    background:
+      linear-gradient(to top, rgb(20 24 29 / 0.6) 0%, rgb(20 24 29 / 0) 18%),
+      radial-gradient(ellipse 56% 48% at 22% 32%, rgb(20 24 29 / 0.8) 45%, rgb(20 24 29 / 0) 100%),
+      linear-gradient(
+        to right,
+        rgb(20 24 29 / 0.9) 0%,
+        rgb(20 24 29 / 0.82) 42%,
+        rgb(20 24 29 / 0) 62%
+      );
+  }
+}
+
 .hero-progress {
   animation-name: hero-progress;
   animation-timing-function: linear;
