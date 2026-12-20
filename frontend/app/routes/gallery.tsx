@@ -21,7 +21,7 @@ export function meta() {
 
 /** Equal boxes: two columns on phones, three on tablets, one row of six on desktops. */
 const jumpLink =
-  'flex min-h-16 items-center justify-between gap-2 rounded-2xl bg-white px-4 py-2 leading-snug font-semibold ring-1 ring-neutral-300 transition hover:bg-primary-600 hover:text-white hover:ring-primary-600';
+  'flex min-h-12 items-center justify-between gap-2 rounded-full bg-white px-4 font-semibold whitespace-nowrap ring-1 ring-neutral-300 transition hover:bg-primary-600 hover:text-white hover:ring-primary-600';
 
 export default function Gallery() {
   useScrollReveal();
@@ -42,7 +42,7 @@ export default function Gallery() {
         >
           {galleryGroups.map((group) => (
             <a key={group.id} href={`#${group.id}`} className={jumpLink}>
-              {group.title}
+              {group.shortTitle}
               <span className="text-sm opacity-70">{group.cases.length}</span>
             </a>
           ))}

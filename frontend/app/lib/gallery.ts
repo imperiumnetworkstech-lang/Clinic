@@ -18,6 +18,8 @@ export interface GalleryCase {
 export interface GalleryGroup {
   id: GalleryGroupId;
   title: string;
+  /** One or two words, so the jump buttons stay on one line on phones. */
+  shortTitle: string;
   blurb: string;
   /** Treatment pages that cover this kind of problem. */
   treatments: string[];
@@ -34,6 +36,7 @@ export const galleryGroups: GalleryGroup[] = [
   {
     id: 'smile-makeovers',
     title: 'Smile makeovers',
+    shortTitle: 'Makeovers',
     blurb: 'Brighter, more even smiles that still look natural.',
     treatments: ['smile-designing', 'laminate-veneers'],
     cases: [
@@ -57,6 +60,7 @@ export const galleryGroups: GalleryGroup[] = [
   {
     id: 'missing-teeth',
     title: 'Gaps and missing teeth',
+    shortTitle: 'Missing teeth',
     blurb: 'Gaps filled so patients can smile and chew with confidence.',
     treatments: ['dental-implants'],
     cases: [result('30'), result('18'), result('06'), result('03'), result('01')],
@@ -64,6 +68,7 @@ export const galleryGroups: GalleryGroup[] = [
   {
     id: 'full-smiles',
     title: 'A full set of teeth again',
+    shortTitle: 'Full smiles',
     blurb: 'For patients who had lost most or all of their visible teeth.',
     treatments: ['dentures', 'dental-implants'],
     cases: [result('26'), result('24'), result('23')],
@@ -71,6 +76,7 @@ export const galleryGroups: GalleryGroup[] = [
   {
     id: 'worn-teeth',
     title: 'Worn and chipped teeth',
+    shortTitle: 'Worn teeth',
     blurb: 'Teeth rebuilt to a healthy shape, size and colour.',
     treatments: ['dental-crowns', 'ceramic-crowns', 'cad-cam-crowns'],
     cases: [result('14'), result('17'), result('02'), result('04')],
@@ -78,6 +84,7 @@ export const galleryGroups: GalleryGroup[] = [
   {
     id: 'close-ups',
     title: 'The detail, up close',
+    shortTitle: 'Close-ups',
     blurb: 'A closer look at shape, colour and fit.',
     treatments: ['dental-crowns', 'ceramic-crowns'],
     cases: [
