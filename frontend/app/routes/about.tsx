@@ -1,6 +1,7 @@
 import { ArrowRight, HeartHandshake, MessageCircleQuestion, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router';
 import clinicData from '../../../content/clinic.json';
+import { ClinicTour } from '../components/ClinicTour';
 import { PageHeader } from '../components/PageHeader';
 import { Picture, type ImageName } from '../components/Picture';
 import { Card, IconTile } from '../components/ui/primitives';
@@ -21,8 +22,14 @@ export function meta() {
 const STORY = clinicData.clinic.legacyAbout.slice(2);
 
 const PHOTOS: Array<{ name: ImageName; alt: string }> = [
-  { name: 'photo-38', alt: 'Dentist smiling at the consultation desk' },
-  { name: 'photo-47', alt: 'Dentist standing beside the dental chair' },
+  {
+    name: 'dentists-standing',
+    alt: 'The clinic’s two dentists in blue scrubs',
+  },
+  {
+    name: 'dentist-at-clinic',
+    alt: 'One of the dentists in front of the Expressions Dental Clinic sign',
+  },
   { name: 'photo-62', alt: 'Dentist explaining with a dental model at the desk' },
   { name: 'photo-42', alt: 'Shop front of Expressions Dental Clinic in Duler, Mapusa' },
 ];
@@ -85,6 +92,8 @@ export default function About() {
           ))}
         </div>
       </section>
+
+      <ClinicTour />
 
       <section className="bg-surface py-16 md:py-20">
         <div className={container}>

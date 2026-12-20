@@ -12,30 +12,51 @@ const SLIDE_MS = 4000;
 
 const GENERAL_ENQUIRY = 'Hello Expressions Dental Clinic, I would like to book an appointment.';
 
-/** Captions are the recurring themes of the clinic's Google reviews, not new claims. */
-const SLIDES: Array<{ image: ImageName; alt: string; caption: string; focus: string }> = [
+interface Slide {
+  image: ImageName;
+  phoneImage?: ImageName;
+  alt: string;
+  caption: string;
+  /** The caption is a recurring theme of the clinic's Google reviews, not a new claim. */
+  fromReviews: boolean;
+  focus: string;
+}
+
+const SLIDES: Slide[] = [
+  {
+    image: 'hero-dentists',
+    phoneImage: 'hero-dentists-phone',
+    alt: 'The two dentists at Expressions Dental Clinic in blue scrubs, arms crossed and smiling',
+    caption: 'Meet your dentists',
+    fromReviews: false,
+    focus: 'object-top lg:object-right-top',
+  },
   {
     image: 'slider-1',
     alt: 'A dentist treating a patient in the dental chair at Expressions Dental Clinic',
     caption: 'A pain-free experience',
+    fromReviews: true,
     focus: 'object-[70%_center]',
   },
   {
     image: 'photo-56',
     alt: 'The dentist explaining an X-ray to two patients at his desk',
     caption: 'Options explained clearly',
+    fromReviews: true,
     focus: 'object-[75%_center]',
   },
   {
     image: 'slider-2',
     alt: 'The dentist showing a dental model to two patients',
     caption: 'Questions answered before we begin',
+    fromReviews: true,
     focus: 'object-[55%_30%]',
   },
   {
     image: 'slider-3',
     alt: 'The dentist smiling at his desk in the clinic',
     caption: 'A friendly, at-home atmosphere',
+    fromReviews: true,
     focus: 'object-[65%_30%]',
   },
 ];
@@ -59,7 +80,7 @@ export function HeroSlider() {
 
   const running = canAutoplay && !paused && !hovered;
   const next = () => setActive((index) => (index + 1) % SLIDES.length);
-  const caption = SLIDES[active]?.caption ?? '';
+  const current = SLIDES[active];
 
   return (
     <section
@@ -82,6 +103,7 @@ export function HeroSlider() {
           >
             <Picture
               name={slide.image}
+              phoneName={slide.phoneImage}
               alt={slide.alt}
               sizes="100vw"
               priority={index === 0}
@@ -105,9 +127,9 @@ export function HeroSlider() {
       />
 
       <div
-        className={`${container} relative flex min-h-[40rem] flex-col justify-end pt-36 pb-6 sm:min-h-[42rem] lg:min-h-[48rem] lg:justify-center lg:pt-16 lg:pb-32`}
+        className={`${container} relative flex min-h-[40rem] flex-col justify-end pt-64 pb-6 md:pt-[28rem] sm:min-h-[42rem] lg:min-h-[48rem] lg:justify-center lg:pt-16 lg:pb-32`}
       >
-        <div className="max-w-2xl">
+        <div className="max-w-2xl lg:max-w-[36rem]">
           <p
             className="hero-rise inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur-md"
             style={{ animationDelay: '0ms' }}
@@ -125,7 +147,7 @@ export function HeroSlider() {
             </span>
           </h1>
           <p
-            className="hero-rise mt-6 max-w-xl text-[clamp(1.075rem,1rem+0.35vw,1.25rem)] leading-relaxed text-white/85"
+            className="hero-rise mt-6 max-w-xl lg:max-w-[21rem] xl:max-w-xl text-[clamp(1.075rem,1rem+0.35vw,1.25rem)] leading-relaxed text-white/85"
             style={{ animationDelay: '120ms' }}
           >
             From check-ups and root canals to implants and smile makeovers, we explain every option
@@ -181,8 +203,10 @@ export function HeroSlider() {
                 {String(active + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
               </span>
               <span key={active} className="hero-caption truncate font-semibold">
-                {caption}
-                <span className="font-normal text-white/60"> · from our Google reviews</span>
+                {current?.caption}
+                {current?.fromReviews && (
+                  <span className="font-normal text-white/60"> · from our Google reviews</span>
+                )}
               </span>
             </p>
             <div className="mt-3 flex gap-2">

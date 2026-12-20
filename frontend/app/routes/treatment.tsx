@@ -2,11 +2,13 @@ import { ArrowRight, CalendarPlus, CheckCircle2, Info, Phone } from 'lucide-reac
 import type { ReactNode } from 'react';
 import { data, Link, redirect } from 'react-router';
 import { WhatsAppIcon } from '../components/icons';
+import { BeforeAfter } from '../components/BeforeAfter';
 import { JsonLd } from '../components/JsonLd';
 import { PageHeader } from '../components/PageHeader';
 import { Accordion } from '../components/ui/Accordion';
 import { primaryPhone, whatsappLink } from '../lib/clinic';
 import { loadTreatment } from '../lib/content.server';
+import { galleryGroupFor } from '../lib/gallery';
 import { legacyRedirect } from '../lib/redirects';
 import { faqSchema, pageMeta, procedureSchema } from '../lib/seo';
 import { CATEGORIES, getTreatment, treatmentHref } from '../lib/treatments';
@@ -46,6 +48,7 @@ export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
   const { treatment } = loaderData;
   const category = CATEGORIES[treatment.category];
   const related = treatment.related.map(getTreatment).filter((item) => item !== undefined);
+  const results = galleryGroupFor(treatment.slug);
   const bookHref = `/book?treatment=${treatment.slug}`;
 
   return (
@@ -108,6 +111,30 @@ export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
               ))}
             </ol>
           </Section>
+
+          {results && (
+            <Section title="Smiles from our clinic">
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {results.cases.slice(0, 2).map((item) => (
+                  <li key={item.id}>
+                    <BeforeAfter item={item} subject={results.title} />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-muted">
+                Examples of {results.title.toLowerCase()}. The treatment used differs from patient
+                to patient, and results vary.
+              </p>
+              <Link
+                to={`/gallery#${results.id}`}
+                viewTransition
+                className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-link hover:underline"
+              >
+                See more before and after photos
+                <ArrowRight size={16} />
+              </Link>
+            </Section>
+          )}
 
           <Section title="Aftercare">
             <ul className="space-y-3">

@@ -10,7 +10,7 @@ const EXACT: Record<string, { to: string; status: 301 | 302 }> = {
   '/service/view/1': { to: '/treatments#general', status: 301 },
   '/service/view/2': { to: '/treatments#advanced', status: 301 },
   '/service/view/19': { to: '/treatments#cosmetic', status: 301 },
-  '/photo-gallery': { to: '/about', status: 301 },
+  '/photo-gallery': { to: '/gallery', status: 301 },
   '/single-blog.html': { to: '/blog', status: 301 },
   '/news': { to: '/blog', status: 301 },
   ...Object.fromEntries(

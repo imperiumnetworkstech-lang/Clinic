@@ -10,7 +10,7 @@ describe('legacy URL redirects', () => {
     ['/service/view/1', '/treatments#general', 301],
     ['/service/view/19', '/treatments#cosmetic', 301],
     ['/service/view/7', '/treatments', 301],
-    ['/photo-gallery', '/about', 301],
+    ['/photo-gallery', '/gallery', 301],
     ['/news/view/4', '/blog/oral-cancer-signs-symptoms-risk-factors', 301],
     ['/news/view/99', '/blog', 301],
     ['/news', '/blog', 301],

@@ -8,6 +8,7 @@ const STATIC_PATHS = [
   { path: '/treatments', priority: '0.9' },
   { path: '/book', priority: '0.9' },
   { path: '/contact', priority: '0.8' },
+  { path: '/gallery', priority: '0.8' },
   { path: '/about', priority: '0.7' },
   { path: '/emergency-dentist-goa', priority: '0.7' },
   { path: '/faq', priority: '0.5' },

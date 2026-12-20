@@ -28,7 +28,7 @@ function useHideOnScroll(): boolean {
 }
 
 const navLink =
-  'inline-flex min-h-11 items-center gap-1 rounded-full px-3 font-medium whitespace-nowrap lg:px-4 text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 data-[state=open]:bg-neutral-100 data-[state=open]:text-neutral-950';
+  'inline-flex min-h-11 items-center gap-1 rounded-full px-2 font-medium whitespace-nowrap lg:px-4 text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 data-[state=open]:bg-neutral-100 data-[state=open]:text-neutral-950';
 
 function TreatmentsMenu() {
   return (
@@ -144,7 +144,11 @@ export function SiteHeader() {
           <NavigationMenu.List className="flex items-center gap-1">
             <TreatmentsMenu />
             {NAV_LINKS.slice(1).map((link) => (
-              <NavigationMenu.Item key={link.href}>
+              <NavigationMenu.Item
+                key={link.href}
+                // Tablets and small laptops have no room for every link; the FAQ is still in the footer.
+                className={link.href === '/faq' ? 'hidden xl:block' : undefined}
+              >
                 <NavigationMenu.Link asChild>
                   <Link to={link.href} prefetch="intent" viewTransition className={navLink}>
                     {link.label}
@@ -166,8 +170,8 @@ export function SiteHeader() {
             <span className="hidden xl:inline">{primaryPhone.display}</span>
           </a>
           <Link to="/book" prefetch="intent" viewTransition className={buttonVariants()}>
-            <span className="lg:hidden">Book</span>
-            <span className="hidden lg:inline">Book appointment</span>
+            <span className="xl:hidden">Book</span>
+            <span className="hidden xl:inline">Book appointment</span>
           </Link>
         </div>
 

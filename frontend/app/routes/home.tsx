@@ -14,7 +14,11 @@ import type { ComponentType } from 'react';
 import { Link } from 'react-router';
 import { WhatsAppIcon } from '../components/icons';
 import { Picture, type ImageName } from '../components/Picture';
+import { BeforeAfter } from '../components/BeforeAfter';
+import { ClinicTour } from '../components/ClinicTour';
+import { DentistsFeature } from '../components/DentistsFeature';
 import { HeroSlider } from '../components/HeroSlider';
+import { WorkVideos } from '../components/WorkVideos';
 import { TreatmentMarquee } from '../components/TreatmentMarquee';
 import { TreatmentCategoryGrid } from '../components/TreatmentCategoryGrid';
 import { JsonLd } from '../components/JsonLd';
@@ -27,6 +31,7 @@ import {
   testimonials,
   whatsappLink,
 } from '../lib/clinic';
+import { featuredCases, galleryCount } from '../lib/gallery';
 import { revealDelay } from '../lib/reveal';
 import { dentistSchemas, organizationSchema, pageMeta, websiteSchema } from '../lib/seo';
 import { useScrollReveal } from '../lib/useScrollReveal';
@@ -102,6 +107,51 @@ function ReviewThemes() {
               </span>
               <h3 className="mt-5 text-lg font-bold">{title}</h3>
               <p className="mt-2 text-[0.975rem] text-muted">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- smile results */
+
+function SmileResults() {
+  return (
+    <section aria-labelledby="results-title" className="bg-neutral-950 py-20 text-white md:py-28">
+      <div className={container}>
+        <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold tracking-[0.14em] text-primary-300 uppercase">
+              Before and after
+            </p>
+            <h2
+              id="results-title"
+              className="mt-3 text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] leading-tight font-bold"
+            >
+              Real patients. Real results.
+            </h2>
+            <p className="mt-4 text-lg text-white/75">
+              See the same patients before and after treatment. We hide patients’ eyes to protect
+              their privacy. Results vary from person to person.
+            </p>
+          </div>
+          <Link
+            to="/gallery"
+            prefetch="intent"
+            viewTransition
+            className={`${button.onBrand} shrink-0`}
+          >
+            See all {galleryCount} results
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredCases.map((item, index) => (
+            <li key={item.id} data-reveal style={revealDelay(index)}>
+              <BeforeAfter item={item} subject={item.title} />
+              <p className="mt-4 font-display text-lg font-bold">{item.title}</p>
             </li>
           ))}
         </ul>
@@ -380,6 +430,10 @@ export default function Home() {
       <JsonLd data={[organizationSchema(), websiteSchema(), ...dentistSchemas()]} />
       <HeroSlider />
       <TreatmentMarquee />
+      <DentistsFeature />
+      <ClinicTour />
+      <SmileResults />
+      <WorkVideos />
       <ReviewThemes />
       <Treatments />
       <ClinicPhotos />

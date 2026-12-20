@@ -8,6 +8,7 @@ export default [
   route('book', 'routes/book.tsx'),
   route('treatments', 'routes/treatments.tsx'),
   route('treatments/:slug', 'routes/treatment.tsx'),
+  route('gallery', 'routes/gallery.tsx'),
   route('about', 'routes/about.tsx'),
   route('contact', 'routes/contact.tsx'),
   route('faq', 'routes/faq.tsx'),

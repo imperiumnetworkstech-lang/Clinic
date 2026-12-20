@@ -1,6 +1,7 @@
 /** Main site navigation (header, footer, More sheet). */
 export const NAV_LINKS = [
   { href: '/treatments', label: 'Treatments' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/about', label: 'About us' },
   { href: '/contact', label: 'Contact & hours' },
   { href: '/faq', label: 'FAQ' },

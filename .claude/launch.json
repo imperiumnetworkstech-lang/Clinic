@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "web",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["react-router", "dev", "--port", "5173"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/@react-router/dev/bin.js", "dev", "--port", "5173"],
       "cwd": "frontend",
       "port": 5173
     },

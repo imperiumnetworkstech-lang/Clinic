@@ -82,7 +82,7 @@ export default function App() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main">
+      <main id="main" className="overflow-x-clip">
         <Outlet />
       </main>
       <SiteFooter />
