@@ -19,6 +19,10 @@ export function meta() {
   });
 }
 
+/** Equal boxes: two columns on phones, three on tablets, one row of six on desktops. */
+const jumpLink =
+  'flex min-h-16 items-center justify-between gap-2 rounded-2xl bg-white px-4 py-2 leading-snug font-semibold ring-1 ring-neutral-300 transition hover:bg-primary-600 hover:text-white hover:ring-primary-600';
+
 export default function Gallery() {
   useScrollReveal();
   return (
@@ -32,23 +36,19 @@ export default function Gallery() {
           <ShieldCheck size={18} aria-hidden="true" className="shrink-0 text-secondary-600" />
           To protect our patients’ privacy, their eyes are always hidden.
         </p>
-        <nav aria-label="Gallery sections" className="mt-7 flex flex-wrap gap-2.5">
+        <nav
+          aria-label="Gallery sections"
+          className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6"
+        >
           {galleryGroups.map((group) => (
-            <a
-              key={group.id}
-              href={`#${group.id}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold ring-1 ring-neutral-300 transition hover:bg-primary-600 hover:text-white hover:ring-primary-600"
-            >
+            <a key={group.id} href={`#${group.id}`} className={jumpLink}>
               {group.title}
               <span className="text-sm opacity-70">{group.cases.length}</span>
             </a>
           ))}
-          <a
-            href="#work-videos"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold ring-1 ring-neutral-300 transition hover:bg-primary-600 hover:text-white hover:ring-primary-600"
-          >
-            <Play size={14} fill="currentColor" aria-hidden="true" />
+          <a href="#work-videos" className={jumpLink}>
             Videos
+            <Play size={14} fill="currentColor" aria-hidden="true" className="shrink-0" />
           </a>
         </nav>
       </PageHeader>
