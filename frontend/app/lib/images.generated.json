@@ -479,6 +479,11 @@
     "height": 960,
     "widths": [400, 640, 720]
   },
+  "team-deepa": {
+    "width": 1066,
+    "height": 1422,
+    "widths": [400, 640, 960, 1066]
+  },
   "team-revanth": {
     "width": 1086,
     "height": 1449,

@@ -3,8 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { WhatsAppIcon } from './icons';
 import { Picture, type ImageName } from './Picture';
-import { branches, googleRating, whatsappLink } from '../lib/clinic';
-import { treatmentCount } from '../lib/treatments';
+import { googleRating, treatedCases, whatsappLink } from '../lib/clinic';
 import { button, container } from '../lib/ui';
 
 const GENERAL_ENQUIRY = 'Hello Expressions Dental Clinic, I would like to book an appointment.';
@@ -216,7 +215,7 @@ export function HeroSlider() {
           </div>
 
           <dl
-            className="hero-rise mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/20 pt-7"
+            className="hero-rise mt-10 grid max-w-lg grid-cols-[repeat(3,auto)] justify-between gap-3 border-t sm:grid-cols-3 sm:justify-normal sm:gap-4 border-white/20 pt-7"
             style={{ animationDelay: '320ms' }}
           >
             <div>
@@ -227,12 +226,18 @@ export function HeroSlider() {
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-white/70">Treatments</dt>
-              <dd className="mt-1 font-display text-2xl font-bold">{treatmentCount}</dd>
+              <dt className="text-sm text-white/70">Treated cases</dt>
+              <dd className="mt-1 font-display text-xl font-bold whitespace-nowrap sm:text-2xl">
+                {treatedCases}
+              </dd>
             </div>
             <div>
-              <dt className="text-sm text-white/70">Clinics in Goa</dt>
-              <dd className="mt-1 font-display text-2xl font-bold">{branches.length}</dd>
+              <dt className="text-sm text-white/70">Branches</dt>
+              <dd className="mt-1 text-sm font-semibold whitespace-nowrap leading-snug sm:text-lg">
+                Mapusa, Goa
+                <br />
+                Candolim, Goa
+              </dd>
             </div>
           </dl>
         </div>

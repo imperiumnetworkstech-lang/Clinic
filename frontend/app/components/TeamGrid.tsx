@@ -16,6 +16,11 @@ const TEAM: Array<{ name: string; role: string; detail?: string; photo: ImageNam
     role: 'MDS, Prosthodontist and implant specialist',
     photo: 'dentist-portrait-1',
   },
+  {
+    name: 'Dr. Deepa Rajalbandi',
+    role: 'MDS, Oral and maxillofacial pathologist',
+    photo: 'team-deepa',
+  },
   { name: 'Dr. Sravani Rajalbandi', role: 'Dental surgeon', photo: 'team-sravani' },
   { name: 'Dr. Yshanna De Souza', role: 'Pediatric dentist', photo: 'team-yshanna' },
   {

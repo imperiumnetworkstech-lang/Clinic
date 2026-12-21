@@ -183,9 +183,11 @@
       "slug": "dr-deepa",
       "name": "Dr. Deepa",
       "qualifications": "M.D.S.",
-      "specialisation": "Oral Pathologist",
-      "evidence": "Signage photo only",
-      "publish": false
+      "specialisation": "Oral and maxillofacial pathologist",
+      "evidence": "Signage photo only; name, qualification, speciality and photo supplied by the client on 2026-12-21",
+      "publish": false,
+      "fullName": "Dr. Deepa Rajalbandi",
+      "photo": "team-deepa.jpg (client, 2026-12-21)"
     },
     {
       "slug": "dr-sravani",
@@ -234,11 +236,13 @@
       "publish": false
     }
   ],
-  "doctorsNote": "The legacy site has NO doctors page. These names were read from the specialists board in a shop-front photo of unknown date. On 2026-12-20 the client supplied names, photos and specialities of Dr. Sandeep, Dr. Santosh and Dr. Sravani Rajalbandi, Dr. Yshanna De Souza and Dr. Revanth S. Soonthodu, which the website shows. Nothing else will be published until the client confirms the current team, full names, registration numbers, photos and bios.",
+  "doctorsNote": "The legacy site has NO doctors page. These names were read from the specialists board in a shop-front photo of unknown date. On 2026-12-20 the client supplied names, photos and specialities of Dr. Sandeep, Dr. Santosh, Dr. Deepa and Dr. Sravani Rajalbandi, Dr. Yshanna De Souza and Dr. Revanth S. Soonthodu, which the website shows. Nothing else will be published until the client confirms the current team, full names, registration numbers, photos and bios.",
   "stats": {
     "note": "The legacy site shows no numeric stats. '100% Satisfaction' is a slider headline, not a measured stat, and will not be used.",
     "happyPatients": "[[CLIENT TO PROVIDE]]",
-    "yearsOfExperience": "[[CLIENT TO PROVIDE]]"
+    "yearsOfExperience": "[[CLIENT TO PROVIDE]]",
+    "treatedCases": "23,000+",
+    "treatedCasesSource": "Supplied by the client on 2026-12-21 (total treatment cases, not number of patients)"
   },
   "images": {
     "directory": "/frontend/public/images/original/",

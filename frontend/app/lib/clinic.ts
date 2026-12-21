@@ -28,6 +28,9 @@ export function whatsappLink(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+/** Supplied by the client on 2026-12-21. */
+export const treatedCases = clinicData.stats.treatedCases;
+
 export const googleRating = {
   rating: clinic.googleRating.rating,
   count: clinic.googleRating.reviewCount,
