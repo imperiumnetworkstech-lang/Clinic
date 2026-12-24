@@ -1,5 +1,5 @@
 import { ChevronRight, Download, Mail, Navigation, Phone, Share } from 'lucide-react';
-import { branches, email, phones } from '../lib/clinic';
+import { useSite } from '../lib/site';
 import { Link } from 'react-router';
 import { MORE_LINKS, NAV_LINKS } from '../lib/navigation';
 import { useInstallPrompt } from '../lib/pwa';
@@ -18,6 +18,7 @@ export function MoreSheet({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const { branches, email, phones } = useSite();
   const close = () => onOpenChange(false);
   const { installed, canPrompt, showIosHint, install } = useInstallPrompt();
 

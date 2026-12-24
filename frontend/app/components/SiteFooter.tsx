@@ -1,17 +1,24 @@
 import { Accessibility, Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
-import { branches, CLINIC_NAME, email, phones, social } from '../lib/clinic';
+import { CLINIC_NAME } from '../lib/clinic';
+import { useSite } from '../lib/site';
 import { Link } from 'react-router';
 import { LEGAL_LINKS, MORE_LINKS, NAV_LINKS } from '../lib/navigation';
 import { container } from '../lib/ui';
 import { AccessibilityPanel } from './AccessibilityPanel';
 import { ConsentSettingsLink } from './ConsentBanner';
-import { FacebookIcon, XIcon, YouTubeIcon } from './icons';
+import { FacebookIcon, InstagramIcon, XIcon, YouTubeIcon } from './icons';
 import { Sheet } from './ui/Sheet';
 
-const SOCIAL_ICONS = { Facebook: FacebookIcon, YouTube: YouTubeIcon, 'X (Twitter)': XIcon };
+const SOCIAL_ICONS = {
+  Facebook: FacebookIcon,
+  Instagram: InstagramIcon,
+  YouTube: YouTubeIcon,
+  'X (Twitter)': XIcon,
+};
 
 export function SiteFooter() {
+  const { branches, email, phones, social } = useSite();
   const [accessibilityOpen, setAccessibilityOpen] = useState(false);
   return (
     <footer className="bg-neutral-950 pb-28 text-neutral-300 md:pb-0">

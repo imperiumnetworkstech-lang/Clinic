@@ -70,6 +70,10 @@ Captions for Instagram are in `content/captions.md` and `content/topics-captions
   posts without credit.
 - Clinic tour (`clinic-tour` in `src/ClinicTour.tsx`): its phone clips, ElevenLabs voiceover and music
   go in `public/tour` and are not committed. Word timings are in `src/data/tour.json`.
+- Mapusa clinic tour (`mapusa-tour`, same file, needs-doctor-review): clips from the clinic's own shoot, an
+  AI voice (Microsoft `en-IN-NeerjaExpressiveNeural`, stated on the end card) and Mixkit "Motivating Mornings"
+  go in `public/mapusa` and are not committed. Word timings are in `src/data/tour-mapusa.json`. Only shots
+  with no patient in them are used; treatment, consultation and scan clips are left out on purpose.
 - Logo (`public/brand/logo.png`): the clinic logo with a transparent background, including inside
   the letters.
 - Remotion is free for individuals and companies with up to 3 people; larger companies need a

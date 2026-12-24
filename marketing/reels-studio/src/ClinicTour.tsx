@@ -10,7 +10,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import tour from "./data/tour.json";
+import candolimVoice from "./data/tour.json";
+import mapusaVoice from "./data/tour-mapusa.json";
 import { FONT } from "./fonts";
 import { Captions } from "./Scene";
 
@@ -27,9 +28,29 @@ type Shot = {
   from: number;
   rate?: number;
   blur?: boolean;
+  /** A photo instead of a clip: the file name is used as it is. */
+  still?: boolean;
 };
 
-const SHOTS: Shot[] = [
+/** Everything that differs between the two clinics' tours. */
+type TourPlan = {
+  /** Folder in public/ holding the clips. */
+  dir: string;
+  voice: { voice: string; words: { w: string; t: number; d: number }[] };
+  music: string;
+  shots: Shot[];
+  chapters: { at: number; label: string }[];
+  endAt: number;
+  /** When the voice has finished and the music may swell. */
+  tailAt: number;
+  totalSeconds: number;
+  address: string;
+  note?: string;
+  /** Seconds the corner logo is on screen; it is hidden while the real sign fills the shot. */
+  logo?: [number, number];
+};
+
+const CANDOLIM_SHOTS: Shot[] = [
   { at: 0, clip: "0998", from: 0 }, // Candolim Beach Road, Holiday Beach Resort, clinic front
   { at: 7.65, clip: "0998", from: 8.6, rate: 1.45 }, // the sign, close up
   { at: 11.4, clip: "0998", from: 14.0, rate: 1.2 }, // walking in, waiting area, corridor
@@ -43,7 +64,7 @@ const SHOTS: Shot[] = [
   { at: 41.1, clip: "0957", from: 0.2, rate: 0.6, blur: true }, // end card background
 ];
 /** Place labels that change with the tour. */
-const CHAPTERS: { at: number; label: string }[] = [
+const CANDOLIM_CHAPTERS: TourPlan["chapters"] = [
   { at: 0, label: "Clinic tour · Candolim" },
   { at: 3.5, label: "Candolim Beach Road" },
   { at: 5.6, label: "Holiday Beach Resort" },
@@ -55,18 +76,75 @@ const CHAPTERS: { at: number; label: string }[] = [
   { at: 30.95, label: "Our team" },
   { at: 36.85, label: "Candolim, Goa" },
 ];
-const END_AT = 41.1;
-const TOTAL_SECONDS = 47.6;
-export const TOUR_FRAMES = Math.round(TOTAL_SECONDS * FPS) + LEAD;
+const CANDOLIM: TourPlan = {
+  dir: "tour",
+  voice: candolimVoice,
+  music: "tour/music.mp3",
+  shots: CANDOLIM_SHOTS,
+  chapters: CANDOLIM_CHAPTERS,
+  endAt: 41.1,
+  tailAt: 44.6,
+  totalSeconds: 47.6,
+  address: "Candolim Beach Road, Goa",
+};
+
+/**
+ * Mapusa: only shots without patients are used. Treatment, consultation, X-ray and tooth-scan clips
+ * from the same shoot are deliberately left out.
+ */
+const MAPUSA: TourPlan = {
+  dir: "mapusa",
+  voice: mapusaVoice,
+  music: "mapusa/music.mp3",
+  shots: [
+    { at: 0, clip: "front", from: 0 },
+    { at: 2.25, clip: "walkin", from: 0.6, rate: 1 }, // through the door to reception
+    { at: 8.65, clip: "reception", from: 0.2, rate: 1.5 },
+    { at: 12.3, clip: "steri", from: 0 }, // the "Sterilisation Area" sign
+    { at: 13.5, clip: "pouch", from: 0.3 }, // sealing instruments in pouches
+    { at: 14.95, clip: "autoclave", from: 0.3 },
+    { at: 16.9, clip: "yellow", from: 0 },
+    { at: 18.3, clip: "chair", from: 0.5 },
+    { at: 19.7, clip: "screen", from: 0 },
+    { at: 23.55, clip: "corridor", from: 2.2, rate: 2 }, // up to the "OPG (X-RAY)" door
+    { at: 26.1, clip: "opg", from: 0 },
+    { at: 29.75, clip: "consult", from: 0.6, rate: 1.25 },
+    { at: 34.95, clip: "team.jpg", from: 0, still: true },
+    { at: 41.8, clip: "outro", from: 0, rate: 0.8 },
+    { at: 45.2, clip: "endbg", from: 0, blur: true },
+  ],
+  chapters: [
+    { at: 0, label: "Clinic tour · Mapusa" },
+    { at: 4.6, label: "Duler, Mapusa" },
+    { at: 8.65, label: "Reception & waiting area" },
+    { at: 12.3, label: "Sterilisation area" },
+    { at: 16.9, label: "Treatment rooms" },
+    { at: 23.55, label: "OPG X-ray" },
+    { at: 29.75, label: "Consultation room" },
+    { at: 34.95, label: "Our team" },
+    { at: 41.8, label: "Duler, Mapusa" },
+  ],
+  endAt: 45.2,
+  tailAt: 49.9,
+  totalSeconds: 52.3,
+  address: "Duler, Mapusa, Goa",
+  note: "Voice is AI-generated",
+  logo: [6.2, 41.6],
+};
+
+const frames = (plan: TourPlan) => Math.round(plan.totalSeconds * FPS) + LEAD;
+export const TOUR_FRAMES = frames(CANDOLIM);
+export const MAPUSA_TOUR_FRAMES = frames(MAPUSA);
 
 const f = (sec: number) => Math.round(sec * FPS) + LEAD;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const ShotView: React.FC<{ shot: Shot; duration: number; index: number }> = ({
-  shot,
-  duration,
-  index,
-}) => {
+const ShotView: React.FC<{
+  shot: Shot;
+  duration: number;
+  index: number;
+  dir: string;
+}> = ({ shot, dir, duration, index }) => {
   const frame = useCurrentFrame();
   const fadeIn =
     index === 0 ? 1 : interpolate(frame, [0, XFADE], [0, 1], clamp);
@@ -79,20 +157,27 @@ const ShotView: React.FC<{ shot: Shot; duration: number; index: number }> = ({
       <AbsoluteFill
         style={{ scale: String(push), translate: `${drift}px 0px` }}
       >
-        <Video
-          src={staticFile(`tour/${shot.clip}.mp4`)}
-          muted
-          trimBefore={Math.round(shot.from * FPS)}
-          playbackRate={shot.rate ?? 1}
-          objectFit="cover"
-          style={{
-            width: "100%",
-            height: "100%",
-            filter: shot.blur
-              ? "blur(22px) brightness(0.55) saturate(1.1)"
-              : "contrast(1.06) saturate(1.12) brightness(1.03)",
-          }}
-        />
+        {shot.still ? (
+          <Img
+            src={staticFile(`${dir}/${shot.clip}`)}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        ) : (
+          <Video
+            src={staticFile(`${dir}/${shot.clip}.mp4`)}
+            muted
+            trimBefore={Math.round(shot.from * FPS)}
+            playbackRate={shot.rate ?? 1}
+            objectFit="cover"
+            style={{
+              width: "100%",
+              height: "100%",
+              filter: shot.blur
+                ? "blur(22px) brightness(0.55) saturate(1.1)"
+                : "contrast(1.06) saturate(1.12) brightness(1.03)",
+            }}
+          />
+        )}
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -108,13 +193,13 @@ const Pin: React.FC<{ size?: number; color?: string }> = ({
 );
 
 /** The small place label that slides to the next name as the tour moves on. */
-const Chapter: React.FC = () => {
+const Chapter: React.FC<{ plan: TourPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = (frame - LEAD) / fps;
-  const cur = CHAPTERS.reduce(
+  const cur = plan.chapters.reduce(
     (found, c) => (t >= c.at ? c : found),
-    CHAPTERS[0],
+    plan.chapters[0],
   );
   const local = frame - f(cur.at);
   const inn = spring({
@@ -125,7 +210,7 @@ const Chapter: React.FC = () => {
   });
   const gone = interpolate(
     frame,
-    [f(END_AT) - 6, f(END_AT) + 4],
+    [f(plan.endAt) - 6, f(plan.endAt) + 4],
     [1, 0],
     clamp,
   );
@@ -157,7 +242,7 @@ const Chapter: React.FC = () => {
   );
 };
 
-const EndCard: React.FC = () => {
+const EndCard: React.FC<{ plan: TourPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const rise = (delay: number): React.CSSProperties => {
@@ -218,7 +303,7 @@ const EndCard: React.FC = () => {
           }}
         >
           <Pin size={42} color={THEME} />
-          Candolim Beach Road, Goa
+          {plan.address}
         </div>
         <div style={{ height: 30 }} />
         <div
@@ -262,21 +347,31 @@ const EndCard: React.FC = () => {
         >
           expressionsdentalclinic.com
         </div>
+        {plan.note && (
+          <div
+            style={{
+              color: "rgba(255,255,255,0.75)",
+              fontSize: 28,
+              fontWeight: 600,
+              ...rise(40),
+            }}
+          >
+            {plan.note}
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );
 };
 
-export const ClinicTour: React.FC = () => {
+const Tour: React.FC<{ plan: TourPlan }> = ({ plan }) => {
   const frame = useCurrentFrame();
-  const total = TOUR_FRAMES;
-  const words = tour.words;
+  const total = frames(plan);
+  const words = plan.voice.words;
   // Music sits under the voice and swells a little in the gaps and at the end.
   const speaking = (fr: number) => {
     const t = (fr - LEAD) / FPS;
-    return tour.words.some((w) => t >= w.t - 0.15 && t <= w.t + w.d + 0.25)
-      ? 1
-      : 0;
+    return words.some((w) => t >= w.t - 0.15 && t <= w.t + w.d + 0.25) ? 1 : 0;
   };
   const musicVolume = (fr: number) => {
     const fades = interpolate(
@@ -285,19 +380,36 @@ export const ClinicTour: React.FC = () => {
       [0, 1, 1, 0],
       clamp,
     );
-    const tail = interpolate(fr, [f(44.6), f(45.4)], [0, 1], clamp);
+    const tail = interpolate(
+      fr,
+      [f(plan.tailAt), f(plan.tailAt + 0.8)],
+      [0, 1],
+      clamp,
+    );
     const duck = speaking(fr);
     return (duck ? 0.16 : 0.3) * fades + tail * 0.12 * fades;
   };
-  const endIn = interpolate(frame, [f(END_AT), f(END_AT) + 10], [0, 1], {
-    ...clamp,
-    easing: Easing.out(Easing.cubic),
-  });
+  const endIn = interpolate(
+    frame,
+    [f(plan.endAt), f(plan.endAt) + 10],
+    [0, 1],
+    {
+      ...clamp,
+      easing: Easing.out(Easing.cubic),
+    },
+  );
+  const [logoOn, logoOff] = plan.logo ?? [-1, total];
+  const logoIn = interpolate(
+    frame,
+    [f(logoOn), f(logoOn) + 10, f(logoOff), f(logoOff) + 10],
+    [0, 1, 1, 0],
+    clamp,
+  );
   return (
     <AbsoluteFill style={{ background: "#07080c" }}>
-      {SHOTS.map((shot, i) => {
+      {plan.shots.map((shot, i) => {
         const start = i === 0 ? 0 : f(shot.at) - XFADE;
-        const end = i + 1 < SHOTS.length ? f(SHOTS[i + 1].at) : total;
+        const end = i + 1 < plan.shots.length ? f(plan.shots[i + 1].at) : total;
         return (
           <Sequence
             key={i}
@@ -305,7 +417,12 @@ export const ClinicTour: React.FC = () => {
             durationInFrames={end - start}
             name={`Shot ${shot.clip}`}
           >
-            <ShotView shot={shot} duration={end - start} index={i} />
+            <ShotView
+              shot={shot}
+              duration={end - start}
+              index={i}
+              dir={plan.dir}
+            />
           </Sequence>
         );
       })}
@@ -333,7 +450,7 @@ export const ClinicTour: React.FC = () => {
           background: "rgba(10,12,18,0.6)",
           backdropFilter: "blur(14px)",
           border: "1.5px solid rgba(255,255,255,0.14)",
-          opacity: 1 - endIn,
+          opacity: logoIn * (1 - endIn),
         }}
       >
         <Img
@@ -341,7 +458,7 @@ export const ClinicTour: React.FC = () => {
           style={{ width: 250, display: "block" }}
         />
       </div>
-      <Chapter />
+      <Chapter plan={plan} />
       <div style={{ opacity: 1 - endIn }}>
         <Captions
           words={words}
@@ -351,13 +468,16 @@ export const ClinicTour: React.FC = () => {
           box={{ left: 60, width: 960, top: 1340 }}
         />
       </div>
-      <Sequence from={f(END_AT)} name="End card">
-        <EndCard />
+      <Sequence from={f(plan.endAt)} name="End card">
+        <EndCard plan={plan} />
       </Sequence>
       <Sequence from={LEAD} name="Voice">
-        <Audio src={staticFile(tour.voice)} />
+        <Audio src={staticFile(plan.voice.voice)} />
       </Sequence>
-      <Audio src={staticFile("tour/music.mp3")} volume={musicVolume} />
+      <Audio src={staticFile(plan.music)} volume={musicVolume} />
     </AbsoluteFill>
   );
 };
+
+export const ClinicTour: React.FC = () => <Tour plan={CANDOLIM} />;
+export const MapusaTour: React.FC = () => <Tour plan={MAPUSA} />;

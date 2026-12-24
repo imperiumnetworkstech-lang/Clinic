@@ -1,5 +1,7 @@
 # Deployment: GitHub → Neon → Vercel
 
+> **Changed 2026-12-24 (client decision):** the website now uses Firebase, with one admin and no staff accounts or patient portal. See [FIREBASE_SETUP.md](FIREBASE_SETUP.md). The Neon/API parts below describe the retired system, kept in `backend/` but not used by the website.
+
 Repository: https://github.com/imperiumnetworkstech-lang/Clinic
 
 The repo deploys as **two Vercel projects**: the website (`frontend/`) and the API (`backend/`). The database is **Neon Postgres** (project `expressions-dental`, id `muddy-bread-85559899`, org Imperium Networks, AWS Singapore, Postgres 18). Deploy in this order: database → website → API, because the API needs the website's URL.

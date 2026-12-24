@@ -207,6 +207,16 @@
       "fullName": "Dr. Sravani Rajalbandi"
     },
     {
+      "slug": "dr-priya-bandiwadekar",
+      "name": "Dr. Priya Bandiwadekar",
+      "fullName": "Dr. Priya Bandiwadekar",
+      "photo": "team-priya.jpg (client, 2026-12-24)",
+      "qualifications": "B.D.S.",
+      "specialisation": "Dental surgeon",
+      "evidence": "Name, photo and speciality supplied by the client on 2026-12-24; qualification from the team board at the Mapusa clinic entrance",
+      "publish": false
+    },
+    {
       "slug": "dr-yshanna-de-souza",
       "name": "Dr. Yshanna De Souza",
       "fullName": "Dr. Yshanna De Souza",
@@ -243,7 +253,7 @@
       "publish": false
     }
   ],
-  "doctorsNote": "The legacy site has NO doctors page. These names were read from the specialists board in a shop-front photo of unknown date. On 2026-12-20 the client supplied names, photos and specialities of Dr. Sandeep, Dr. Santosh, Dr. Deepa and Dr. Sravani Rajalbandi, Dr. Yshanna De Souza and Dr. Revanth S. Soonthodu, which the website shows. Nothing else will be published until the client confirms the current team, full names, registration numbers, photos and bios.",
+  "doctorsNote": "The legacy site has NO doctors page. These names were read from the specialists board in a shop-front photo of unknown date. On 2026-12-20 the client supplied names, photos and specialities of Dr. Sandeep, Dr. Santosh, Dr. Deepa and Dr. Sravani Rajalbandi, Dr. Yshanna De Souza and Dr. Revanth S. Soonthodu, and on 2026-12-24 those of Dr. Priya Bandiwadekar, which the website shows. Nothing else will be published until the client confirms the current team, full names, registration numbers, photos and bios.",
   "stats": {
     "note": "The legacy site shows no numeric stats. '100% Satisfaction' is a slider headline, not a measured stat, and will not be used.",
     "happyPatients": "[[CLIENT TO PROVIDE]]",

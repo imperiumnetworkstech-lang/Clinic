@@ -1,5 +1,4 @@
 import { apiOrigin } from '../lib/api.server';
-import type { Route } from './+types/api-proxy';
 
 /**
  * Same-origin proxy for /api/* in production, so the admin's session cookies stay first-party
@@ -59,5 +58,5 @@ async function forward(request: Request): Promise<Response> {
   return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
 }
 
-export const loader = ({ request }: Route.LoaderArgs) => forward(request);
-export const action = ({ request }: Route.ActionArgs) => forward(request);
+export const loader = ({ request }: { request: Request }) => forward(request);
+export const action = ({ request }: { request: Request }) => forward(request);

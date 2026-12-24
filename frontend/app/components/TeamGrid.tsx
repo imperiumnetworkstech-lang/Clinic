@@ -1,42 +1,14 @@
 import { revealDelay } from '../lib/reveal';
-import { Picture, type ImageName } from './Picture';
-
-/**
- * Names, photos and specialities supplied by the client on 2026-12-20.
- * [[CLIENT TO PROVIDE: registration numbers, and the remaining doctors' photos]]
- */
-const TEAM: Array<{ name: string; role: string; detail?: string; photo: ImageName }> = [
-  {
-    name: 'Dr. Sandeep Rajalbandi',
-    role: 'Root canal specialist and cosmetic dentist',
-    photo: 'dentist-portrait-2',
-  },
-  {
-    name: 'Dr. Santosh Rajalbandi',
-    role: 'MDS, Prosthodontist and implant specialist',
-    photo: 'dentist-portrait-1',
-  },
-  {
-    name: 'Dr. Deepa Rajalbandi',
-    role: 'MDS, Oral and maxillofacial pathologist',
-    photo: 'team-deepa',
-  },
-  { name: 'Dr. Sravani Rajalbandi', role: 'Dental surgeon', photo: 'team-sravani' },
-  { name: 'Dr. Yshanna De Souza', role: 'Pediatric dentist', photo: 'team-yshanna' },
-  {
-    name: 'Dr. Revanth S. Soonthodu',
-    role: 'Orthodontist',
-    detail: 'Braces and Invisalign provider',
-    photo: 'team-revanth',
-  },
-];
+import { useSite } from '../lib/site';
+import { Picture } from './Picture';
 
 export function TeamGrid({ heading: Heading }: { heading: 'h2' | 'h3' }) {
+  const { team } = useSite();
   return (
     <ul className="mx-auto flex max-w-sm flex-wrap justify-center gap-6 sm:max-w-2xl lg:max-w-5xl">
-      {TEAM.map(({ name, role, detail, photo }, index) => (
+      {team.map(({ id, name, role, detail, photo }, index) => (
         <li
-          key={name}
+          key={id}
           data-reveal
           style={revealDelay(index)}
           className="group w-full overflow-hidden sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] rounded-[1.75rem] bg-white shadow-[0_24px_48px_-28px_rgb(31_36_43/0.5)] ring-1 ring-neutral-200/70"

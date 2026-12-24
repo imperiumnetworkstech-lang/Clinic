@@ -1,6 +1,5 @@
-import type { GalleryCase } from '../lib/gallery';
-import manifest from '../lib/images.generated.json';
-import { Picture } from './Picture';
+import type { GalleryItem } from '../lib/site';
+import { photoSize, Picture } from './Picture';
 
 const tag =
   'absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold tracking-wide text-white';
@@ -14,13 +13,13 @@ export function BeforeAfter({
   subject,
   sizes = '(min-width: 1024px) 290px, (min-width: 640px) 23vw, 46vw',
 }: {
-  item: GalleryCase;
+  item: Pick<GalleryItem, 'id' | 'before' | 'after'>;
   /** What the photos show, for screen readers, e.g. "Smile makeovers". */
   subject: string;
   /** The `sizes` of one photo. */
   sizes?: string;
 }) {
-  const { width, height } = manifest[item.after];
+  const { width, height } = photoSize(item.after);
   const wide = width > height;
   return (
     <div
@@ -32,7 +31,7 @@ export function BeforeAfter({
         <div key={side} className="relative overflow-hidden">
           <Picture
             name={item[side]}
-            alt={`${subject}, case ${item.id}: ${side} treatment`}
+            alt={`${subject}: ${side} treatment`}
             sizes={wide ? '(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw' : sizes}
             className="block"
             imgClassName="h-auto w-full transition duration-700 group-hover:scale-[1.03]"

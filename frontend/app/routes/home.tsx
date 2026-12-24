@@ -24,17 +24,10 @@ import { TreatmentMarquee } from '../components/TreatmentMarquee';
 import { TreatmentCategoryGrid } from '../components/TreatmentCategoryGrid';
 import { JsonLd } from '../components/JsonLd';
 import { SectionHeading } from '../components/ui/primitives';
-import {
-  branches,
-  CLINIC_NAME,
-  googleRating,
-  primaryPhone,
-  testimonials,
-  whatsappLink,
-} from '../lib/clinic';
-import { featuredCases, galleryCount } from '../lib/gallery';
+import { CLINIC_NAME, googleRating, testimonials } from '../lib/clinic';
 import { revealDelay } from '../lib/reveal';
 import { dentistSchemas, organizationSchema, pageMeta, websiteSchema } from '../lib/seo';
+import { useSite } from '../lib/site';
 import { useScrollReveal } from '../lib/useScrollReveal';
 import { button, container } from '../lib/ui';
 import type { Route } from './+types/home';
@@ -43,7 +36,7 @@ export function meta(_: Route.MetaArgs) {
   return pageMeta({
     title: `${CLINIC_NAME} | Dentist in Mapusa & Candolim, Goa`,
     description:
-      'Family, advanced and cosmetic dentistry at our clinics in Duler (Mapusa) and Candolim, Goa. Book online, on WhatsApp or call +91 96570 61122.',
+      'Family, advanced and cosmetic dentistry at our clinics in Duler (Mapusa) and Candolim, Goa. Book online, on WhatsApp or by phone.',
     path: '/',
   });
 }
@@ -119,6 +112,8 @@ function ReviewThemes() {
 /* ---------------------------------------------------------------- smile results */
 
 function SmileResults() {
+  const { featuredCases, galleryCount } = useSite();
+  if (!featuredCases.length) return null;
   return (
     <section aria-labelledby="results-title" className="bg-neutral-950 py-20 text-white md:py-28">
       <div className={container}>
@@ -325,6 +320,7 @@ function Testimonials() {
 /* ---------------------------------------------------------------- locations */
 
 function Locations() {
+  const { branches, primaryPhone, whatsappLink } = useSite();
   return (
     <section id="locations" aria-labelledby="locations-title" className="bg-surface py-20 md:py-28">
       <div className={container}>
@@ -385,6 +381,7 @@ function Locations() {
 /* ---------------------------------------------------------------- final CTA */
 
 function FinalCta() {
+  const { primaryPhone } = useSite();
   return (
     <section aria-labelledby="cta-title" className="py-20 md:py-28">
       <div className={container}>
@@ -426,9 +423,10 @@ function FinalCta() {
 
 export default function Home() {
   useScrollReveal();
+  const site = useSite();
   return (
     <>
-      <JsonLd data={[organizationSchema(), websiteSchema(), ...dentistSchemas()]} />
+      <JsonLd data={[organizationSchema(site), websiteSchema(), ...dentistSchemas(site)]} />
       <HeroSlider />
       <TreatmentMarquee />
       <TeamSection />

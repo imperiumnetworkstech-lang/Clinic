@@ -1,7 +1,8 @@
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
 import { ArrowRight, ChevronDown, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { CLINIC_NAME, primaryPhone, whatsappLink } from '../lib/clinic';
+import { CLINIC_NAME } from '../lib/clinic';
+import { useSite } from '../lib/site';
 import { cn } from '../lib/cn';
 import { NAV_LINKS } from '../lib/navigation';
 import { treatmentCategories, treatmentHref } from '../lib/treatments';
@@ -36,6 +37,7 @@ const NARROW_HIDDEN: Record<string, string> = {
 };
 
 function TreatmentsMenu() {
+  const { whatsappLink } = useSite();
   return (
     <NavigationMenu.Item>
       <NavigationMenu.Trigger className={cn(navLink, 'group')}>
@@ -110,6 +112,7 @@ function TreatmentsMenu() {
 }
 
 export function SiteHeader() {
+  const { primaryPhone, whatsappLink } = useSite();
   const hidden = useHideOnScroll();
 
   // Always opaque: content must never show through the sticky bar, with or without JS.

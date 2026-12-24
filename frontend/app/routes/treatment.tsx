@@ -6,17 +6,15 @@ import { BeforeAfter } from '../components/BeforeAfter';
 import { JsonLd } from '../components/JsonLd';
 import { PageHeader } from '../components/PageHeader';
 import { Accordion } from '../components/ui/Accordion';
-import { primaryPhone, whatsappLink } from '../lib/clinic';
-import { loadTreatment } from '../lib/content.server';
-import { galleryGroupFor } from '../lib/gallery';
+import { useSite } from '../lib/site';
 import { legacyRedirect } from '../lib/redirects';
 import { faqSchema, pageMeta, procedureSchema } from '../lib/seo';
 import { CATEGORIES, getTreatment, treatmentHref } from '../lib/treatments';
 import { button, container } from '../lib/ui';
 import type { Route } from './+types/treatment';
 
-export async function loader({ params, request }: Route.LoaderArgs) {
-  const treatment = await loadTreatment(params.slug);
+export function loader({ params, request }: Route.LoaderArgs) {
+  const treatment = getTreatment(params.slug);
   if (!treatment) {
     const moved = legacyRedirect(new URL(request.url).pathname);
     if (moved) throw redirect(moved.to, moved.status);
@@ -45,6 +43,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
+  const { galleryGroupFor, primaryPhone, whatsappLink } = useSite();
   const { treatment } = loaderData;
   const category = CATEGORIES[treatment.category];
   const related = treatment.related.map(getTreatment).filter((item) => item !== undefined);

@@ -48,6 +48,25 @@ export function formatIntervals(intervals: Interval[]): string {
     : 'Closed';
 }
 
+/** "Mon–Sat, 10 am – 8 pm", grouping neighbouring days that share the same hours. */
+export function hoursSummary(hours: WeeklyHours): string {
+  const groups: Array<{ from: Day; to: Day; label: string }> = [];
+  for (const day of DAYS) {
+    const label = hours[day].length ? formatIntervals(hours[day]) : '';
+    const last = groups.at(-1);
+    if (last && last.label === label) last.to = day;
+    else groups.push({ from: day, to: day, label });
+  }
+  const short = (day: Day) => dayLabel(day).slice(0, 3);
+  return groups
+    .filter((group) => group.label)
+    .map(
+      ({ from, to, label }) =>
+        `${from === to ? short(from) : `${short(from)}–${short(to)}`}, ${label}`,
+    )
+    .join('; ');
+}
+
 /** Current weekday and minutes since midnight in Goa (Asia/Kolkata), whatever the device timezone. */
 export function nowInGoa(date = new Date()): { day: Day; minutes: number } {
   const parts = new Intl.DateTimeFormat('en-GB', {

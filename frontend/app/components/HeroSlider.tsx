@@ -2,15 +2,17 @@ import { ArrowRight, MapPin, Pause, Play, Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { WhatsAppIcon } from './icons';
-import { Picture, type ImageName } from './Picture';
-import { googleRating, treatedCases, whatsappLink } from '../lib/clinic';
+import { Picture } from './Picture';
+import { googleRating } from '../lib/clinic';
+import { useSite, type HomeEdits, type SitePhoto } from '../lib/site';
 import { button, container } from '../lib/ui';
 
 const GENERAL_ENQUIRY = 'Hello Expressions Dental Clinic, I would like to book an appointment.';
 
 interface Slide {
-  image: ImageName;
-  phoneImage?: ImageName;
+  id: string;
+  image: SitePhoto;
+  phoneImage?: SitePhoto;
   /** Upright clip, shown at the top on phones and on the right on desktops; `image` is its poster. */
   video?: string;
   alt: string;
@@ -22,17 +24,19 @@ interface Slide {
   ms: number;
 }
 
-const SLIDES: Slide[] = [
+const slidesFor = (home: HomeEdits): Slide[] => [
   {
-    image: 'hero-dentists',
-    phoneImage: 'hero-dentists-phone',
-    alt: 'Dr. Sandeep Rajalbandi and Dr. Santosh Rajalbandi smiling in blue scrubs',
-    caption: 'Meet your dentists',
+    id: 'cover',
+    image: home.coverPhoto,
+    phoneImage: home.coverPhonePhoto,
+    alt: home.coverAlt,
+    caption: home.coverCaption,
     fromReviews: false,
     focus: 'object-top lg:object-[75%_45%]',
     ms: 5000,
   },
   {
+    id: 'consultation',
     image: 'hero-consultation',
     video: '/videos/hero-consultation.mp4',
     alt: 'A dentist explaining an X-ray on a large screen to two patients',
@@ -97,6 +101,8 @@ function SlideVideo({
 }
 
 export function HeroSlider() {
+  const { home, whatsappLink } = useSite();
+  const slides = slidesFor(home);
   const [active, setActive] = useState(0);
   // Nothing moves until the client has checked the visitor's motion preference.
   const [canAutoplay, setCanAutoplay] = useState(false);
@@ -115,8 +121,8 @@ export function HeroSlider() {
   const running = canAutoplay && !paused;
   // Ignored unless that slide is still showing, so the bar and the video never both move it on.
   const advanceFrom = (slide: number) =>
-    setActive((index) => (index === slide ? (index + 1) % SLIDES.length : index));
-  const current = SLIDES[active];
+    setActive((index) => (index === slide ? (index + 1) % slides.length : index));
+  const current = slides[active];
 
   return (
     <section
@@ -125,11 +131,11 @@ export function HeroSlider() {
       aria-roledescription="carousel"
       className="relative isolate overflow-hidden bg-neutral-950 text-white"
     >
-      {SLIDES.map((slide, index) =>
+      {slides.map((slide, index) =>
         // The first photo is the LCP image; the video loads after hydration so it never competes.
         index === 0 || mounted ? (
           <div
-            key={slide.image}
+            key={slide.id}
             aria-hidden={index !== active}
             className={`absolute inset-0 -z-20 transition-opacity duration-[900ms] ease-[var(--ease-out-soft)] ${
               index === active ? 'opacity-100' : 'opacity-0'
@@ -182,17 +188,16 @@ export function HeroSlider() {
             id="hero-title"
             className="hero-rise-still mt-6 text-[clamp(2.4rem,1.6rem+3.6vw,4.5rem)] lg:max-xl:max-w-[26rem] lg:max-xl:text-[3.2rem] leading-[1.04] font-extrabold tracking-[-0.035em]"
           >
-            Gentle, modern dentistry for{' '}
+            {home.heading}{' '}
             <span className="hero-shimmer bg-gradient-to-r from-primary-300 via-primary-200 to-primary-300 bg-[length:200%_auto] bg-clip-text text-transparent">
-              the whole family
+              {home.headingAccent}
             </span>
           </h1>
           <p
             className="hero-rise mt-6 max-w-xl lg:max-w-[21rem] xl:max-w-[30rem] text-[clamp(1.075rem,1rem+0.35vw,1.25rem)] leading-relaxed text-white/85"
             style={{ animationDelay: '120ms' }}
           >
-            From check-ups and root canals to implants and smile makeovers, we explain every option
-            clearly and treat you comfortably at our two clinics in North Goa.
+            {home.intro}
           </p>
 
           <div
@@ -228,7 +233,7 @@ export function HeroSlider() {
             <div>
               <dt className="text-sm text-white/70">Treated cases</dt>
               <dd className="mt-1 font-display text-xl font-bold whitespace-nowrap sm:text-2xl">
-                {treatedCases}
+                {home.treatedCases}
               </dd>
             </div>
             <div>
@@ -247,7 +252,7 @@ export function HeroSlider() {
           <div className="min-w-0 flex-1">
             <p className="flex items-baseline gap-3 text-sm" aria-live="polite">
               <span className="font-display font-bold tabular-nums text-white/60">
-                {String(active + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
+                {String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
               </span>
               <span key={active} className="hero-caption truncate font-semibold">
                 {current?.caption}
@@ -257,9 +262,9 @@ export function HeroSlider() {
               </span>
             </p>
             <div className="mt-3 flex gap-2">
-              {SLIDES.map((slide, index) => (
+              {slides.map((slide, index) => (
                 <button
-                  key={slide.image}
+                  key={slide.id}
                   type="button"
                   onClick={() => setActive(index)}
                   aria-label={`Show slide ${index + 1}: ${slide.caption}`}

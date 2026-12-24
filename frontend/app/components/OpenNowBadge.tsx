@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
-import { openStatus, weeklyHours } from '../lib/hours';
+import { openStatus, type WeeklyHours } from '../lib/hours';
 import { Badge } from './ui/primitives';
 
 /**
  * Live "Open now" status in Goa time. Computed in the browser only, so cached HTML can never
  * show a stale status; nothing renders until then.
  */
-export function OpenNowBadge({ branchId }: { branchId: string }) {
+export function OpenNowBadge({ hours }: { hours: WeeklyHours | null }) {
   const [label, setLabel] = useState<{ open: boolean; text: string } | null>(null);
 
   useEffect(() => {
-    const hours = weeklyHours(branchId);
     if (!hours) return;
     const update = () => {
       const status = openStatus(hours);
@@ -19,7 +18,7 @@ export function OpenNowBadge({ branchId }: { branchId: string }) {
     update();
     const timer = window.setInterval(update, 60_000);
     return () => window.clearInterval(timer);
-  }, [branchId]);
+  }, [hours]);
 
   if (!label) return null;
   return (

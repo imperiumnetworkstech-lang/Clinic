@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { WhatsAppIcon } from '../components/icons';
 import { PageHeader } from '../components/PageHeader';
 import { TreatmentCategoryGrid } from '../components/TreatmentCategoryGrid';
-import { whatsappLink } from '../lib/clinic';
+import { useSite } from '../lib/site';
 import { pageMeta } from '../lib/seo';
 import { treatmentCount } from '../lib/treatments';
 import { button, container } from '../lib/ui';
@@ -17,6 +17,7 @@ export function meta() {
 }
 
 export default function Treatments() {
+  const { whatsappLink } = useSite();
   return (
     <>
       <PageHeader

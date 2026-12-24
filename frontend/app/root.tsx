@@ -9,6 +9,7 @@ import {
   Scripts,
   ScrollRestoration,
   useLocation,
+  useRouteLoaderData,
 } from 'react-router';
 import type { Route } from './+types/root';
 import './app.css';
@@ -18,7 +19,8 @@ import { InstallPrompt } from './components/InstallPrompt';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { ACCESSIBILITY_BOOT_SCRIPT } from './lib/accessibility';
-import { primaryPhone } from './lib/clinic';
+import { buildSite, SiteProvider, useSite, type SiteEdits } from './lib/site';
+import { loadEdits } from './lib/site-store.server';
 import { useAnalytics } from './lib/analytics';
 import { registerServiceWorker } from './lib/pwa';
 import { button, container } from './lib/ui';
@@ -37,6 +39,25 @@ export const links: Route.LinksFunction = () => [
     crossOrigin: 'anonymous' as const,
   },
 ];
+
+/** The owner's edits. An unedited site sends nothing extra to the browser. */
+export async function loader() {
+  const { contact, gallery, home, team } = await loadEdits();
+  return { contact, gallery, home, team };
+}
+
+/** Loaded once per visit: moving between pages doesn't ask the server again. */
+export const shouldRevalidate = () => false;
+
+function Notice() {
+  const { notice } = useSite().home;
+  if (!notice) return null;
+  return (
+    <p className="bg-primary-700 px-4 py-2.5 text-center text-[0.95rem] font-semibold text-white">
+      {notice}
+    </p>
+  );
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -65,22 +86,23 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-export default function App() {
+export default function App({ loaderData }: Route.ComponentProps) {
   useEffect(registerServiceWorker, []);
   useAnalytics();
   const { pathname } = useLocation();
 
-  // The staff area has its own minimal layout: no public header, tab bar or prompts.
+  // The admin area has its own minimal layout: no public header, tab bar or prompts.
   if (pathname.startsWith('/admin')) return <Outlet />;
 
   return (
-    <>
+    <SiteProvider edits={loaderData}>
       <a
         href="#main"
         className="sr-only z-50 rounded-full bg-white px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
+      <Notice />
       <SiteHeader />
       <main id="main" className="overflow-x-clip">
         <Outlet />
@@ -89,11 +111,13 @@ export default function App() {
       <BottomTabBar />
       <InstallPrompt />
       <ConsentBanner />
-    </>
+    </SiteProvider>
   );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  // Undefined when the site's own data is what failed to load.
+  const { primaryPhone } = buildSite((useRouteLoaderData('root') as SiteEdits | undefined) ?? {});
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   return (
     <main className={`${container} py-24 text-center`}>

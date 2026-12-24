@@ -39,20 +39,50 @@
     "height": 1300,
     "widths": [400, 640, 960, 1080]
   },
-  "hero-dentists-phone": {
-    "width": 1000,
-    "height": 2700,
-    "widths": [400, 640, 960, 1000]
-  },
   "hero-dentists": {
     "width": 3000,
     "height": 1450,
     "widths": [400, 640, 960, 1280, 3000]
   },
+  "hero-dentists-phone": {
+    "width": 1000,
+    "height": 2700,
+    "widths": [400, 640, 960, 1000]
+  },
   "logo": {
     "width": 500,
     "height": 176,
     "widths": [400, 500]
+  },
+  "mapusa-stop-1": {
+    "width": 720,
+    "height": 540,
+    "widths": [400, 640, 720]
+  },
+  "mapusa-stop-2": {
+    "width": 720,
+    "height": 540,
+    "widths": [400, 640, 720]
+  },
+  "mapusa-stop-3": {
+    "width": 720,
+    "height": 540,
+    "widths": [400, 640, 720]
+  },
+  "mapusa-stop-4": {
+    "width": 720,
+    "height": 540,
+    "widths": [400, 640, 720]
+  },
+  "mapusa-stop-5": {
+    "width": 720,
+    "height": 540,
+    "widths": [400, 640, 720]
+  },
+  "mapusa-tour-poster": {
+    "width": 720,
+    "height": 1280,
+    "widths": [400, 640, 720]
   },
   "news-2": {
     "width": 320,
@@ -483,6 +513,11 @@
     "width": 1066,
     "height": 1422,
     "widths": [400, 640, 960, 1066]
+  },
+  "team-priya": {
+    "width": 1020,
+    "height": 1360,
+    "widths": [400, 640, 960, 1020]
   },
   "team-revanth": {
     "width": 1086,

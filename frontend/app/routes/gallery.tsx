@@ -3,9 +3,9 @@ import { Link } from 'react-router';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { PageHeader } from '../components/PageHeader';
 import { WorkVideos } from '../components/WorkVideos';
-import { galleryCount, galleryGroups } from '../lib/gallery';
 import { revealDelay } from '../lib/reveal';
 import { pageMeta } from '../lib/seo';
+import { useSite } from '../lib/site';
 import { getTreatment, treatmentHref } from '../lib/treatments';
 import { button, container } from '../lib/ui';
 import { useScrollReveal } from '../lib/useScrollReveal';
@@ -24,6 +24,7 @@ const jumpLink =
   'flex min-h-12 items-center justify-between gap-2 rounded-full bg-white px-4 font-semibold whitespace-nowrap ring-1 ring-neutral-300 transition hover:bg-primary-600 hover:text-white hover:ring-primary-600';
 
 export default function Gallery() {
+  const { galleryCount, galleryGroups } = useSite();
   useScrollReveal();
   return (
     <>

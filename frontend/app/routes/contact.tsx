@@ -4,9 +4,9 @@ import { JsonLd } from '../components/JsonLd';
 import { OpenNowBadge } from '../components/OpenNowBadge';
 import { PageHeader } from '../components/PageHeader';
 import { ButtonLink } from '../components/ui/Button';
-import { branches, email, phones, whatsappLink } from '../lib/clinic';
-import { DAYS, dayLabel, formatIntervals, weeklyHours } from '../lib/hours';
+import { DAYS, dayLabel, formatIntervals } from '../lib/hours';
 import { dentistSchemas, pageMeta } from '../lib/seo';
+import { useSite } from '../lib/site';
 import { container } from '../lib/ui';
 
 export function meta() {
@@ -19,9 +19,11 @@ export function meta() {
 }
 
 export default function Contact() {
+  const site = useSite();
+  const { branches, email, phones, whatsappLink } = site;
   return (
     <>
-      <JsonLd data={dentistSchemas()} />
+      <JsonLd data={dentistSchemas(site)} />
       <PageHeader
         crumbs={[{ name: 'Contact & hours', path: '/contact' }]}
         title="Contact & opening hours"
@@ -30,7 +32,7 @@ export default function Contact() {
 
       <section className={`${container} grid gap-6 py-12 md:py-16 lg:grid-cols-2`}>
         {branches.map((branch) => {
-          const hours = weeklyHours(branch.id);
+          const { hours } = branch;
           return (
             <article
               key={branch.id}
@@ -38,7 +40,7 @@ export default function Contact() {
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-2xl font-bold">{branch.shortName}</h2>
-                <OpenNowBadge branchId={branch.id} />
+                <OpenNowBadge hours={hours} />
               </div>
               <p className="mt-4 flex gap-3 leading-relaxed">
                 <MapPin size={20} className="mt-1 shrink-0 text-primary-600" />

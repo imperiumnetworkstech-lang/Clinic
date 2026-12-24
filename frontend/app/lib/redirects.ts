@@ -13,6 +13,7 @@ const EXACT: Record<string, { to: string; status: 301 | 302 }> = {
   '/photo-gallery': { to: '/gallery', status: 301 },
   '/single-blog.html': { to: '/blog', status: 301 },
   '/news': { to: '/blog', status: 301 },
+  '/portal': { to: '/book', status: 302 },
   ...Object.fromEntries(
     posts.map((post) => [post.legacyPath, { to: `/blog/${post.slug}`, status: 301 as const }]),
   ),
@@ -22,6 +23,7 @@ const PREFIXES: Array<{ prefix: string; to: string; status: 301 | 302 }> = [
   { prefix: '/service/view/', to: '/treatments', status: 301 },
   { prefix: '/news/view/', to: '/blog', status: 301 },
   { prefix: '/category/', to: '/blog', status: 301 },
+  { prefix: '/portal/', to: '/book', status: 302 },
 ];
 
 const BY_LEGACY_SLUG = new Map(treatments.map((t) => [t.legacySlug, t.slug]));

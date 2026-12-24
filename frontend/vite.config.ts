@@ -24,7 +24,5 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    // Same-origin API in dev, mirroring the Vercel rewrite in production.
-    proxy: { '/api': process.env.API_ORIGIN ?? 'http://localhost:4000' },
   },
 });

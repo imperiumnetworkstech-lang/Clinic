@@ -18,10 +18,10 @@ export function meta() {
 export async function loader() {
   const faqs = await loadFaqs();
   return {
-    faqs: faqs.map((faq, index) => ({
-      id: `faq-${index}`,
+    faqs: faqs.map((faq) => ({
+      id: faq.id,
       q: faq.question,
-      paragraphs: faq.answerParagraphs,
+      paragraphs: faq.answer.split(/\n\s*\n/),
     })),
   };
 }

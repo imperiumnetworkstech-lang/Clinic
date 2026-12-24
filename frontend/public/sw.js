@@ -3,10 +3,10 @@
  * - Page navigations: network first; offline falls back to the last cached copy of that
  *   page, then to /offline.html (call/WhatsApp still work without data).
  * - Built assets, images and fonts: served from cache, refreshed in the background.
- * - Never caches the API or anything cross-origin.
+ * - Never caches the admin area, uploaded photos or anything cross-origin.
  * Bump VERSION whenever this file changes so old caches are dropped.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `edc-shell-${VERSION}`;
 const PAGES = `edc-pages-${VERSION}`;
 const ASSETS = `edc-assets-${VERSION}`;
@@ -48,7 +48,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
+  if (url.origin !== self.location.origin || /^\/(admin|media)(\/|$)/.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

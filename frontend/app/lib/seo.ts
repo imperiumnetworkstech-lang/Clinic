@@ -1,5 +1,6 @@
 import clinicData from '../../../content/clinic.json';
-import { DAYS, weeklyHours } from './hours';
+import { DAYS } from './hours';
+import type { Site } from './site';
 
 /**
  * Canonical site URL. Set VITE_SITE_URL per environment; defaults to the clinic's domain so
@@ -67,13 +68,9 @@ const DAY_SCHEMA: Record<(typeof DAYS)[number], string> = {
   sunday: 'Sunday',
 };
 
-const sameAs = [
-  clinicData.clinic.social.facebook,
-  clinicData.clinic.social.youtube,
-  clinicData.clinic.social.twitter,
-];
+const telephone = (phone: Site['primaryPhone']) => phone.href.replace('tel:', '');
 
-export function organizationSchema() {
+export function organizationSchema(site: Site) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -81,9 +78,9 @@ export function organizationSchema() {
     name: clinicData.clinic.name,
     url: SITE_URL,
     logo: absoluteUrl('/images/brand/mark-512.png'),
-    email: clinicData.clinic.contact.email,
-    telephone: clinicData.clinic.contact.phones.map((phone) => phone.e164),
-    sameAs,
+    email: site.email,
+    telephone: site.phones.map(telephone),
+    sameAs: site.social.map((entry) => entry.href),
   };
 }
 
@@ -91,11 +88,10 @@ export function organizationSchema() {
  * One Dentist entity per branch. Ratings are deliberately absent: Google disallows
  * self-serving review markup and we never publish an AggregateRating.
  */
-export function dentistSchemas() {
+export function dentistSchemas(site: Site) {
   return clinicData.locations.map((location) => {
-    const hours = weeklyHours(location.id);
-    const address =
-      ('addressOnGoogle' in location && location.addressOnGoogle) || location.addressOnWebsite;
+    const branch = site.branches.find((entry) => entry.id === location.id);
+    const hours = branch?.hours;
     return {
       '@context': 'https://schema.org',
       '@type': 'Dentist',
@@ -104,10 +100,10 @@ export function dentistSchemas() {
       parentOrganization: { '@id': ORG_ID },
       url: absoluteUrl('/contact'),
       image: absoluteUrl('/images/opt/photo-42-900.webp'),
-      telephone: location.phone,
+      telephone: telephone(site.primaryPhone),
       address: {
         '@type': 'PostalAddress',
-        streetAddress: address,
+        streetAddress: branch?.address,
         addressLocality: location.locality,
         addressRegion: location.region,
         ...(location.postalCode && !location.postalCode.startsWith('[[')

@@ -3,7 +3,7 @@ import { WhatsAppIcon } from '../components/icons';
 import { OpenNowBadge } from '../components/OpenNowBadge';
 import { PageHeader } from '../components/PageHeader';
 import { ButtonLink } from '../components/ui/Button';
-import { phones, whatsappLink } from '../lib/clinic';
+import { useSite } from '../lib/site';
 import { pageMeta } from '../lib/seo';
 import { container } from '../lib/ui';
 
@@ -36,6 +36,7 @@ const SITUATIONS = [
 ];
 
 export default function Emergency() {
+  const { branches, phones, whatsappLink } = useSite();
   return (
     <>
       <PageHeader
@@ -44,7 +45,7 @@ export default function Emergency() {
         intro="Call or WhatsApp us and tell us what happened. We’ll find you the earliest possible appointment."
       >
         <div className="mt-5">
-          <OpenNowBadge branchId="mapusa" />
+          <OpenNowBadge hours={branches.find(({ id }) => id === 'mapusa')?.hours ?? null} />
         </div>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           {phones.map((phone) => (

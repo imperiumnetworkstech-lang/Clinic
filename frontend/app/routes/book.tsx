@@ -2,36 +2,26 @@ import {
   appointmentRequestBody,
   PATIENT_FOR,
   PATIENT_FOR_LABELS,
-  slotBookingBody,
   TIME_OF_DAY,
   TIME_OF_DAY_LABELS,
   type AppointmentRequestBody,
-  type AvailabilityDay,
-  type SlotBookingBody,
 } from '@edc/shared';
-import {
-  ArrowLeft,
-  ArrowRight,
-  CalendarCheck,
-  CheckCircle2,
-  Loader2,
-  Phone,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { data, Form, Link, useNavigation } from 'react-router';
 import { WhatsAppIcon } from '../components/icons';
 import { PageHeader } from '../components/PageHeader';
-import { SlotPicker } from '../components/SlotPicker';
 import { Button, ButtonLink } from '../components/ui/Button';
 import { trackEvent } from '../lib/analytics';
-import { apiOrigin } from '../lib/api.server';
-import { branches, phones, primaryPhone, whatsappLink } from '../lib/clinic';
 import { cn } from '../lib/cn';
-import { weeklyHours } from '../lib/hours';
+import { saveEnquiry } from '../lib/enquiries.server';
+import { formatDate } from '../lib/goa-time';
+import { DAYS, dayLabel, hoursSummary } from '../lib/hours';
+import { requireSameOrigin } from '../lib/request.server';
 import { pageMeta } from '../lib/seo';
 import { reasonLabel, treatmentCategories, VISIT_REASONS, getTreatment } from '../lib/treatments';
-import { formatDate, goaDate, goaTime } from '../lib/goa-time';
+import { buildSite, useSite, type Site } from '../lib/site';
+import { loadEdits } from '../lib/site-store.server';
 import { container } from '../lib/ui';
 import type { Route } from './+types/book';
 
@@ -65,9 +55,7 @@ export function loader({ request }: Route.LoaderArgs) {
   };
 }
 
-type FieldErrors = Partial<
-  Record<keyof AppointmentRequestBody | keyof SlotBookingBody | 'form', string>
->;
+type FieldErrors = Partial<Record<keyof AppointmentRequestBody, string>>;
 
 function fieldErrors(issues: Array<{ path: PropertyKey[]; message: string }>): FieldErrors {
   const errors: FieldErrors = {};
@@ -78,8 +66,13 @@ function fieldErrors(issues: Array<{ path: PropertyKey[]; message: string }>): F
   return errors;
 }
 
-function whatsappMessage(request: AppointmentRequestBody, reference: string | null): string {
-  const branch = branches.find((entry) => entry.id === request.branch)?.shortName ?? request.branch;
+function whatsappMessage(
+  site: Site,
+  request: AppointmentRequestBody,
+  reference: string | null,
+): string {
+  const branch =
+    site.branches.find((entry) => entry.id === request.branch)?.shortName ?? request.branch;
   return [
     "Hello Expressions Dental Clinic, I'd like to request an appointment.",
     reference ? `Reference: ${reference}` : null,
@@ -95,126 +88,36 @@ function whatsappMessage(request: AppointmentRequestBody, reference: string | nu
     .join('\n');
 }
 
-function bookingWhatsappMessage(booking: SlotBookingBody, reference: string): string {
-  const branch = branches.find((entry) => entry.id === booking.branch)?.shortName ?? booking.branch;
-  return [
-    'Hello Expressions Dental Clinic, I booked an appointment on your website.',
-    `Reference: ${reference}`,
-    `Visit for: ${reasonLabel(booking.reason)}`,
-    `Clinic: ${branch}`,
-    `Time: ${formatDate(goaDate(booking.slotStart))}, ${goaTime(booking.slotStart)}`,
-    `Patient: ${PATIENT_FOR_LABELS[booking.patientFor]}`,
-    `Name: ${booking.name}`,
-  ].join('\n');
-}
-
 const failed = (errors: FieldErrors, values: Record<string, string>, status = 400) =>
   data({ ok: false as const, errors, values }, { status });
 
-/** Books a live slot. Unlike a request, a failed save must stop here: no save, no slot. */
-async function bookSlot(request: Request, values: Record<string, string>, consent: boolean) {
-  const parsed = slotBookingBody.safeParse({ ...values, consent });
-  if (!parsed.success) return failed(fieldErrors(parsed.error.issues), values);
-
-  const origin = apiOrigin();
-  const unavailable = {
-    form: 'We couldn’t book that time just now. Please try again, or call or WhatsApp us.',
-  };
-  if (!origin) return failed(unavailable, values, 503);
-  let response: Response;
-  try {
-    const clientIp = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-    response = await fetch(`${origin}/api/v1/public/appointments`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        ...(clientIp ? { 'x-forwarded-for': clientIp } : {}),
-      },
-      body: JSON.stringify(parsed.data),
-    });
-  } catch {
-    return failed(unavailable, values, 503);
-  }
-
-  if (!response.ok) {
-    const problem = (await response.json().catch(() => ({}))) as { title?: string; code?: string };
-    if (problem.code === 'slot_taken' || problem.code === 'slot_invalid') {
-      return failed({ slotStart: problem.title ?? 'Please choose another time.' }, values, 409);
-    }
-    if (response.status === 429) {
-      return failed(
-        { form: 'Too many bookings from this number. Please call or WhatsApp us.' },
-        values,
-        429,
-      );
-    }
-    return failed(unavailable, values, 503);
-  }
-
-  const booked = (await response.json()) as { reference: string };
-  const booking = parsed.data;
-  return {
-    ok: true as const,
-    kind: 'booked' as const,
-    reference: booked.reference,
-    whatsappUrl: whatsappLink(bookingWhatsappMessage(booking, booked.reference)),
-    portal: booking.email !== '',
-    summary: {
-      reason: reasonLabel(booking.reason),
-      branch: branches.find((entry) => entry.id === booking.branch)?.shortName ?? '',
-      when: `${formatDate(goaDate(booking.slotStart))} · ${goaTime(booking.slotStart)}`,
-      name: booking.name,
-    },
-  };
-}
-
 export async function action({ request }: Route.ActionArgs) {
+  requireSameOrigin(request);
   const form = await request.formData();
   const values = Object.fromEntries(
     [...form.entries()].map(([key, value]) => [key, typeof value === 'string' ? value : '']),
   );
   const consent = form.get('consent') === 'on';
-  if (values.slotStart) return bookSlot(request, values, consent);
-
   const parsed = appointmentRequestBody.safeParse({ ...values, consent });
   if (!parsed.success) return failed(fieldErrors(parsed.error.issues), values);
 
-  // Save to the clinic's enquiries inbox. If the API is unreachable the patient can still
-  // send the request on WhatsApp, so a failed save never blocks them.
-  let reference: string | null = null;
-  const origin = apiOrigin();
-  if (origin) {
-    try {
-      const clientIp = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-      const response = await fetch(`${origin}/api/v1/public/appointment-requests`, {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          ...(clientIp ? { 'x-forwarded-for': clientIp } : {}),
-        },
-        body: JSON.stringify(parsed.data),
-      });
-      if (response.status === 400) {
-        const problem = (await response.json()) as { title?: string; code?: string };
-        if (problem.code === 'date_out_of_range') {
-          return failed({ preferredDate: problem.title ?? 'Choose another date' }, values);
-        }
-      }
-      if (response.ok) reference = ((await response.json()) as { reference: string }).reference;
-    } catch {
-      reference = null;
-    }
+  const { preferredDate } = parsed.data;
+  if (preferredDate < isoInIndia(0) || preferredDate > isoInIndia(MAX_DAYS_AHEAD)) {
+    return failed({ preferredDate: `Choose a date in the next ${MAX_DAYS_AHEAD} days` }, values);
   }
+
+  // Saved to the clinic's enquiries. If that isn't possible the patient can still send the
+  // request on WhatsApp, so a failed save never blocks them.
+  const reference = await saveEnquiry(request, parsed.data);
+  const site = buildSite(await loadEdits());
 
   return {
     ok: true as const,
-    kind: 'request' as const,
     reference,
-    whatsappUrl: whatsappLink(whatsappMessage(parsed.data, reference)),
-    portal: false,
+    whatsappUrl: site.whatsappLink(whatsappMessage(site, parsed.data, reference)),
     summary: {
       reason: reasonLabel(parsed.data.reason),
-      branch: branches.find((entry) => entry.id === parsed.data.branch)?.shortName ?? '',
+      branch: site.branches.find((entry) => entry.id === parsed.data.branch)?.shortName ?? '',
       when: `${formatDate(parsed.data.preferredDate)} · ${TIME_OF_DAY_LABELS[parsed.data.timeOfDay]}`,
       name: parsed.data.name,
     },
@@ -326,18 +229,15 @@ function Stepper({ step }: { step: number }) {
 /* ------------------------------------------------------------------ page */
 
 function Confirmation({
-  kind,
   reference,
   whatsappUrl,
-  portal,
   summary,
 }: {
-  kind: 'booked' | 'request';
   reference: string | null;
   whatsappUrl: string;
-  portal: boolean;
   summary: { reason: string; branch: string; when: string; name: string };
 }) {
+  const { primaryPhone } = useSite();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus();
@@ -349,15 +249,10 @@ function Confirmation({
         <CheckCircle2 size={34} />
       </span>
       <h2 ref={heading} tabIndex={-1} className="mt-5 text-2xl font-bold outline-none sm:text-3xl">
-        {kind === 'booked' ? 'Your time is held' : reference ? 'Request received' : 'Almost done'}
+        {reference ? 'Request received' : 'Almost done'}
       </h2>
       <p className="mt-3 text-muted">
-        {kind === 'booked' ? (
-          <>
-            Your reference is <strong className="text-neutral-950">{reference}</strong>. Our front
-            desk will confirm your appointment on WhatsApp or by phone, usually within clinic hours.
-          </>
-        ) : reference ? (
+        {reference ? (
           <>
             Your reference is <strong className="text-neutral-950">{reference}</strong>. Send it on
             WhatsApp so our front desk can confirm your time faster.
@@ -371,7 +266,7 @@ function Confirmation({
         {[
           ['Visit for', summary.reason],
           ['Clinic', summary.branch],
-          [kind === 'booked' ? 'Time' : 'Preferred', summary.when],
+          ['Preferred', summary.when],
           ['Name', summary.name],
         ].map(([term, value]) => (
           <div key={term} className="flex justify-between gap-4">
@@ -382,15 +277,9 @@ function Confirmation({
       </dl>
 
       <div className="mt-6 grid gap-3">
-        {portal && (
-          <ButtonLink href="/portal/login" size="lg">
-            <CalendarCheck size={20} />
-            Manage your booking
-          </ButtonLink>
-        )}
         <ButtonLink href={whatsappUrl} external variant="whatsapp" size="lg">
           <WhatsAppIcon size={22} />
-          {kind === 'booked' ? 'Message us on WhatsApp' : 'Send on WhatsApp'}
+          Send on WhatsApp
         </ButtonLink>
         <ButtonLink href={primaryPhone.href} variant="secondary" size="lg">
           <Phone size={18} className="text-primary-600" />
@@ -398,8 +287,7 @@ function Confirmation({
         </ButtonLink>
       </div>
       <p className="mt-6 text-sm text-muted">
-        We reply during clinic hours (Mon–Sat, 10 am – 8 pm). For severe pain or swelling, please
-        call us.
+        We reply during clinic hours. For severe pain or swelling, please call us.
       </p>
       <Link
         to="/"
@@ -412,6 +300,7 @@ function Confirmation({
 }
 
 export default function Book({ loaderData, actionData }: Route.ComponentProps) {
+  const { branches, phones, whatsappLink } = useSite();
   const navigation = useNavigation();
   const submitting = navigation.state === 'submitting';
   const errors: FieldErrors = actionData && !actionData.ok ? actionData.errors : {};
@@ -422,70 +311,25 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
   const [step, setStep] = useState(0);
   const [branch, setBranch] = useState(values.branch ?? '');
   const [date, setDate] = useState(values.preferredDate ?? '');
-  const [refresh, setRefresh] = useState(0);
-  const [pickHint, setPickHint] = useState('');
-  const [live, setLive] = useState<
-    | { branch: string; state: 'loading' }
-    | { branch: string; state: 'ready'; days: AvailabilityDay[] }
-    | { branch: string; state: 'off' }
-    | null
-  >(null);
   const sections = useRef<Array<HTMLFieldSetElement | null>>([]);
 
   useEffect(() => setEnhanced(true), []);
-
-  // Branches with online booking show live slots; others (or an unreachable API) keep the
-  // request form, which the front desk handles the same way as before.
-  useEffect(() => {
-    if (!enhanced || !branch) return;
-    let cancelled = false;
-    // A refresh of the same branch keeps the picker (and the chosen day) on screen.
-    setLive((previous) =>
-      previous?.branch === branch && previous.state === 'ready'
-        ? previous
-        : { branch, state: 'loading' },
-    );
-    fetch(`/api/v1/public/availability/${branch}?days=14`)
-      .then((response) => (response.ok ? response.json() : Promise.reject(response)))
-      .then((days: AvailabilityDay[]) => {
-        if (cancelled) return;
-        const anyFree = days.some((day) => day.availableCount > 0);
-        setLive(anyFree ? { branch, state: 'ready', days } : { branch, state: 'off' });
-      })
-      .catch(() => {
-        if (!cancelled) setLive({ branch, state: 'off' });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [enhanced, branch, refresh]);
 
   useEffect(() => {
     // After a server-side validation error, jump to the first step that has one.
     if (!actionData || actionData.ok) return;
     const failed = actionData.errors as FieldErrors;
-    if (failed.slotStart) setRefresh((value) => value + 1);
     const firstWithError = [
       ['reason', 'branch'],
-      ['preferredDate', 'timeOfDay', 'slotStart'],
-      ['patientFor', 'name', 'phone', 'email', 'notes', 'consent'],
+      ['preferredDate', 'timeOfDay'],
+      ['patientFor', 'name', 'phone', 'notes', 'consent'],
     ].findIndex((keys) => keys.some((key) => failed[key as keyof FieldErrors]));
     if (firstWithError >= 0) setStep(firstWithError);
   }, [actionData]);
 
-  const liveDays = live?.branch === branch && live.state === 'ready' ? live.days : null;
-  const checkingSlots = enhanced && live?.branch === branch && live.state === 'loading';
-
   const next = () => {
     if (step === 0) trackEvent('book_appointment_start');
-    if (step === 1 && checkingSlots) return;
     const current = sections.current[step];
-    if (step === 1 && liveDays && !current?.querySelector('input[name="slotStart"]:checked')) {
-      setPickHint('Choose a time to continue.');
-      current?.querySelector<HTMLInputElement>('input[name="slotStart"]:not(:disabled)')?.focus();
-      return;
-    }
-    setPickHint('');
     const invalid = current?.querySelector<HTMLInputElement | HTMLSelectElement>(':invalid');
     if (invalid) {
       invalid.reportValidity();
@@ -495,11 +339,9 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const sundayAtDuler =
-    branch === 'mapusa' &&
-    date !== '' &&
-    new Date(`${date}T00:00:00Z`).getUTCDay() === 0 &&
-    weeklyHours('mapusa')?.sunday.length === 0;
+  const chosenBranch = branches.find((entry) => entry.id === branch);
+  const weekday = date ? DAYS[(new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7] : undefined;
+  const closedOnDay = weekday !== undefined && chosenBranch?.hours?.[weekday].length === 0;
 
   const show = (index: number) => !enhanced || step === index;
   const preselect = values.reason ?? loaderData.preselect ?? '';
@@ -539,24 +381,13 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
       <section className={`${container} py-10 md:py-16`}>
         {actionData?.ok ? (
           <Confirmation
-            kind={actionData.kind}
             reference={actionData.reference}
             whatsappUrl={actionData.whatsappUrl}
-            portal={actionData.portal}
             summary={actionData.summary}
           />
         ) : (
           <div className="mx-auto max-w-2xl">
             {enhanced && <Stepper step={step} />}
-            {errors.form && (
-              <p
-                role="alert"
-                className="mt-6 rounded-2xl bg-[#FEF4F3] p-4 font-medium text-[#92020B]"
-              >
-                {errors.form}
-              </p>
-            )}
-
             <Form method="post" noValidate={false} className="mt-8 space-y-10">
               <fieldset
                 ref={(element) => {
@@ -611,7 +442,7 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
                   options={branches.map((entry) => ({
                     value: entry.id,
                     label: entry.shortName,
-                    hint: entry.id === 'mapusa' ? 'Mon–Sat, 10 am – 8 pm' : 'Call to confirm hours',
+                    hint: entry.hours ? hoursSummary(entry.hours) : 'Call to confirm hours',
                   }))}
                 />
               </fieldset>
@@ -624,69 +455,53 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
                 className="min-w-0 space-y-8"
               >
                 <legend className="sr-only">Step 2: When</legend>
-                {checkingSlots ? (
-                  <p className="flex items-center gap-2 text-muted">
-                    <Loader2 size={18} className="animate-spin motion-reduce:animate-none" />
-                    Checking free times…
-                  </p>
-                ) : liveDays ? (
-                  <SlotPicker
-                    key={branch}
-                    branch={branch}
-                    days={liveDays}
-                    initialSlot={errors.slotStart ? undefined : values.slotStart}
-                    error={errors.slotStart ?? (pickHint || undefined)}
-                    refresh={refresh}
-                    footnote="Need a later date? Message us on WhatsApp and we’ll find a time."
-                  />
-                ) : (
-                  <>
-                    <div>
-                      <label htmlFor="preferredDate" className="block font-semibold">
-                        Preferred date
-                      </label>
-                      <input
-                        id="preferredDate"
-                        name="preferredDate"
-                        type="date"
-                        required
-                        min={loaderData.minDate}
-                        max={loaderData.maxDate}
-                        defaultValue={values.preferredDate}
-                        onChange={(event) => setDate(event.target.value)}
-                        aria-invalid={errors.preferredDate ? true : undefined}
-                        aria-describedby={
-                          [
-                            errors.preferredDate && 'preferredDate-error',
-                            sundayAtDuler && 'sunday-note',
-                          ]
-                            .filter(Boolean)
-                            .join(' ') || undefined
-                        }
-                        className={inputClass}
-                      />
-                      {sundayAtDuler && (
-                        <p
-                          id="sunday-note"
-                          className="mt-2 rounded-xl bg-[#FFF5EA] px-3 py-2 text-sm font-medium text-[#6A4100]"
-                        >
-                          Our Duler clinic is closed on Sundays. Please choose another day.
-                        </p>
-                      )}
-                      <FieldError id="preferredDate-error" message={errors.preferredDate} />
-                    </div>
-                    <ChoiceGroup
-                      name="timeOfDay"
-                      legend="Preferred time"
-                      defaultValue={values.timeOfDay}
-                      error={errors.timeOfDay}
-                      options={TIME_OF_DAY.map((value) => ({
-                        value,
-                        label: TIME_OF_DAY_LABELS[value],
-                      }))}
+                <>
+                  <div>
+                    <label htmlFor="preferredDate" className="block font-semibold">
+                      Preferred date
+                    </label>
+                    <input
+                      id="preferredDate"
+                      name="preferredDate"
+                      type="date"
+                      required
+                      min={loaderData.minDate}
+                      max={loaderData.maxDate}
+                      defaultValue={values.preferredDate}
+                      onChange={(event) => setDate(event.target.value)}
+                      aria-invalid={errors.preferredDate ? true : undefined}
+                      aria-describedby={
+                        [
+                          errors.preferredDate && 'preferredDate-error',
+                          closedOnDay && 'closed-note',
+                        ]
+                          .filter(Boolean)
+                          .join(' ') || undefined
+                      }
+                      className={inputClass}
                     />
-                  </>
-                )}
+                    {closedOnDay && (
+                      <p
+                        id="closed-note"
+                        className="mt-2 rounded-xl bg-[#FFF5EA] px-3 py-2 text-sm font-medium text-[#6A4100]"
+                      >
+                        Our {chosenBranch?.shortName} clinic is closed on {dayLabel(weekday)}s.
+                        Please choose another day.
+                      </p>
+                    )}
+                    <FieldError id="preferredDate-error" message={errors.preferredDate} />
+                  </div>
+                  <ChoiceGroup
+                    name="timeOfDay"
+                    legend="Preferred time"
+                    defaultValue={values.timeOfDay}
+                    error={errors.timeOfDay}
+                    options={TIME_OF_DAY.map((value) => ({
+                      value,
+                      label: TIME_OF_DAY_LABELS[value],
+                    }))}
+                  />
+                </>
               </fieldset>
 
               <fieldset
@@ -747,30 +562,6 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
                   />
                   <FieldError id="phone-error" message={errors.phone} />
                 </div>
-                {liveDays && (
-                  <div>
-                    <label htmlFor="email" className="block font-semibold">
-                      Email <span className="font-normal text-muted">(optional)</span>
-                    </label>
-                    <p id="email-hint" className="mt-1 text-sm text-muted">
-                      Add it to see or cancel your booking online. We email a sign-in link, never
-                      marketing.
-                    </p>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      inputMode="email"
-                      autoComplete="email"
-                      maxLength={254}
-                      defaultValue={values.email}
-                      aria-invalid={errors.email ? true : undefined}
-                      aria-describedby={errors.email ? 'email-hint email-error' : 'email-hint'}
-                      className={inputClass}
-                    />
-                    <FieldError id="email-error" message={errors.email} />
-                  </div>
-                )}
                 <div>
                   <label htmlFor="notes" className="block font-semibold">
                     Anything we should know?{' '}
@@ -830,7 +621,7 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
                   </Button>
                 ) : (
                   <Button type="submit" disabled={submitting}>
-                    {submitting ? 'Sending…' : liveDays ? 'Book this time' : 'Request appointment'}
+                    {submitting ? 'Sending…' : 'Request appointment'}
                   </Button>
                 )}
               </div>

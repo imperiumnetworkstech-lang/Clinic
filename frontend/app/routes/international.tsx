@@ -4,7 +4,8 @@ import { WhatsAppIcon } from '../components/icons';
 import { PageHeader } from '../components/PageHeader';
 import { ButtonLink } from '../components/ui/Button';
 import { Card, IconTile } from '../components/ui/primitives';
-import { email, testimonials, whatsappLink } from '../lib/clinic';
+import { testimonials } from '../lib/clinic';
+import { useSite } from '../lib/site';
 import { pageMeta } from '../lib/seo';
 import { button, container } from '../lib/ui';
 
@@ -39,6 +40,7 @@ const STEPS = [
 const visitorStories = testimonials.filter((t) => /london|essex|kent/i.test(t.location));
 
 export default function International() {
+  const { email, phones, whatsappDisplay, whatsappLink } = useSite();
   return (
     <>
       <PageHeader
@@ -55,7 +57,7 @@ export default function International() {
             variant="whatsapp"
           >
             <WhatsAppIcon size={20} />
-            WhatsApp +91 96570 61122
+            WhatsApp {whatsappDisplay}
           </ButtonLink>
           <ButtonLink href={`mailto:${email}`} variant="secondary">
             Email us
@@ -81,9 +83,9 @@ export default function International() {
 
         <div className="mt-8 rounded-3xl bg-surface p-6 text-[0.95rem]">
           <p>
-            <strong>Calling from abroad?</strong> Dial <strong>+91 96570 61122</strong> or{' '}
-            <strong>+91 96570 41122</strong>. WhatsApp is usually the easiest way to reach us before
-            you arrive.
+            <strong>Calling from abroad?</strong> Dial{' '}
+            <strong>{phones.map((phone) => phone.display).join(' or ')}</strong>. WhatsApp is
+            usually the easiest way to reach us before you arrive.
           </p>
         </div>
 

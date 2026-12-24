@@ -2,7 +2,7 @@ import { ArrowRight, Info, Phone } from 'lucide-react';
 import { Link } from 'react-router';
 import { PageHeader } from '../components/PageHeader';
 import { Badge } from '../components/ui/primitives';
-import { primaryPhone } from '../lib/clinic';
+import { useSite } from '../lib/site';
 import { cn } from '../lib/cn';
 import { pageMeta } from '../lib/seo';
 import { getSymptom, SYMPTOMS, URGENCY_COPY } from '../lib/symptoms';
@@ -26,6 +26,7 @@ export function loader({ request }: Route.LoaderArgs) {
 
 /** Works without JavaScript: every choice is a link, and the result is server-rendered. */
 export default function SymptomChecker({ loaderData }: Route.ComponentProps) {
+  const { primaryPhone } = useSite();
   const symptom = getSymptom(loaderData.selected);
   const urgency = symptom ? URGENCY_COPY[symptom.urgency] : null;
   const treatments = symptom?.treatments.map(getTreatment).filter((t) => t !== undefined) ?? [];

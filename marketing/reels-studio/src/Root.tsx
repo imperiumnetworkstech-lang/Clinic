@@ -1,5 +1,10 @@
 import { Composition } from "remotion";
-import { ClinicTour, TOUR_FRAMES } from "./ClinicTour";
+import {
+  ClinicTour,
+  MAPUSA_TOUR_FRAMES,
+  MapusaTour,
+  TOUR_FRAMES,
+} from "./ClinicTour";
 import { Reel } from "./Reel";
 import { FPS, HEIGHT, WIDTH, layout, reels } from "./timeline";
 
@@ -22,6 +27,14 @@ export const RemotionRoot: React.FC = () => {
         id="clinic-tour"
         component={ClinicTour}
         durationInFrames={TOUR_FRAMES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="mapusa-tour"
+        component={MapusaTour}
+        durationInFrames={MAPUSA_TOUR_FRAMES}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}

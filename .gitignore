@@ -16,3 +16,11 @@ playwright-report/
 
 release/
 marketing/reels-studio/node_modules/
+
+# Firebase private keys
+.secrets/
+*firebase-adminsdk*.json
+firebase-key*.json
+.firebase/
+firebase-debug.log
+firestore-debug.log

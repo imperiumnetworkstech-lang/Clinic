@@ -1,5 +1,7 @@
 # Expressions Dental Clinic — developer guide
 
+> **Changed 2026-12-24 (client decision):** the website now uses Firebase, with one admin and no staff accounts or patient portal. See [FIREBASE_SETUP.md](FIREBASE_SETUP.md). The Neon/API parts below describe the retired system, kept in `backend/` but not used by the website.
+
 Public website, patient portal and clinic admin/CRM. Built by Imperium Networks.
 
 | Path               | What                                                                                                  |

@@ -1,5 +1,5 @@
 import { LegalPage } from '../components/LegalPage';
-import { email, primaryPhone } from '../lib/clinic';
+import { useSite } from '../lib/site';
 import { pageMeta } from '../lib/seo';
 
 export function meta() {
@@ -13,6 +13,7 @@ export function meta() {
 
 /** Written to India's Digital Personal Data Protection Act, 2023. Draft until legal review. */
 export default function PrivacyPolicy() {
+  const { email, primaryPhone } = useSite();
   return (
     <LegalPage title="Privacy policy" path="/privacy-policy" updated="3 November 2026" draft>
       <p>
@@ -26,8 +27,7 @@ export default function PrivacyPolicy() {
         <li>
           <strong>Appointment requests:</strong> the patient’s name, your mobile number, who the
           appointment is for, the clinic, your preferred date and time, the reason for the visit and
-          any note you add. If you give an email address, we use it only to send you a sign-in link
-          for managing your appointments.
+          any note you add.
         </li>
         <li>
           <strong>Technical data:</strong> your IP address and basic device information, used to
@@ -66,8 +66,8 @@ export default function PrivacyPolicy() {
 
       <h2>Who can see it</h2>
       <p>
-        Only authorised clinic staff, through a secure staff system with individual accounts and
-        two-step sign-in for owners and doctors. Our hosting providers process data on our behalf
+        Only the clinic’s authorised administrator, through a secure area with two-step sign-in, and
+        the clinic staff who arrange your visit. Our hosting providers process data on our behalf
         under contract and only on our instructions.
       </p>
 
