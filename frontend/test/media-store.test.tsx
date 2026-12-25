@@ -2,7 +2,7 @@ import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readPhoto, removePhotos, storePhotos } from '../app/lib/media-store.server';
+import { photoType, readPhoto, removePhotos, storePhotos } from '../app/lib/media-store.server';
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -10,6 +10,12 @@ afterEach(() => {
 });
 
 describe('photos on a computer', () => {
+  it('names a photo by what it really is', () => {
+    expect(photoType(Buffer.from('RIFF\0\0\0\0WEBPVP8 '))).toBe('webp');
+    expect(photoType(Buffer.from([0xff, 0xd8, 0xff, 0xe0]))).toBe('jpg');
+    expect(photoType(Buffer.from('<svg onload="x">'))).toBeNull();
+  });
+
   it('writes to the folder, reads back and removes', async () => {
     const folder = await mkdtemp(path.join(tmpdir(), 'media-'));
     vi.stubEnv('MEDIA_DIR', folder);

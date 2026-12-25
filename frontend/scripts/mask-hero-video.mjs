@@ -16,7 +16,7 @@ if (!original || !ffmpeg) throw new Error('Usage: mask-hero-video.mjs <original>
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'public/videos/hero-consultation.mp4');
-const poster = path.join(root, 'public/images/original/hero-consultation.jpg');
+const poster = path.join(root, 'photos/hero-consultation.jpg');
 
 const FPS = 30;
 const SECONDS = 6.5;

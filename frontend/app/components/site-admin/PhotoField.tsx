@@ -1,6 +1,6 @@
 import { ImageUp } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { preparePhoto, toJpeg, type PhotoPlan } from '../../lib/photo-prep';
+import { compress, preparePhoto, type PhotoPlan } from '../../lib/photo-prep';
 import type { SitePhoto, UploadedPhoto } from '../../lib/site';
 import { Picture } from '../Picture';
 import { Button } from '../ui/Button';
@@ -102,8 +102,8 @@ export function PhotoField({
     setError('');
     const large = preparePhoto(photo, plan, LARGE);
     const form = new FormData();
-    form.set('large', await toJpeg(large));
-    form.set('small', await toJpeg(preparePhoto(photo, plan, SMALL)));
+    form.set('large', await compress(large));
+    form.set('small', await compress(preparePhoto(photo, plan, SMALL)));
     form.set('width', String(large.width));
     form.set('height', String(large.height));
     const result = await postAdmin<UploadedPhoto>('/admin/upload', form);

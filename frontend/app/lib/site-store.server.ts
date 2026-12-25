@@ -76,7 +76,7 @@ export async function loadEdits(): Promise<Stored> {
 }
 
 function photosIn(section: unknown): string[] {
-  const links = JSON.stringify(section ?? null).match(/\/media\/[a-f0-9]{32}\.jpg/g);
+  const links = JSON.stringify(section ?? null).match(/\/media\/[a-f0-9]{32}\.(?:webp|jpg)/g);
   return [...new Set(links ?? [])];
 }
 

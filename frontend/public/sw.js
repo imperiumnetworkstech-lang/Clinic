@@ -6,7 +6,7 @@
  * - Never caches the admin area, uploaded photos or anything cross-origin.
  * Bump VERSION whenever this file changes so old caches are dropped.
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = `edc-shell-${VERSION}`;
 const PAGES = `edc-pages-${VERSION}`;
 const ASSETS = `edc-assets-${VERSION}`;
@@ -14,7 +14,7 @@ const ASSETS = `edc-assets-${VERSION}`;
 const PRECACHE = [
   '/offline.html',
   '/manifest.webmanifest',
-  '/images/brand/logo.png',
+  '/images/brand/logo.webp',
   '/images/brand/mark-192.png',
 ];
 

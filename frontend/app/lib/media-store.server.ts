@@ -81,9 +81,19 @@ async function commit(
   }
 }
 
+/** What a photo file really is, going by its first bytes and not by what it claims to be. */
+export function photoType(bytes: Buffer): 'webp' | 'jpg' | null {
+  if (bytes.toString('latin1', 0, 4) === 'RIFF' && bytes.toString('latin1', 8, 12) === 'WEBP') {
+    return 'webp';
+  }
+  return bytes.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])) ? 'jpg' : null;
+}
+
 /** Saves the sizes of one photo together and returns their links, in the same order. */
 export async function storePhotos(photos: Buffer[]): Promise<string[]> {
-  const names = photos.map(() => `${randomBytes(16).toString('hex')}.jpg`);
+  const names = photos.map(
+    (bytes) => `${randomBytes(16).toString('hex')}.${photoType(bytes) ?? 'jpg'}`,
+  );
   const repo = repository();
   if (repo) {
     const files = await Promise.all(

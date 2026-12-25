@@ -24,7 +24,7 @@ const lazyFirebase = {
     const names = {
       'firebase-admin/app': ['cert', 'getApps', 'initializeApp'],
       'firebase-admin/auth': ['getAuth'],
-      'firebase-admin/firestore': ['getFirestore'],
+      'firebase-admin/firestore': ['initializeFirestore'],
     };
     onResolve({ filter: /^firebase-admin/ }, ({ path: id, namespace }) => {
       if (namespace === 'lazy') return { path: id, external: true };
@@ -57,20 +57,7 @@ await build({
   logLevel: 'warning',
 });
 
-// Original photos are never used by the pages. Clinic photos no page uses are left out too:
-// some of them show patients' faces.
-const source = readdirSync(path.join(frontend, 'app'), { recursive: true })
-  .filter((file) => /\.tsx?$/.test(file))
-  .map((file) => readFileSync(path.join(frontend, 'app', file), 'utf8'))
-  .join('\n');
-const unused = (file) => {
-  const photo = /^(photo-\d+)-\d+\./.exec(path.basename(file))?.[1];
-  return photo && !new RegExp(`\\b${photo}\\b`).test(source);
-};
-cpSync(path.join(frontend, 'build/client'), path.join(stage, 'client'), {
-  recursive: true,
-  filter: (file) => !file.replaceAll('\\', '/').endsWith('/images/original') && !unused(file),
-});
+cpSync(path.join(frontend, 'build/client'), path.join(stage, 'client'), { recursive: true });
 
 const pkg = {
   name: 'expressions-dental-website',

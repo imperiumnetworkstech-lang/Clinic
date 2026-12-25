@@ -287,7 +287,7 @@
     "treatedCasesSource": "Supplied by the client on 2026-12-21 (total treatment cases, not number of patients)"
   },
   "images": {
-    "directory": "/frontend/public/images/original/",
+    "directory": "/frontend/photos/ (now WebP; photos no page uses are in photos/unused)",
     "items": [
       {
         "file": "logo.png",

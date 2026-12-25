@@ -50,7 +50,7 @@ export default function Login({ loaderData, actionData }: Route.ComponentProps) 
     <main className="admin-compact grid min-h-dvh place-items-center bg-[radial-gradient(50rem_30rem_at_90%_-10%,var(--color-primary-50),transparent_60%),radial-gradient(40rem_30rem_at_-10%_110%,var(--color-secondary-50),transparent_60%)] px-4 py-10">
       <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-[0_24px_60px_-28px_rgb(31_36_43/0.4)] ring-1 ring-neutral-200 sm:p-9">
         <img
-          src="/images/brand/logo.png"
+          src="/images/brand/logo.webp"
           alt="Expressions Dental Clinic"
           width={458}
           height={152}

@@ -35,7 +35,7 @@ canvas = Image.blend(canvas, glow, 1.0)
 draw = ImageDraw.Draw(canvas)
 
 # Photo on the right, rounded.
-photo = Image.open(root / "frontend/public/images/original/about-img.jpg").convert("RGB")
+photo = Image.open(root / "frontend/photos/unused/about-img.webp").convert("RGB")
 photo = ImageOps.fit(photo, (430, 530), centering=(0.5, 0.2))
 mask = Image.new("L", photo.size, 0)
 ImageDraw.Draw(mask).rounded_rectangle([0, 0, *photo.size], radius=36, fill=255)

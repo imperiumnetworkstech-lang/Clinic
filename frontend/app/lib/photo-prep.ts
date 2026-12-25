@@ -105,11 +105,17 @@ export function preparePhoto(
   return canvas;
 }
 
-export const toJpeg = (canvas: HTMLCanvasElement) =>
-  new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('Could not save the photo'))),
-      'image/jpeg',
-      0.86,
-    ),
-  );
+const encode = (canvas: HTMLCanvasElement, type: string, quality: number) =>
+  new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
+
+/**
+ * The photo as a small WebP file. Safari can't make WebP and quietly gives a PNG instead, so there
+ * it becomes a compressed JPEG.
+ */
+export async function compress(canvas: HTMLCanvasElement): Promise<Blob> {
+  const webp = await encode(canvas, 'image/webp', 0.8);
+  if (webp?.type === 'image/webp') return webp;
+  const jpeg = await encode(canvas, 'image/jpeg', 0.82);
+  if (!jpeg) throw new Error('Could not save the photo');
+  return jpeg;
+}

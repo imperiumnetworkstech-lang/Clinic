@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const [source, output = path.join(root, 'public/images/original')] = process.argv.slice(2);
+const [source, output = path.join(root, 'photos')] = process.argv.slice(2);
 if (!source) throw new Error('Pass the folder that holds the original photos');
 
 const FACE_SIZE = { width: 720, height: 960 };

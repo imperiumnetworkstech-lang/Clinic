@@ -18,7 +18,7 @@ if (!originals || !ffmpeg) throw new Error('Usage: mask-work-videos.mjs <origina
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const videos = path.join(root, 'public/videos/work');
-const posters = path.join(root, 'public/images/original');
+const posters = path.join(root, 'photos');
 const file = (time) => path.join(originals, `WhatsApp Video 2026-12-18 at ${time}.mp4`);
 
 /** size: source pixels; start/length: seconds; blur: [left, right] and top, as fractions of height. */

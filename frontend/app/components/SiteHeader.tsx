@@ -147,16 +147,13 @@ export function SiteHeader() {
           className="flex min-h-11 shrink-0 items-center"
           aria-label={`${CLINIC_NAME}, home`}
         >
-          <picture>
-            <source type="image/webp" srcSet="/images/brand/logo.webp" />
-            <img
-              src="/images/brand/logo.png"
-              alt=""
-              width={458}
-              height={152}
-              className="h-10 w-auto lg:h-12"
-            />
-          </picture>
+          <img
+            src="/images/brand/logo.webp"
+            alt=""
+            width={458}
+            height={152}
+            className="h-10 w-auto lg:h-12"
+          />
         </Link>
 
         <NavigationMenu.Root

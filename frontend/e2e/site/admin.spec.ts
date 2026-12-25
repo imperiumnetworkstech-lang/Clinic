@@ -253,6 +253,7 @@ test('a patient photo is blurred before upload and disappears when removed', asy
   await expect(page.getByRole('heading', { name: 'Demo section' })).toBeVisible();
   const photo = page.locator('main img[src^="/media/"]').first();
   const src = (await photo.getAttribute('src')) ?? '';
+  expect(src).toMatch(/\.webp$/);
   const contrast = await page.evaluate(async (url) => {
     const bitmap = await createImageBitmap(await (await fetch(url)).blob());
     const canvas = document.createElement('canvas');

@@ -23,7 +23,7 @@ const link = z.union([
   z.url({ protocol: /^https$/, error: 'Paste the full link, starting with https://' }).max(300),
 ]);
 
-const mediaPath = z.string().regex(/^\/media\/[a-f0-9]{32}\.jpg$/);
+const mediaPath = z.string().regex(/^\/media\/[a-f0-9]{32}\.(webp|jpg)$/);
 const uploaded = z.object({
   src: mediaPath,
   small: mediaPath,
