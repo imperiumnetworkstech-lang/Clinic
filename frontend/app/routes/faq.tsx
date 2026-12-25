@@ -38,6 +38,7 @@ export default function Faq({ loaderData }: Route.ComponentProps) {
         intro="General dental questions our patients often ask. For advice about your own teeth, please book a check-up."
       />
       <section className={`${container} py-12 md:py-16`}>
+        <h2 className="sr-only">Questions and answers</h2>
         <div className="grid items-start lg:grid-cols-2 lg:gap-x-16">
           {[faqs.slice(0, half), faqs.slice(half)].map((column, index) => (
             <Accordion

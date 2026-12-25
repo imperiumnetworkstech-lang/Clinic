@@ -15,6 +15,24 @@ function uploadSrcSet(photo: Exclude<SitePhoto, string>): string {
   return `${photo.small} ${Math.round(photo.width * scale)}w, ${photo.src} ${photo.width}w`;
 }
 
+const bundledSrcSet = (format: 'avif' | 'webp', image: ImageName) =>
+  manifest[image].widths.map((w) => `/images/opt/${image}-${w}.${format} ${w}w`).join(', ');
+
+/**
+ * A `<head>` link that fetches a page's main photo before its scripts. `sizes` and `media` must
+ * match the `<Picture>` showing it, or the photo downloads twice.
+ */
+export const preloadPhoto = (photo: SitePhoto, sizes: string, media?: string) => ({
+  tagName: 'link' as const,
+  rel: 'preload',
+  as: 'image',
+  imageSrcSet: typeof photo === 'string' ? bundledSrcSet('avif', photo) : uploadSrcSet(photo),
+  imageSizes: sizes,
+  fetchPriority: 'high' as const,
+  ...(typeof photo === 'string' ? { type: 'image/avif' } : {}),
+  ...(media ? { media } : {}),
+});
+
 interface PictureProps {
   name: SitePhoto;
   /** A differently cropped photo for phones and tablets (below 1024px). */
@@ -43,8 +61,6 @@ export function Picture({
   priority,
 }: PictureProps) {
   const { width, height } = photoSize(name);
-  const srcSet = (format: 'avif' | 'webp', image: ImageName) =>
-    manifest[image].widths.map((w) => `/images/opt/${image}-${w}.${format} ${w}w`).join(', ');
   const sources = (photo: SitePhoto, media?: string) =>
     typeof photo === 'string' ? (
       (['avif', 'webp'] as const).map((format) => (
@@ -52,7 +68,7 @@ export function Picture({
           key={`${photo}-${format}`}
           media={media}
           type={`image/${format}`}
-          srcSet={srcSet(format, photo)}
+          srcSet={bundledSrcSet(format, photo)}
           sizes={sizes}
         />
       ))

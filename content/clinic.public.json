@@ -1,0 +1,144 @@
+{
+  "$comment": "Generated from clinic.json by scripts/extract_content.py. Do not edit.",
+  "clinic": {
+    "name": "Expressions Dental Clinic",
+    "legacyIntro": "At Expressions Dental Clinic, it is our goal to help you maintain your optimal oral health. We provide you with the information; advice and care that you need to make decisions about your dental health.",
+    "contact": {
+      "whatsapp": "+919657061122",
+      "email": "info@expressionsdentalclinic.com",
+      "phones": [
+        {
+          "display": "+91 96570 41122",
+          "e164": "+919657041122"
+        },
+        {
+          "display": "+91 96570 61122",
+          "e164": "+919657061122"
+        }
+      ]
+    },
+    "social": {
+      "facebook": "https://www.facebook.com/expressionsdentalclinicgoa/",
+      "twitter": "https://twitter.com/expressdentist",
+      "youtube": "https://www.youtube.com/channel/UCNlJLOVQlNq1pAbKTTY6GAQ",
+      "googleBusinessProfile": "https://www.google.com/maps/place/?q=place_id:ChIJmYZR3xjrvzsRqAmnoJfHNzA"
+    },
+    "googleRating": {
+      "rating": 4.6,
+      "reviewCount": 59
+    }
+  },
+  "languagesSpoken": {
+    "confirmed": ["English"]
+  },
+  "locations": [
+    {
+      "id": "mapusa",
+      "name": "Expressions Dental Clinic, Duler (Mapusa)",
+      "areaServed": [
+        "Mapusa",
+        "Assagao",
+        "Siolim",
+        "Parra",
+        "Guirim",
+        "Moira",
+        "Aldona",
+        "Tivim",
+        "Colvale"
+      ],
+      "addressOnWebsite": "Shop No.4, Ground floor, Vitara towers, Duler, Mapusa, Goa.",
+      "addressOnGoogle": "Shop no.4, ground floor, MFA Tower, Duler petrol station, near Duler Ground Road, next to Yamaha show room, Dangui Colony, Mapusa, Goa 403507",
+      "locality": "Mapusa",
+      "region": "Goa",
+      "country": "IN",
+      "googlePlaceId": "ChIJmYZR3xjrvzsRqAmnoJfHNzA",
+      "postalCode": "403507",
+      "geo": {
+        "lat": 15.601039,
+        "lng": 73.8156292
+      },
+      "openingHours": {
+        "weekly": {
+          "monday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "tuesday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "wednesday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "thursday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "friday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "saturday": [
+            {
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "sunday": []
+        }
+      }
+    },
+    {
+      "id": "candolim",
+      "name": "Expressions Dental Clinic, Candolim",
+      "areaServed": ["Candolim", "Sinquerim", "Calangute", "Baga", "Fort Aguada"],
+      "addressOnWebsite": "Holiday beach resort, Opposite Teama bar and car parking area, Candolim Beach road, Murrod vaddo, Candolim, Bardez, Goa.",
+      "locality": "Candolim",
+      "region": "Goa",
+      "country": "IN",
+      "googlePlaceId": "ChIJoVQsLpTBvzsRfnzH8QEw1sA",
+      "postalCode": "",
+      "geo": {
+        "lat": 15.5183639,
+        "lng": 73.7648465
+      },
+      "openingHours": null
+    }
+  ],
+  "stats": {
+    "treatedCases": "23,000+"
+  },
+  "testimonials": [
+    {
+      "quote": "You are truly a master! I am so appreciative of your astounding abilities, care and attention to details. You all are truly a special group of people very caring and compassionate a true credit to your profession. I always felt very confident that I was in good hands and appreciated all that you did. You and your office staff impart a sense of calm, confidence and true caring that makes the entire experience a pleasant one.Thanks once again!! For the entire pleasant experience!!",
+      "name": "Denise Maynard",
+      "location": "Wickford Essex"
+    },
+    {
+      "quote": "I feel the service at this Dental Clinic is excellent, and at a very reasonable price. To me expressions dental clinic has one of the most efficient Dentists I have found during my travel and stay in many countries.",
+      "name": "Alexendra Faraday",
+      "location": "Dromley Kent, London"
+    },
+    {
+      "quote": "Dear Dr. Sandeep! You have been more of a friend than a Doctor to me. I was a typical patient who used to have a problem with dentists. Thank you for changing my perception and making me feel so comfortable throughout all my dental sessions. Thank you again, such a GREAT DOCTOR!!!!",
+      "name": "Audrey Patricia",
+      "location": "Wickford Essex"
+    },
+    {
+      "quote": "Dr.Sandeep has been taking care of my and my familys dental health for number of years now and we are 100% satisfied by his treatment as well as general guidance. More than a Doctor he is now a friend. He has pretty efficient staff who are courteous and well behaved. I wish him all the success in professional and personal life.",
+      "name": "Joe",
+      "location": "London"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { ExternalLink, PenLine, Star } from 'lucide-react';
-import clinicData from '../../../content/clinic.json';
+import clinicData from '../../../content/clinic.public.json';
 import { PageHeader } from '../components/PageHeader';
 import { TestimonialList } from '../components/TestimonialList';
 import { ButtonLink } from '../components/ui/Button';
@@ -19,7 +19,7 @@ const WRITE_REVIEW = `https://search.google.com/local/writereview?placeid=${clin
 
 /** Themes Google shows most often in the clinic's reviews (read 2026-11-03). */
 const THEMES = [
-  'Pain-free experience',
+  'A comfortable visit',
   'At-home atmosphere',
   'Reasonable fees',
   'Explanation of options',

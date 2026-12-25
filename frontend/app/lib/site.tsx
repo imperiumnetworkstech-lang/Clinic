@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import clinicData from '../../../content/clinic.json';
+import clinicData from '../../../content/clinic.public.json';
 import type { ImageName } from '../components/Picture';
 import { clinic, primaryPhone as defaultPrimaryPhone, treatedCases } from './clinic';
 import { galleryGroups as defaultGroups } from './gallery';
@@ -238,6 +238,8 @@ export function buildSite(edits: SiteEdits) {
         id,
         shortName: id === 'mapusa' ? 'Duler, Mapusa' : 'Candolim',
         name: location.name,
+        path: `/dentist-${id}`,
+        geo: { lat: location.geo.lat, lng: location.geo.lng },
         address: contact.branches[id].address,
         hours: contact.branches[id].hours,
         directionsHref: `https://www.google.com/maps/search/?api=1&query=${location.geo.lat},${location.geo.lng}&query_place_id=${location.googlePlaceId}`,

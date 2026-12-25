@@ -6,6 +6,7 @@ import {
   Links,
   Meta,
   Outlet,
+  redirect,
   Scripts,
   ScrollRestoration,
   useLocation,
@@ -22,6 +23,7 @@ import { ACCESSIBILITY_BOOT_SCRIPT } from './lib/accessibility';
 import { buildSite, SiteProvider, useSite, type SiteEdits } from './lib/site';
 import { loadEdits } from './lib/site-store.server';
 import { useAnalytics } from './lib/analytics';
+import { withoutTrailingSlash } from './lib/redirects';
 import { registerServiceWorker } from './lib/pwa';
 import { button, container } from './lib/ui';
 
@@ -41,7 +43,11 @@ export const links: Route.LinksFunction = () => [
 ];
 
 /** The owner's edits. An unedited site sends nothing extra to the browser. */
-export async function loader() {
+export async function loader({ request }: Route.LoaderArgs) {
+  const { pathname, search } = new URL(request.url);
+  if (pathname !== '/' && pathname.endsWith('/')) {
+    throw redirect(`${withoutTrailingSlash(pathname)}${search}`, 301);
+  }
   const { contact, gallery, home, team } = await loadEdits();
   return { contact, gallery, home, team };
 }

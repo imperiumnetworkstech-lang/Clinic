@@ -145,4 +145,39 @@ data["faqs"] = faqs
 data["blogPosts"] = posts
 data["testimonials"] = testimonials
 (root / "content" / "clinic.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+# ---------- What visitors' browsers receive: published facts only, no internal notes ----------
+def pick(source, *keys):
+    return {key: source[key] for key in keys if key in source}
+
+clinic = data["clinic"]
+public = {
+    "$comment": "Generated from clinic.json by scripts/extract_content.py. Do not edit.",
+    "clinic": {
+        **pick(clinic, "name", "legacyIntro"),
+        "contact": {
+            **pick(clinic["contact"], "whatsapp", "email"),
+            "phones": [pick(phone, "display", "e164") for phone in clinic["contact"]["phones"]],
+        },
+        "social": pick(clinic["social"], "facebook", "twitter", "youtube", "googleBusinessProfile"),
+        "googleRating": pick(clinic["googleRating"], "rating", "reviewCount"),
+    },
+    "languagesSpoken": pick(data["languagesSpoken"], "confirmed"),
+    "locations": [
+        {
+            **pick(place, "id", "name", "areaServed", "addressOnWebsite", "addressOnGoogle",
+                   "locality", "region", "country", "googlePlaceId"),
+            "postalCode": "" if place["postalCode"].startswith("[[") else place["postalCode"],
+            "geo": pick(place["geo"], "lat", "lng"),
+            "openingHours": pick(place["openingHours"], "weekly")
+            if isinstance(place["openingHours"], dict) else None,
+        }
+        for place in data["locations"]
+    ],
+    "stats": pick(data["stats"], "treatedCases"),
+    "testimonials": [pick(entry, "quote", "name", "location") for entry in testimonials],
+}
+public_text = json.dumps(public, indent=2, ensure_ascii=False)
+assert "[[" not in public_text, "An unanswered placeholder would reach the public website"
+(root / "content" / "clinic.public.json").write_text(public_text + "\n", encoding="utf-8")
 print(len(treatments), "treatments", len(faqs), "faqs", len(posts), "posts", len(testimonials), "testimonials")

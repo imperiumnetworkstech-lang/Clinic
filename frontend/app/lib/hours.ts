@@ -1,4 +1,4 @@
-import clinicData from '../../../content/clinic.json';
+import clinicData from '../../../content/clinic.public.json';
 
 export const DAYS = [
   'monday',

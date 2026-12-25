@@ -72,9 +72,25 @@
       "usage": "May be shown as a linked 'Google rating' badge refreshed from the Places API. Must NOT be emitted as self-serving AggregateRating schema."
     }
   },
+  "languagesSpoken": {
+    "confirmed": ["English"],
+    "source": "Client brief 2026-12-25: primary language English",
+    "others": "[[CLIENT TO PROVIDE: other languages the staff speak, per branch]]"
+  },
   "locations": [
     {
       "id": "mapusa",
+      "areaServed": [
+        "Mapusa",
+        "Assagao",
+        "Siolim",
+        "Parra",
+        "Guirim",
+        "Moira",
+        "Aldona",
+        "Tivim",
+        "Colvale"
+      ],
       "name": "Expressions Dental Clinic, Duler (Mapusa)",
       "addressOnWebsite": "Shop No.4, Ground floor, Vitara towers, Duler, Mapusa, Goa.",
       "addressOnGoogle": "Shop no.4, ground floor, MFA Tower, Duler petrol station, near Duler Ground Road, next to Yamaha show room, Dangui Colony, Mapusa, Goa 403507",
@@ -137,6 +153,7 @@
     },
     {
       "id": "candolim",
+      "areaServed": ["Candolim", "Sinquerim", "Calangute", "Baga", "Fort Aguada"],
       "name": "Expressions Dental Clinic, Candolim",
       "addressOnWebsite": "Holiday beach resort, Opposite Teama bar and car parking area, Candolim Beach road, Murrod vaddo, Candolim, Bardez, Goa.",
       "status": "open (confirmed by client 2026-11-03)",

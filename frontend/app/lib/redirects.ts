@@ -15,7 +15,11 @@ const EXACT: Record<string, { to: string; status: 301 | 302 }> = {
   '/news': { to: '/blog', status: 301 },
   '/portal': { to: '/book', status: 302 },
   ...Object.fromEntries(
-    posts.map((post) => [post.legacyPath, { to: `/blog/${post.slug}`, status: 301 as const }]),
+    posts.flatMap((post) =>
+      post.legacyPath
+        ? [[post.legacyPath, { to: `/blog/${post.slug}`, status: 301 as const }]]
+        : [],
+    ),
   ),
 };
 
@@ -28,8 +32,16 @@ const PREFIXES: Array<{ prefix: string; to: string; status: 301 | 302 }> = [
 
 const BY_LEGACY_SLUG = new Map(treatments.map((t) => [t.legacySlug, t.slug]));
 
+/**
+ * "/faq/" → "/faq", so every page has one address. Leading slashes are collapsed too: "//site.com/"
+ * must never become a redirect to another website.
+ */
+export function withoutTrailingSlash(pathname: string): string {
+  return `/${pathname.replace(/^\/+|\/+$/g, '')}`;
+}
+
 export function legacyRedirect(pathname: string): { to: string; status: 301 | 302 } | null {
-  const path = pathname.replace(/^\/index\.php(?=\/)/, '').replace(/\/+$/, '') || '/';
+  const path = withoutTrailingSlash(pathname.replace(/^\/index\.php(?=\/)/, ''));
   if (path !== pathname && path !== '/') {
     const target = legacyRedirect(path);
     return target ?? { to: path, status: 301 };

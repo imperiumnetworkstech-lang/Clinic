@@ -1,4 +1,4 @@
-import clinicData from '../../../content/clinic.json';
+import clinicData from '../../../content/clinic.public.json';
 
 /**
  * Typed, display-ready view of content/clinic.json — the single source of truth for clinic
