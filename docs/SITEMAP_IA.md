@@ -19,8 +19,9 @@
 /faq                                General FAQs (FAQPage)
 /emergency-dentist-goa              Emergency landing page
 /international-patients             Dental-tourism page (P5)
-/locations/mapusa                   Branch page (only if 2 branches are confirmed;
-/locations/candolim                  otherwise contact page covers it)
+/dentist-mapusa  /dentist-candolim  Branch pages (content/local-pages.json)
+/english-speaking-dentist-goa       Hub for visitors, with /dental-emergency-candolim, /dental-implants-goa,
+                                    /root-canal-goa, /teeth-whitening-goa, /dental-checkup-goa-tourists
 /contact                            Map, directions, hours, live "Open now"
 /book                               Booking flow (indexable landing; steps are client state, not URLs)
 /symptom-checker                    "What's bothering you?" helper

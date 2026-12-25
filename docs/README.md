@@ -68,6 +68,10 @@ The component gallery (every UI building block and the colour tokens) is at http
 
 ### Adding things
 
+- **Branch and visitor pages** (`/dentist-candolim`, `/dental-implants-goa` and so on): edit `content/local-pages.json`. A new entry gets its address, sitemap line and structured data automatically. `frontend/test/seo.test.tsx` checks lengths, wording and repeated text.
+- **Clinic facts sent to browsers** come from `content/clinic.public.json`, which `python scripts/extract_content.py .` generates. Don't edit it.
+- SEO documents are in the main folder: `SEO_AUDIT.md`, `PLACEHOLDERS.md`, `CHECKLIST_OFFPAGE.md`, `MEASUREMENT.md`.
+
 - **A migration:** add `src/db/migrations/<date>-<nn>-<name>.ts` exporting `up`/`down`, and register it in `migrator.ts`.
 - **A permission:** add it to `PERMISSIONS` (and to role defaults if needed) in `packages/shared`, then run `pnpm db:seed`. The owner role picks up new permissions automatically. Other roles keep their edited sets.
 - **Clinic facts:** edit `content/clinic.base.json`, then run `python scripts/extract_content.py .`.
