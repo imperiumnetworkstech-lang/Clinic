@@ -104,6 +104,8 @@ If the API fails to start, its logs (Vercel → project → **Logs**) list exact
 3. Settings: framework Express, Node 22 or 24, entry file `server.js`, no build command.
 4. Add `FIREBASE_SERVICE_ACCOUNT` (the key file's contents, or safer, the same as base64, which a hosting form can't garble), `FIREBASE_WEB_API_KEY` and `ADMIN_EMAIL` as environment variables. Leave the `GITHUB_*` ones out.
 
+Everything the server needs, Firebase included, is inside the zip; Hostinger installs only Express.
+
 A 503 page means the app did not start: read Runtime logs, and check Resource Usage → Stop running processes. The public pages work without the Firebase values.
 
 Photos added in `/admin` are saved in `website-media` in the domain's folder, outside the part Hostinger replaces on each upload.
