@@ -23,22 +23,44 @@ export function firebaseConfigured(): boolean {
   return emulated || Boolean(process.env.FIREBASE_SERVICE_ACCOUNT);
 }
 
+/**
+ * Reads the key from however a hosting panel stored it: plain, base64, in quotes, with escaped
+ * quotes, or with the key's line breaks turned into real ones.
+ */
+export function readServiceAccount(raw: string): ServiceAccount | null {
+  const value = raw.trim().replace(/^(['"])([^]*)\1$/, '$2');
+  const text = value.startsWith('{') ? value : Buffer.from(value, 'base64').toString('utf8');
+  const oneLine = text.replace(/\r?\n/g, '\\n');
+  const tries = [text, oneLine.replace(/([{,])\\n\s*|\\n\s*(})/g, '$1$2')];
+  for (const attempt of [...tries, ...tries.map((entry) => entry.replaceAll('\\"', '"'))]) {
+    try {
+      const { project_id, client_email, private_key } = JSON.parse(
+        attempt,
+      ) as Partial<ServiceAccount>;
+      if (project_id && client_email && private_key) {
+        return { project_id, client_email, private_key: private_key.replaceAll('\\n', '\n') };
+      }
+    } catch {
+      // Try the next way of reading it.
+    }
+  }
+  return null;
+}
+
+/** The setting itself is wrong, so trying again won't help. */
+export class FirebaseKeyError extends Error {}
+
 function serviceAccount(): ServiceAccount {
   const value = (process.env.FIREBASE_SERVICE_ACCOUNT ?? '').trim();
-  const json = value.startsWith('{')
-    ? value
-    : existsSync(value)
-      ? readFileSync(value, 'utf8')
-      : Buffer.from(value, 'base64').toString('utf8');
-  try {
-    const parsed = JSON.parse(json) as Partial<ServiceAccount>;
-    if (parsed.project_id && parsed.client_email && parsed.private_key) {
-      return parsed as ServiceAccount;
-    }
-  } catch {
-    // Falls through: the value itself must never appear in an error or a log.
-  }
-  throw new Error('FIREBASE_SERVICE_ACCOUNT is not a valid Firebase service account key');
+  const isFile = !value.startsWith('{') && value.length < 1000 && existsSync(value);
+  const account = readServiceAccount(isFile ? readFileSync(value, 'utf8') : value);
+  if (account) return account;
+  // The value itself must never appear in an error or a log.
+  throw new FirebaseKeyError(
+    value.endsWith('.json')
+      ? 'FIREBASE_SERVICE_ACCOUNT holds the location of the key file, not its contents'
+      : 'FIREBASE_SERVICE_ACCOUNT is not a complete Firebase service account key',
+  );
 }
 
 function app(): App {

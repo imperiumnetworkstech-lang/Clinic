@@ -10,6 +10,7 @@ import {
   sendPasswordReset,
   type LoginResult,
 } from '../../lib/admin-auth.server';
+import { FirebaseKeyError } from '../../lib/firebase.server';
 import { requireSameOrigin } from '../../lib/request.server';
 import type { Route } from './+types/login';
 
@@ -34,9 +35,16 @@ export async function action({ request }: Route.ActionArgs) {
       email: value('email').trim(),
       password: value('password'),
     });
-  } catch {
+  } catch (error) {
+    // For the host's runtime logs. Holds no passwords or keys.
+    const { name, message, code } = error as Error & { code?: string | number };
+    // eslint-disable-next-line no-console -- the only way to see the reason on the live host
+    console.error('Admin sign-in failed:', name, code ?? '', message);
     return {
-      error: 'Couldn’t reach Firebase. Please try again in a minute.',
+      error:
+        error instanceof FirebaseKeyError
+          ? `${message}. Fix it in the hosting settings, then restart the website.`
+          : `Couldn’t reach Firebase${code ? ` (${code})` : ''}. Please try again in a minute.`,
     } satisfies LoginResult;
   }
 }

@@ -102,7 +102,7 @@ If the API fails to start, its logs (Vercel → project → **Logs**) list exact
 1. Build, then package: `pnpm --filter @edc/frontend build`, then `node scripts/hostinger/zip.mjs`. This makes `expressions-dental-website.zip`.
 2. Hostinger: Websites → Add website → I need a new site → Web app → Upload your files.
 3. Settings: framework Express, Node 22 or 24, entry file `server.js`, no build command.
-4. Add `FIREBASE_SERVICE_ACCOUNT` (the key file's contents on one line), `FIREBASE_WEB_API_KEY` and `ADMIN_EMAIL` as environment variables. Leave the `GITHUB_*` ones out.
+4. Add `FIREBASE_SERVICE_ACCOUNT` (the key file's contents, or safer, the same as base64, which a hosting form can't garble), `FIREBASE_WEB_API_KEY` and `ADMIN_EMAIL` as environment variables. Leave the `GITHUB_*` ones out.
 
 A 503 page means the app did not start: read Runtime logs, and check Resource Usage → Stop running processes. The public pages work without the Firebase values.
 
