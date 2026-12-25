@@ -7,8 +7,9 @@ import { JsonLd } from '../components/JsonLd';
 import { PageHeader } from '../components/PageHeader';
 import { Accordion } from '../components/ui/Accordion';
 import { useSite } from '../lib/site';
+import { visitorPageForTreatment } from '../lib/local-pages.server';
 import { legacyRedirect } from '../lib/redirects';
-import { faqSchema, pageMeta, procedureSchema } from '../lib/seo';
+import { faqSchema, pageMeta, serviceSchema } from '../lib/seo';
 import { CATEGORIES, getTreatment, treatmentHref } from '../lib/treatments';
 import { button, container } from '../lib/ui';
 import type { Route } from './+types/treatment';
@@ -20,7 +21,7 @@ export function loader({ params, request }: Route.LoaderArgs) {
     if (moved) throw redirect(moved.to, moved.status);
     throw data(null, { status: 404 });
   }
-  return { treatment };
+  return { treatment, visitorPage: visitorPageForTreatment(treatment.slug) };
 }
 
 export function meta({ data: loaded }: Route.MetaArgs) {
@@ -43,8 +44,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
-  const { galleryGroupFor, primaryPhone, whatsappLink } = useSite();
-  const { treatment } = loaderData;
+  const { branches, galleryGroupFor, primaryPhone, whatsappLink } = useSite();
+  const { treatment, visitorPage } = loaderData;
   const category = CATEGORIES[treatment.category];
   const related = treatment.related.map(getTreatment).filter((item) => item !== undefined);
   const results = galleryGroupFor(treatment.slug);
@@ -54,7 +55,11 @@ export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
     <>
       <JsonLd
         data={[
-          procedureSchema(treatment),
+          serviceSchema({
+            name: treatment.name,
+            description: treatment.summary,
+            path: treatmentHref(treatment.slug),
+          }),
           ...(treatment.faqs.length ? [faqSchema(treatment.faqs)] : []),
         ]}
       />
@@ -185,6 +190,30 @@ export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
                 {primaryPhone.display}
               </a>
             </div>
+          </div>
+
+          <div>
+            <h2 className="text-lg font-bold">Where to find us</h2>
+            <ul className="mt-2 divide-y divide-neutral-200 border-y border-neutral-200">
+              {[
+                ...branches.map(({ path, shortName }) => ({
+                  href: path,
+                  label: `${shortName} clinic`,
+                })),
+                ...(visitorPage ? [{ href: visitorPage.href, label: visitorPage.name }] : []),
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    viewTransition
+                    className="flex min-h-12 items-center justify-between font-semibold hover:text-primary-700"
+                  >
+                    {link.label}
+                    <ArrowRight size={16} aria-hidden="true" className="text-neutral-500" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {related.length > 0 && (

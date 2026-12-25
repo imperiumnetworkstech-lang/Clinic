@@ -1,6 +1,6 @@
-import clinicData from '../../../content/clinic.json';
+import clinicData from '../../../content/clinic.public.json';
 import { DAYS } from './hours';
-import type { Site } from './site';
+import type { BranchId, Site } from './site';
 
 /**
  * Canonical site URL. Set VITE_SITE_URL per environment; defaults to the clinic's domain so
@@ -84,45 +84,89 @@ export function organizationSchema(site: Site) {
   };
 }
 
+/** A photo of each clinic. */
+const BRANCH_IMAGE: Record<string, string> = {
+  mapusa: '/images/opt/photo-42-900.webp',
+  candolim: '/images/opt/clinic-tour-poster-720.webp',
+};
+
+const dentistId = (branchId: string) => `${SITE_URL}/#${branchId}`;
+
 /**
- * One Dentist entity per branch. Ratings are deliberately absent: Google disallows
- * self-serving review markup and we never publish an AggregateRating.
+ * One Dentist entity per branch. Ratings are deliberately absent: Google disallows self-serving
+ * review markup and we never publish an AggregateRating. priceRange waits for the clinic
+ * (PLACEHOLDERS.md).
  */
-export function dentistSchemas(site: Site) {
-  return clinicData.locations.map((location) => {
-    const branch = site.branches.find((entry) => entry.id === location.id);
-    const hours = branch?.hours;
+export function dentistSchema(site: Site, branchId: BranchId) {
+  const location = clinicData.locations.find((entry) => entry.id === branchId);
+  const branch = site.branches.find((entry) => entry.id === branchId);
+  if (!location || !branch) return {};
+  const { hours } = branch;
+  const googleProfile = `https://www.google.com/maps/place/?q=place_id:${location.googlePlaceId}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dentist',
+    '@id': dentistId(location.id),
+    name: location.name,
+    parentOrganization: { '@id': ORG_ID },
+    url: absoluteUrl(branch.path),
+    image: absoluteUrl(BRANCH_IMAGE[location.id] ?? DEFAULT_IMAGE),
+    telephone: telephone(site.primaryPhone),
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: branch.address,
+      addressLocality: location.locality,
+      addressRegion: location.region,
+      ...(location.postalCode ? { postalCode: location.postalCode } : {}),
+      addressCountry: location.country,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: location.geo.lat, longitude: location.geo.lng },
+    hasMap: branch.directionsHref,
+    areaServed: location.areaServed.map((name) => ({ '@type': 'Place', name: `${name}, Goa` })),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'appointments',
+      telephone: telephone(site.primaryPhone),
+      availableLanguage: clinicData.languagesSpoken.confirmed,
+    },
+    sameAs: [googleProfile, ...site.social.map((entry) => entry.href)],
+    ...(hours
+      ? {
+          openingHoursSpecification: DAYS.flatMap((day) =>
+            hours[day].map((interval) => ({
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: DAY_SCHEMA[day],
+              opens: interval.open,
+              closes: interval.close,
+            })),
+          ),
+        }
+      : {}),
+  };
+}
+
+export const dentistSchemas = (site: Site) =>
+  site.branches.map((branch) => dentistSchema(site, branch.id));
+
+/** The dentists shown on the page. A degree is included only when their role line states it. */
+export function personSchemas(site: Site) {
+  return site.team.map((person) => {
+    const degree = person.role.match(/\b(MDS|BDS)\b/)?.[1];
     return {
       '@context': 'https://schema.org',
-      '@type': 'Dentist',
-      '@id': `${SITE_URL}/#${location.id}`,
-      name: location.name,
-      parentOrganization: { '@id': ORG_ID },
-      url: absoluteUrl('/contact'),
-      image: absoluteUrl('/images/opt/photo-42-900.webp'),
-      telephone: telephone(site.primaryPhone),
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: branch?.address,
-        addressLocality: location.locality,
-        addressRegion: location.region,
-        ...(location.postalCode && !location.postalCode.startsWith('[[')
-          ? { postalCode: location.postalCode }
-          : {}),
-        addressCountry: location.country,
-      },
-      geo: { '@type': 'GeoCoordinates', latitude: location.geo.lat, longitude: location.geo.lng },
-      hasMap: `https://www.google.com/maps/search/?api=1&query_place_id=${location.googlePlaceId}&query=${location.geo.lat},${location.geo.lng}`,
-      ...(hours
+      '@type': 'Person',
+      name: person.name,
+      jobTitle: person.role.replace(/^(MDS|BDS),\s*/, ''),
+      worksFor: { '@id': ORG_ID },
+      url: absoluteUrl('/team'),
+      ...(degree
         ? {
-            openingHoursSpecification: DAYS.flatMap((day) =>
-              hours[day].map((interval) => ({
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: DAY_SCHEMA[day],
-                opens: interval.open,
-                closes: interval.close,
-              })),
-            ),
+            hasCredential: {
+              '@type': 'EducationalOccupationalCredential',
+              credentialCategory: 'degree',
+              name: degree,
+            },
           }
         : {}),
     };
@@ -166,14 +210,20 @@ export function faqSchema(faqs: Array<{ q: string; a: string }>) {
   };
 }
 
-export function procedureSchema(treatment: { name: string; summary: string; slug: string }) {
+export function serviceSchema(service: { name: string; description: string; path: string }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'MedicalProcedure',
-    name: treatment.name,
-    description: treatment.summary,
-    url: absoluteUrl(`/treatments/${treatment.slug}`),
-    provider: { '@id': ORG_ID },
+    '@type': 'Service',
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    url: absoluteUrl(service.path),
+    areaServed: { '@type': 'Place', name: 'North Goa, India' },
+    provider: clinicData.locations.map((location) => ({
+      '@type': 'Dentist',
+      '@id': dentistId(location.id),
+      name: location.name,
+    })),
   };
 }
 

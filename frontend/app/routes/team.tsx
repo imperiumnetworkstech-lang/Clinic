@@ -2,21 +2,25 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { PageHeader } from '../components/PageHeader';
 import { TeamGrid } from '../components/TeamGrid';
-import { pageMeta } from '../lib/seo';
+import { JsonLd } from '../components/JsonLd';
+import { pageMeta, personSchemas } from '../lib/seo';
+import { useSite } from '../lib/site';
 import { button, container } from '../lib/ui';
 
 export function meta() {
   return pageMeta({
     title: 'Our Team | Dentists at Expressions Dental Clinic, Goa',
     description:
-      'Meet the dentists at Expressions Dental Clinic in Mapusa and Candolim, Goa, including specialists in root canals, implants, braces and children’s dentistry.',
+      'Meet the dentists at Expressions Dental Clinic in Mapusa and Candolim, Goa, for root canals, implants, braces and children’s dentistry.',
     path: '/team',
   });
 }
 
 export default function Team() {
+  const site = useSite();
   return (
     <>
+      <JsonLd data={personSchemas(site)} />
       <PageHeader
         crumbs={[{ name: 'Our team', path: '/team' }]}
         title="Meet our team"
