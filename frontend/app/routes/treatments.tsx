@@ -23,12 +23,11 @@ export default function Treatments() {
       <PageHeader
         crumbs={[{ name: 'Treatments', path: '/treatments' }]}
         title="Dental treatments"
-        art="art-care"
         intro={`${treatmentCount} treatments across general, advanced and cosmetic dentistry. Choose one to see what it involves, who it’s for and how to look after your teeth afterwards.`}
       />
       <section className={`${container} py-12 md:py-16`}>
         <TreatmentCategoryGrid headingLevel="h2" />
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-gradient-to-br from-primary-50 to-secondary-50 p-8 md:flex-row md:items-center md:p-10">
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl bg-surface p-8 md:flex-row md:items-center md:p-10">
           <div>
             <h2 className="text-2xl font-bold">Not sure which treatment you need?</h2>
             <p className="mt-2 max-w-xl text-muted">

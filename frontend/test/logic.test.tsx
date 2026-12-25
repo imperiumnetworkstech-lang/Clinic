@@ -1,3 +1,4 @@
+import { sameName } from '../app/lib/same-name';
 import { describe, expect, it } from 'vitest';
 import { contactEventFor } from '../app/lib/analytics';
 import { openStatus, type WeeklyHours } from '../app/lib/hours';
@@ -79,5 +80,17 @@ describe('conversion tracking classification', () => {
     ['https://example.com/wa.me/123', null],
   ])('%s → %s', (href, expected) => {
     expect(contactEventFor(href)).toBe(expected);
+  });
+});
+
+describe('finding a reference by name', () => {
+  it.each([
+    ['Demo Patient', ' demo  PATIENT ', true],
+    ['Maria A. Dsouza', 'Maria Dsouza', true],
+    ['Demo Patient', 'Demo Person', false],
+    ['Demo Patient', 'De', false],
+    ['Demo Patient', '...', false],
+  ])('%s / %s → %s', (saved, typed, same) => {
+    expect(sameName(saved, typed)).toBe(same);
   });
 });

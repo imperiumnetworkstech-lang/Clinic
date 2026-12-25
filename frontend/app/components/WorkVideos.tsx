@@ -29,7 +29,7 @@ function Clip({ name, label, split }: { name: ImageName; label: string; split: b
       onPointerEnter={onHover(() => !prefersStill() && play())}
       onPointerLeave={onHover(pause)}
       aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}
-      className="group relative block size-full cursor-pointer overflow-hidden rounded-3xl bg-neutral-900 shadow-[0_24px_48px_-28px_rgb(31_36_43/0.55)] ring-1 ring-neutral-200/70 transition duration-300 hover:-translate-y-1 hover:shadow-[0_32px_56px_-24px_rgb(209_0_122/0.45)]"
+      className="group relative block size-full cursor-pointer overflow-hidden rounded-xl bg-neutral-900"
     >
       <video
         ref={video}
@@ -50,22 +50,22 @@ function Clip({ name, label, split }: { name: ImageName; label: string; split: b
       <Picture
         name={name}
         alt=""
-        sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw"
+        sizes="(min-width: 1024px) 400px, 46vw"
         className={`absolute inset-0 transition-opacity duration-300 ${started ? 'opacity-0' : ''}`}
         imgClassName="size-full object-cover"
       />
       {split && (
         <>
-          <span className="absolute top-3 left-3 rounded-full bg-neutral-900/80 px-3 py-1 text-xs font-bold text-white">
+          <span className="absolute top-2 left-2 rounded-md bg-neutral-900/80 px-1.5 py-0.5 text-[0.7rem] sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-xs font-bold text-white">
             Before
           </span>
-          <span className="absolute top-3 right-3 rounded-full bg-primary-600 px-3 py-1 text-xs font-bold text-white">
+          <span className="absolute top-2 right-2 rounded-md bg-primary-600 px-1.5 py-0.5 text-[0.7rem] sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-xs font-bold text-white">
             After
           </span>
         </>
       )}
       <span
-        className={`absolute right-3 bottom-3 grid size-12 place-items-center rounded-full bg-white text-primary-600 shadow-lg transition duration-300 group-hover:scale-110 ${
+        className={`absolute right-2 bottom-2 grid size-9 sm:right-3 sm:bottom-3 sm:size-11 place-items-center rounded-full bg-white text-primary-600 shadow-lg transition duration-300 group-hover:scale-110 ${
           playing ? 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100' : ''
         }`}
       >
@@ -85,19 +85,18 @@ export function WorkVideos({ className = '' }: { className?: string }) {
     <section
       id="work-videos"
       aria-labelledby="work-videos-title"
-      className={`scroll-mt-20 py-20 md:py-28 ${className}`}
+      className={`scroll-mt-20 py-16 md:py-20 ${className}`}
     >
       <div className={container}>
         <div data-reveal>
           <SectionHeading
             id="work-videos-title"
-            kicker="Our work on video"
             title="See the change in motion"
             intro="Short clips of our patients before and after treatment. Tap any one to play it."
           />
         </div>
-        <ul className="mt-12 grid grid-cols-1 gap-4 sm:auto-rows-fr sm:grid-cols-2 sm:gap-5 lg:grid-cols-[1.15fr_1fr_1fr_1fr]">
-          <li data-reveal="zoom" className="aspect-[3/4] sm:row-span-2 sm:aspect-auto">
+        <ul className="mt-10 grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[1.15fr_1fr_1fr_1fr]">
+          <li data-reveal="zoom" className="row-span-2">
             <Clip
               name="work-close-up"
               label="close-up video of teeth before and after"

@@ -33,7 +33,7 @@ export function BottomTabBar() {
             Treatments
           </NavLink>
           <NavLink to="/book" viewTransition className={cn(tab, '-mt-6 text-primary-700')}>
-            <span className="grid size-14 place-items-center rounded-full bg-brand text-white shadow-[0_10px_24px_-6px_rgb(210_2_127/0.6)] ring-4 ring-white">
+            <span className="grid size-14 place-items-center rounded-2xl bg-brand text-white shadow-[0_10px_24px_-6px_rgb(210_2_127/0.6)] ring-4 ring-white">
               <CalendarPlus size={24} />
             </span>
             Book

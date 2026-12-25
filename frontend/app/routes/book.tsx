@@ -9,6 +9,7 @@ import {
 import { ArrowLeft, ArrowRight, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { data, Form, Link, useNavigation } from 'react-router';
+import { FindReference } from '../components/FindReference';
 import { WhatsAppIcon } from '../components/icons';
 import { PageHeader } from '../components/PageHeader';
 import { Button, ButtonLink } from '../components/ui/Button';
@@ -244,7 +245,7 @@ function Confirmation({
     trackEvent('book_appointment_complete');
   }, []);
   return (
-    <div className="mx-auto max-w-xl rounded-[2rem] bg-white p-7 text-center shadow-[0_24px_60px_-28px_rgb(31_36_43/0.4)] ring-1 ring-neutral-200 sm:p-10">
+    <div className="mx-auto max-w-xl rounded-3xl bg-white p-7 text-center shadow-[0_24px_60px_-28px_rgb(31_36_43/0.4)] ring-1 ring-neutral-200 sm:p-10">
       <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#E8F7EE] text-[#128C4A]">
         <CheckCircle2 size={34} />
       </span>
@@ -255,7 +256,8 @@ function Confirmation({
         {reference ? (
           <>
             Your reference is <strong className="text-neutral-950">{reference}</strong>. Send it on
-            WhatsApp so our front desk can confirm your time faster.
+            WhatsApp so our front desk can confirm your time faster. You don’t need to remember it:
+            we’ll contact you on your number, and you can find it again on the booking page.
           </>
         ) : (
           'Tap below to send your request to our front desk on WhatsApp. They will confirm your time.'
@@ -386,7 +388,7 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
             summary={actionData.summary}
           />
         ) : (
-          <div className="mx-auto max-w-2xl">
+          <div className="mx-auto max-w-4xl">
             {enhanced && <Stepper step={step} />}
             <Form method="post" noValidate={false} className="mt-8 space-y-10">
               <fieldset
@@ -632,6 +634,7 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
             </Form>
           </div>
         )}
+        {!actionData?.ok && <FindReference />}
       </section>
     </>
   );

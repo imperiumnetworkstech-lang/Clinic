@@ -6,6 +6,7 @@ const devOnly =
 export default [
   index('routes/home.tsx'),
   route('book', 'routes/book.tsx'),
+  route('book/find-reference', 'routes/find-reference.ts'),
   route('treatments', 'routes/treatments.tsx'),
   route('treatments/:slug', 'routes/treatment.tsx'),
   route('gallery', 'routes/gallery.tsx'),

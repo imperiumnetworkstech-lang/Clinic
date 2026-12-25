@@ -1,8 +1,9 @@
-import { ExternalLink, PenLine, Quote, Star } from 'lucide-react';
+import { ExternalLink, PenLine, Star } from 'lucide-react';
 import clinicData from '../../../content/clinic.json';
 import { PageHeader } from '../components/PageHeader';
+import { TestimonialList } from '../components/TestimonialList';
 import { ButtonLink } from '../components/ui/Button';
-import { googleRating, testimonials } from '../lib/clinic';
+import { googleRating } from '../lib/clinic';
 import { pageMeta } from '../lib/seo';
 import { container } from '../lib/ui';
 
@@ -71,7 +72,7 @@ export default function Reviews() {
           {THEMES.map((theme) => (
             <li
               key={theme}
-              className="rounded-full bg-primary-50 px-4 py-2 font-semibold text-primary-700"
+              className="rounded-md bg-primary-50 px-4 py-2 font-semibold text-primary-700"
             >
               {theme}
             </li>
@@ -79,23 +80,9 @@ export default function Reviews() {
         </ul>
 
         <h2 className="mt-12 text-xl font-bold">Patient stories</h2>
-        <ul className="mt-6 grid gap-5 md:grid-cols-2">
-          {testimonials.map((testimonial) => (
-            <li
-              key={testimonial.name}
-              className="flex flex-col rounded-3xl bg-white p-7 ring-1 ring-neutral-200/80 sm:p-8"
-            >
-              <Quote size={28} className="text-primary-200" fill="currentColor" strokeWidth={0} />
-              <blockquote className="mt-4 flex-1 text-[1.05rem] leading-relaxed text-neutral-800">
-                {testimonial.quote}
-              </blockquote>
-              <p className="mt-6">
-                <span className="block font-semibold">{testimonial.name}</span>
-                <span className="block text-sm text-muted">{testimonial.location}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8">
+          <TestimonialList />
+        </div>
         <p className="mt-6 text-sm text-muted">
           Testimonials are shared by patients and published as received.
         </p>

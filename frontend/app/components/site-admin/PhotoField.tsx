@@ -138,7 +138,7 @@ export function PhotoField({
         <span
           className={
             value
-              ? 'absolute right-2 bottom-2 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-sm font-semibold shadow'
+              ? 'absolute right-2 bottom-2 flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-1.5 text-sm font-semibold shadow'
               : 'flex items-center gap-2 font-semibold text-primary-700'
           }
         >

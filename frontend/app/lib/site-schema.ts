@@ -2,9 +2,8 @@ import { normalisePhone } from '@edc/shared';
 import { z } from 'zod';
 import manifest from './images.generated.json';
 import type { ImageName } from '../components/Picture';
-import { galleryGroups } from './gallery';
 import { DAYS } from './hours';
-import type { FaqItem, SiteEdits } from './site';
+import { DEFAULT_SECTIONS, type FaqItem, type SiteEdits } from './site';
 
 /** Checks every edit from /admin before it is stored, and again when it is read back. */
 
@@ -50,7 +49,6 @@ const hours = z.object(
 );
 const branch = z.object({ address: required('The address', 300), hours: hours.nullable() });
 
-const groupIds = galleryGroups.map((group) => group.id);
 const uniqueIds = (items: Array<{ id: string }>) =>
   new Set(items.map((item) => item.id)).size === items.length;
 
@@ -66,18 +64,26 @@ export const sectionSchemas = {
     instagram: link,
     branches: z.object({ mapusa: branch, candolim: branch }),
   }),
-  gallery: z
-    .array(
-      z.object({
-        id,
-        group: z.enum(groupIds),
-        before: photo,
-        after: photo,
-        visible: z.boolean(),
-      }),
-    )
-    .max(200, 'The gallery can hold 200 results')
-    .refine(uniqueIds, 'Two results have the same number'),
+  gallery: z.preprocess(
+    // Saved before sections could be edited: a plain list of results.
+    (value) => (Array.isArray(value) ? { sections: DEFAULT_SECTIONS, items: value } : value),
+    z
+      .object({
+        sections: z
+          .array(z.object({ id, title: required('The section name', 40), blurb: text(140) }))
+          .max(20, 'The gallery can have 20 sections')
+          .refine(uniqueIds, 'Two sections have the same number'),
+        items: z
+          .array(z.object({ id, group: id, before: photo, after: photo, visible: z.boolean() }))
+          .max(200, 'The gallery can hold 200 results')
+          .refine(uniqueIds, 'Two results have the same number'),
+      })
+      .refine(
+        ({ sections, items }) =>
+          items.every((item) => sections.some((section) => section.id === item.group)),
+        'Every result needs a section',
+      ),
+  ),
   team: z
     .array(
       z.object({
@@ -91,17 +97,25 @@ export const sectionSchemas = {
     )
     .max(40)
     .refine(uniqueIds, 'Two people have the same number'),
-  home: z.object({
-    notice: text(160),
-    heading: required('The heading', 60),
-    headingAccent: text(40),
-    intro: required('The introduction', 260),
-    treatedCases: required('Treated cases', 20),
-    coverPhoto: photo,
-    coverPhonePhoto: photo,
-    coverAlt: required('The photo description', 160),
-    coverCaption: required('The caption', 60),
-  }),
+  home: z
+    .object({
+      notice: text(160),
+      heading: required('The heading', 60),
+      headingAccent: text(40),
+      intro: required('The introduction', 260),
+      treatedCases: required('Treated cases', 20),
+      coverPhoto: photo,
+      coverPhonePhoto: photo,
+      coverAlt: required('The photo description', 160),
+      coverCaption: required('The caption', 60),
+      // Defaults keep edits that were saved before the second slide could be changed.
+      secondPhoto: uploaded.nullable().default(null),
+      secondCaption: text(60).default(''),
+    })
+    .refine(
+      (home) => !home.secondPhoto || home.secondCaption !== '',
+      'Write a caption for the second image',
+    ),
   faqs: z
     .array(
       z.object({

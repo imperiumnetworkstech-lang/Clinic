@@ -5,7 +5,6 @@ import { ClinicTour } from '../components/ClinicTour';
 import { OpgFeature } from '../components/OpgFeature';
 import { PageHeader } from '../components/PageHeader';
 import { Picture, type ImageName } from '../components/Picture';
-import { Card, IconTile } from '../components/ui/primitives';
 import { googleRating } from '../lib/clinic';
 import { pageMeta } from '../lib/seo';
 import { button, container } from '../lib/ui';
@@ -88,7 +87,7 @@ export default function About() {
               alt={photo.alt}
               sizes="(min-width: 1024px) 300px, 45vw"
               className={index % 2 === 1 ? 'translate-y-8' : ''}
-              imgClassName="aspect-[3/4] w-full rounded-3xl object-cover"
+              imgClassName="aspect-[4/5] w-full xl:aspect-square rounded-3xl object-cover"
             />
           ))}
         </div>
@@ -98,18 +97,18 @@ export default function About() {
 
       <OpgFeature />
 
-      <section className="bg-surface py-16 md:py-20">
+      <section className="py-16 md:py-20">
         <div className={container}>
           <h2 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] font-bold">
             How we look after you
           </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
             {PROMISES.map((item) => (
-              <Card key={item.title}>
-                <IconTile icon={item.icon} />
-                <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
+              <div key={item.title} className="border-t border-neutral-200 pt-6">
+                <item.icon size={26} className="text-primary-600" />
+                <h3 className="mt-4 text-lg font-bold">{item.title}</h3>
                 <p className="mt-2 text-muted">{item.text}</p>
-              </Card>
+              </div>
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-3">

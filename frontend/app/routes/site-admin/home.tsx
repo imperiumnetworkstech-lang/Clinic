@@ -1,6 +1,7 @@
 import { AdminFrame, adminHeaders, adminMeta } from '../../components/site-admin/AdminFrame';
 import { SaveBar, TextArea, useEditor } from '../../components/site-admin/editor';
 import { PhotoField } from '../../components/site-admin/PhotoField';
+import { Button } from '../../components/ui/Button';
 import { Card, TextField } from '../../components/ui/primitives';
 import { requireAdmin } from '../../lib/admin-auth.server';
 import { withDefaults, type HomeEdits } from '../../lib/site';
@@ -20,7 +21,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const set = (patch: Partial<HomeEdits>) => change((current) => ({ ...current, ...patch }));
   return (
     <AdminFrame title="Home page" intro="The first things visitors see.">
-      <div className="mt-8 grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Card className="lg:col-span-2">
           <TextField
             label="Notice bar"
@@ -61,32 +62,51 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           />
         </Card>
         <Card className="space-y-5">
-          <h2 className="text-xl font-bold">Cover photo</h2>
+          <h2 className="text-xl font-bold">Hero images</h2>
           <PhotoField
-            label="On computers (wide photo)"
+            label="First image"
             value={draft.coverPhoto}
             ratio={16 / 9}
-            onChange={(coverPhoto) => set({ coverPhoto })}
-          />
-          <PhotoField
-            label="On phones (faces near the top)"
-            value={draft.coverPhonePhoto}
-            ratio={3 / 4}
-            onChange={(coverPhonePhoto) => set({ coverPhonePhoto })}
+            onChange={(photo) => set({ coverPhoto: photo, coverPhonePhoto: photo })}
           />
           <TextField
-            label="What the photo shows"
+            label="First image caption"
+            value={draft.coverCaption}
+            maxLength={60}
+            onChange={(event) => set({ coverCaption: event.target.value })}
+          />
+          <TextField
+            label="What the first image shows"
             hint="Read aloud to visitors who can’t see it."
             value={draft.coverAlt}
             maxLength={160}
             onChange={(event) => set({ coverAlt: event.target.value })}
           />
-          <TextField
-            label="Caption"
-            value={draft.coverCaption}
-            maxLength={60}
-            onChange={(event) => set({ coverCaption: event.target.value })}
-          />
+          <div className="space-y-5 border-t border-neutral-200 pt-5">
+            <PhotoField
+              label={draft.secondPhoto ? 'Second image' : 'Second image (a video plays here now)'}
+              value={draft.secondPhoto ?? 'hero-consultation'}
+              ratio={16 / 9}
+              onChange={(secondPhoto) => set({ secondPhoto })}
+            />
+            {draft.secondPhoto && (
+              <>
+                <TextField
+                  label="Second image caption"
+                  value={draft.secondCaption}
+                  maxLength={60}
+                  onChange={(event) => set({ secondCaption: event.target.value })}
+                />
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => set({ secondPhoto: null, secondCaption: '' })}
+                >
+                  Use the video again
+                </Button>
+              </>
+            )}
+          </div>
         </Card>
       </div>
       <SaveBar bar={bar} />

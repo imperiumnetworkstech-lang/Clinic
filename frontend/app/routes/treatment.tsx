@@ -5,7 +5,6 @@ import { WhatsAppIcon } from '../components/icons';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { JsonLd } from '../components/JsonLd';
 import { PageHeader } from '../components/PageHeader';
-import { CATEGORY_ART } from '../components/TreatmentCategoryGrid';
 import { Accordion } from '../components/ui/Accordion';
 import { useSite } from '../lib/site';
 import { legacyRedirect } from '../lib/redirects';
@@ -66,7 +65,6 @@ export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
         ]}
         title={treatment.name}
         intro={treatment.summary}
-        art={CATEGORY_ART[treatment.category]}
       >
         <p className="mt-4 text-sm font-semibold text-primary-700">{category.title}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -86,10 +84,10 @@ export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
         </div>
       </PageHeader>
 
-      <div className={`${container} grid gap-12 py-12 md:py-16 lg:grid-cols-[1fr_20rem]`}>
-        <article className="max-w-3xl">
+      <div className={`${container} grid gap-12 py-12 md:py-16 lg:grid-cols-[1fr_22rem] xl:gap-20`}>
+        <article>
           <Section title="Who it’s for">
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {treatment.whoFor.map((item) => (
                 <li key={item} className="flex gap-3 rounded-2xl bg-surface p-4">
                   <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-primary-500" />
@@ -173,7 +171,7 @@ export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
         </article>
 
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-3xl bg-gradient-to-br from-primary-600 to-primary-800 p-6 text-white">
+          <div className="rounded-2xl bg-primary-600 p-6 text-white">
             <h2 className="text-xl font-bold">Talk to us about {treatment.name.toLowerCase()}</h2>
             <p className="mt-2 text-primary-50">
               We’ll examine your teeth and explain your options before any treatment.

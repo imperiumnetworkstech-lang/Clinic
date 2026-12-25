@@ -66,9 +66,9 @@ export default function PrivacyPolicy() {
 
       <h2>Who can see it</h2>
       <p>
-        Only the clinic’s authorised administrator, through a secure area with two-step sign-in, and
-        the clinic staff who arrange your visit. Our hosting providers process data on our behalf
-        under contract and only on our instructions.
+        Only the clinic’s authorised administrator, through a password-protected area, and the
+        clinic staff who arrange your visit. Our hosting providers process data on our behalf under
+        contract and only on our instructions.
       </p>
 
       <h2>Your rights</h2>

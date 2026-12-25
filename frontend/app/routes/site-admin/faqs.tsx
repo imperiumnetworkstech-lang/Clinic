@@ -2,10 +2,12 @@ import { Plus } from 'lucide-react';
 import { AdminFrame, adminHeaders, adminMeta } from '../../components/site-admin/AdminFrame';
 import {
   ItemControls,
+  listCard,
   move,
   SaveBar,
   TextArea,
   useEditor,
+  useFocusNew,
 } from '../../components/site-admin/editor';
 import { Button } from '../../components/ui/Button';
 import { TextField } from '../../components/ui/primitives';
@@ -25,19 +27,31 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export default function Faqs({ loaderData }: Route.ComponentProps) {
   const { draft, change, bar } = useEditor<FaqItem[]>('faqs', loaderData);
+  const newId = useFocusNew();
   return (
     <AdminFrame
       title="FAQ"
       intro="Questions and answers on the FAQ page. Please ask a dentist to check any medical answer before saving."
+      action={
+        <Button
+          onClick={() => {
+            const id = newId();
+            change((list) => [...list, { id, question: '', answer: '' }]);
+          }}
+        >
+          <Plus size={18} />
+          Add a question
+        </Button>
+      }
     >
-      <ol className="mt-8 max-w-3xl space-y-4">
+      <ol className="grid items-start gap-4 xl:grid-cols-2">
         {draft.map((faq, index) => {
           const update = (patch: Partial<FaqItem>) =>
             change((list) =>
               list.map((entry) => (entry.id === faq.id ? { ...entry, ...patch } : entry)),
             );
           return (
-            <li key={faq.id} className="rounded-3xl bg-white p-5 ring-1 ring-neutral-200">
+            <li key={faq.id} id={`item-${faq.id}`} className={`${listCard} sm:p-5`}>
               <TextField
                 label={`Question ${index + 1}`}
                 value={faq.question}
@@ -64,16 +78,6 @@ export default function Faqs({ loaderData }: Route.ComponentProps) {
           );
         })}
       </ol>
-      <Button
-        variant="secondary"
-        className="mt-6"
-        onClick={() =>
-          change((list) => [...list, { id: crypto.randomUUID(), question: '', answer: '' }])
-        }
-      >
-        <Plus size={18} />
-        Add a question
-      </Button>
       <SaveBar bar={bar} />
     </AdminFrame>
   );

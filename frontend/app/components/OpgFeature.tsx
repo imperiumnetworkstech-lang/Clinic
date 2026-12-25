@@ -42,11 +42,17 @@ export function OpgFeature() {
   };
 
   return (
-    <section id="opg" aria-labelledby="opg-title" className="scroll-mt-20 py-20 md:py-28">
-      <div className={`${container} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
+    <section
+      id="opg"
+      aria-labelledby="opg-title"
+      className="scroll-mt-20 bg-surface py-16 md:py-20"
+    >
+      <div
+        className={`${container} grid items-center gap-10 lg:grid-cols-[28rem_1fr] lg:gap-16 xl:gap-24`}
+      >
         <div
-          data-reveal="zoom"
-          className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] bg-neutral-200 shadow-[0_40px_80px_-36px_rgb(31_36_43/0.6)]"
+          data-reveal
+          className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl bg-neutral-200"
         >
           <video
             ref={video}
@@ -67,7 +73,7 @@ export function OpgFeature() {
           <Picture
             name="opg-poster"
             alt=""
-            sizes="(min-width: 640px) 448px, 92vw"
+            sizes="(min-width: 480px) 448px, 92vw"
             className={`absolute inset-0 transition-opacity duration-300 ${started ? 'opacity-0' : ''}`}
             imgClassName="size-full object-cover"
           />
@@ -75,7 +81,7 @@ export function OpgFeature() {
             type="button"
             onClick={toggle}
             aria-label={playing ? 'Pause the OPG machine video' : 'Play the OPG machine video'}
-            className="absolute right-4 bottom-4 grid size-12 cursor-pointer place-items-center rounded-full bg-white text-primary-600 shadow-lg transition hover:scale-110"
+            className="absolute right-4 bottom-4 grid size-11 cursor-pointer place-items-center rounded-full bg-white text-primary-600 shadow-lg transition hover:scale-110"
           >
             {playing ? (
               <Pause size={20} fill="currentColor" />
@@ -84,18 +90,17 @@ export function OpgFeature() {
             )}
           </button>
         </div>
-        <div data-reveal="right">
+        <div data-reveal>
           <SectionHeading
             id="opg-title"
-            kicker="Our equipment"
             title="One X-ray of your whole smile"
             intro="Our OPG (orthopantomogram) machine takes one wide picture of your whole mouth. You stay still for a short time while it moves around your head."
           />
-          <ul className="mt-8 space-y-4">
+          <ul className="mt-6 space-y-3">
             {POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-lg">
-                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-primary-50 text-primary-600">
-                  <Check size={16} aria-hidden="true" />
+              <li key={point} className="flex items-start gap-3">
+                <span className="mt-1 shrink-0 text-primary-600">
+                  <Check size={22} aria-hidden="true" />
                 </span>
                 {point}
               </li>

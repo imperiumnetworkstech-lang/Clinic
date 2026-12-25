@@ -21,7 +21,7 @@ export function SiteFooter() {
   const { branches, email, phones, social } = useSite();
   const [accessibilityOpen, setAccessibilityOpen] = useState(false);
   return (
-    <footer className="bg-secondary-950 pb-28 text-neutral-300 md:pb-0">
+    <footer className="bg-neutral-950 pb-28 text-neutral-300 md:pb-0">
       <div className={`${container} grid gap-12 py-16 md:grid-cols-12`}>
         <div className="md:col-span-3">
           <div className="flex items-center gap-3">
@@ -47,7 +47,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="grid size-11 place-items-center rounded-full bg-white/5 text-neutral-300 transition hover:bg-white/10 hover:text-white"
+                    className="grid size-11 place-items-center rounded-lg bg-white/5 text-neutral-300 transition hover:bg-white/10 hover:text-white"
                   >
                     <Icon />
                   </a>

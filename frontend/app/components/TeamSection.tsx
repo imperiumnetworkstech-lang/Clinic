@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
-import { button, container } from '../lib/ui';
+import { container, moreLink } from '../lib/ui';
 import { TeamGrid } from './TeamGrid';
 import { SectionHeading } from './ui/primitives';
 
@@ -9,28 +9,17 @@ export function TeamSection() {
     <section
       id="team"
       aria-labelledby="team-title"
-      className="scroll-mt-20 bg-surface py-20 md:py-28"
+      className="scroll-mt-20 bg-surface py-12 md:py-16"
     >
       <div className={container}>
-        <div data-reveal className="mb-12">
-          <SectionHeading
-            id="team-title"
-            align="center"
-            kicker="Meet the dentists"
-            title="Our team"
-            intro="Gentle, thorough and easy to talk to, from your first visit onwards."
-          />
-        </div>
-        <TeamGrid heading="h3" />
-        <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link to="/book" prefetch="intent" viewTransition className={button.primary}>
-            Book a visit
+        <div data-reveal className="mb-6 flex items-center justify-between gap-4">
+          <SectionHeading id="team-title" title="Our team" />
+          <Link to="/team" prefetch="intent" viewTransition className={moreLink}>
+            Meet our team
             <ArrowRight size={18} />
           </Link>
-          <Link to="/team" prefetch="intent" viewTransition className={button.secondary}>
-            Meet our team
-          </Link>
         </div>
+        <TeamGrid heading="h3" compact />
       </div>
     </section>
   );

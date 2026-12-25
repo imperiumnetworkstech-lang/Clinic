@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { authenticator } from 'otplib';
 import { ADMIN_EMAIL, BASE_URL, FIRESTORE_HOST, PROJECT } from '../../playwright.config';
-import { addUser, enterPassword, firstSignIn, PASSWORD, resetFirebase } from './helpers';
+import { addUser, enterPassword, PASSWORD, resetFirebase, signIn } from './helpers';
 
 test.beforeEach(async () => {
   await resetFirebase();
@@ -13,7 +12,7 @@ const save = async (page: Page) => {
   await expect(page.getByText('Saved. The website updates')).toBeVisible();
 };
 
-test('only the owner gets in, and only with a fresh code', async ({ page }) => {
+test('only the owner gets in', async ({ page }) => {
   await page.goto('/admin/gallery');
   await expect(page).toHaveURL(/\/admin\/login$/);
 
@@ -25,27 +24,21 @@ test('only the owner gets in, and only with a fresh code', async ({ page }) => {
   await enterPassword(page, 'someone@example.test', PASSWORD);
   await expect(page.getByRole('alert')).toHaveText(/isn’t right/);
 
-  const secret = await firstSignIn(page);
+  await signIn(page);
+  await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
-
-  // The code that was just used can't be used again.
-  await enterPassword(page, ADMIN_EMAIL, PASSWORD);
-  await expect(page.getByRole('heading', { name: 'Enter your code' })).toBeVisible();
-  await page.getByLabel('6-digit code').fill('000000');
-  await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('alert')).toHaveText(/code isn’t right/);
-  await page.getByLabel('6-digit code').fill(authenticator.generate(secret));
-  await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('alert')).toHaveText(/code isn’t right/);
+  await page.goto('/admin');
+  await expect(page).toHaveURL(/\/admin\/login$/);
 });
 
 test('signing out really ends the session', async ({ page, request }) => {
-  await firstSignIn(page);
+  await signIn(page);
   const [session] = await page.context().cookies();
   expect(session?.httpOnly).toBe(true);
   expect(session?.sameSite).toBe('Lax');
   await page.waitForTimeout(1100);
+  await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
   const stolen = await request.get('/admin/enquiries', {
@@ -89,12 +82,10 @@ test('an appointment request reaches the admin', async ({ page }) => {
   await page.getByRole('button', { name: 'Request appointment' }).click();
   await expect(page.getByRole('heading', { name: 'Request received' })).toBeVisible();
 
-  await firstSignIn(page);
-  await expect(page.getByText('1 waiting for a reply')).toBeVisible();
-  await page
-    .getByRole('link', { name: /^Enquiries/ })
-    .first()
-    .click();
+  await signIn(page);
+  await expect(page.getByRole('link', { name: '1 New enquiries' })).toBeVisible();
+  await expect(page.getByText('Demo Patient 01')).toBeVisible();
+  await page.getByRole('link', { name: 'See all' }).click();
   await expect(page.getByRole('heading', { name: 'Demo Patient 01' })).toBeVisible();
   await page.getByLabel('Status').selectOption('booked');
   await page.waitForLoadState('networkidle');
@@ -105,8 +96,52 @@ test('an appointment request reaches the admin', async ({ page }) => {
   await expect(page.getByText('Nothing here yet')).toBeVisible();
 });
 
+test('a patient can find a forgotten reference, but only with the right name and number', async ({
+  page,
+}) => {
+  const day = (offset: number) =>
+    new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+  const add = (fields: Record<string, string>) =>
+    fetch(
+      `http://${FIRESTORE_HOST}/v1/projects/${PROJECT}/databases/(default)/documents/enquiries`,
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer owner', 'content-type': 'application/json' },
+        body: JSON.stringify({
+          fields: Object.fromEntries(
+            Object.entries({ name: 'Demo Patient Two', phone: '+919000000003', ...fields }).map(
+              ([key, value]) => [key, { stringValue: value }],
+            ),
+          ),
+        }),
+      },
+    );
+  await add({ reference: 'EDC-FUTURE', preferredDate: day(5), status: 'new' });
+  await add({ reference: 'EDC-PASSED', preferredDate: day(-3), status: 'new' });
+  await add({ reference: 'EDC-CLOSED', preferredDate: day(5), status: 'closed' });
+
+  await page.goto('/book', { waitUntil: 'networkidle' });
+  const find = async (name: string, phone: string) => {
+    await page.locator('input[name=findName]').fill(name);
+    await page.locator('input[name=findPhone]').fill(phone);
+    const answered = page.waitForResponse(/find-reference/);
+    await page.getByRole('button', { name: 'Find my ID' }).click();
+    await answered;
+  };
+  await find('Demo Patient Two', '90000 00009');
+  await expect(page.getByText('We couldn’t find an upcoming request')).toBeVisible();
+  await find('Someone Else', '90000 00003');
+  await expect(page.getByText('We couldn’t find an upcoming request')).toBeVisible();
+  await find('demo patient two', '90000 00003');
+  await expect(page.getByText('EDC-FUTURE')).toBeVisible();
+  await expect(page.getByText(/EDC-(PASSED|CLOSED)/)).toHaveCount(0);
+  expect(page.url()).not.toContain('9000');
+  for (let tries = 0; tries < 4; tries += 1) await find('Wrong Name', '90000 00003');
+  await expect(page.getByText('Too many tries')).toBeVisible();
+});
+
 test('contact, notice, team and FAQ edits show on the website', async ({ page }) => {
-  await firstSignIn(page);
+  await signIn(page);
 
   await page.goto('/admin/contact', { waitUntil: 'networkidle' });
   await page.getByLabel('Instagram').fill('javascript:alert(1)');
@@ -156,11 +191,50 @@ const stripes = (page: Page) =>
     return canvas.toDataURL('image/png').split(',')[1] ?? '';
   });
 
+test('new words and hero images show on the home page, on phones and computers', async ({
+  page,
+}) => {
+  await signIn(page);
+  await page.goto('/admin/home', { waitUntil: 'networkidle' });
+  await expect(page.getByText('On phones')).toHaveCount(0);
+  await page.getByLabel('Heading', { exact: true }).fill('Demo heading for');
+  const buffer = Buffer.from(await stripes(page), 'base64');
+  for (const label of ['First image', 'Second image (a video plays here now)']) {
+    await page
+      .getByLabel(`${label} file`)
+      .setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer });
+    await page.getByRole('button', { name: 'Use this photo' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  }
+  await page.getByLabel('Second image caption').fill('Demo caption');
+  await save(page);
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Demo heading for');
+    const photos = page.locator('#top img');
+    await expect(photos).toHaveCount(2);
+    for (const photo of await photos.all()) {
+      await expect
+        .poll(() => photo.evaluate((image: HTMLImageElement) => image.currentSrc))
+        .toContain('/media/');
+    }
+    await expect(page.locator('#top video')).toHaveCount(0);
+  }
+});
+
 test('a patient photo is blurred before upload and disappears when removed', async ({ page }) => {
-  await firstSignIn(page);
+  await signIn(page);
   await page.goto('/admin/gallery', { waitUntil: 'networkidle' });
   const buffer = Buffer.from(await stripes(page), 'base64');
-  await page.getByRole('button', { name: 'Add a result' }).click();
+  await page.getByRole('button', { name: 'New section' }).click();
+  await page.getByLabel('Section name').fill('Demo section');
+  await page.getByRole('button', { name: 'Create section' }).click();
+  await page.getByRole('button', { name: 'Add before and after' }).click();
   for (const side of ['Before', 'After']) {
     await page
       .getByRole('dialog')
@@ -176,6 +250,7 @@ test('a patient photo is blurred before upload and disappears when removed', asy
   await save(page);
 
   await page.goto('/gallery');
+  await expect(page.getByRole('heading', { name: 'Demo section' })).toBeVisible();
   const photo = page.locator('main img[src^="/media/"]').first();
   const src = (await photo.getAttribute('src')) ?? '';
   const contrast = await page.evaluate(async (url) => {
@@ -198,10 +273,7 @@ test('a patient photo is blurred before upload and disappears when removed', asy
 
   page.on('dialog', (dialog) => void dialog.accept());
   await page.goto('/admin/gallery', { waitUntil: 'networkidle' });
-  await page
-    .getByRole('button', { name: /^Remove/ })
-    .first()
-    .click();
+  await page.getByRole('button', { name: 'Remove Demo section 1' }).click();
   await save(page);
   expect((await page.request.get(src)).status()).toBe(404);
 });

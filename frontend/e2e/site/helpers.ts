@@ -1,6 +1,5 @@
 import { randomBytes } from 'node:crypto';
 import { expect, type Page } from '@playwright/test';
-import { authenticator } from 'otplib';
 import { ADMIN_EMAIL, AUTH_HOST, FIRESTORE_HOST, PROJECT } from '../../playwright.config';
 
 export const PASSWORD = randomBytes(12).toString('hex');
@@ -30,16 +29,10 @@ export async function enterPassword(page: Page, email: string, password: string)
   await page.goto('/admin/login', { waitUntil: 'networkidle' });
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Sign in' }).click();
 }
 
-/** First sign-in: scans the code, then enters it. Returns the authenticator's key. */
-export async function firstSignIn(page: Page): Promise<string> {
+export async function signIn(page: Page): Promise<void> {
   await enterPassword(page, ADMIN_EMAIL, PASSWORD);
-  await expect(page.getByRole('heading', { name: 'Protect your account' })).toBeVisible();
-  const secret = (await page.locator('code').innerText()).trim();
-  await page.getByLabel('6-digit code').fill(authenticator.generate(secret));
-  await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
-  return secret;
 }

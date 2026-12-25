@@ -39,7 +39,7 @@ export async function loadEdits(): Promise<Stored> {
     return value;
   } catch {
     // Showing the bundled gallery here could bring back a patient photo that was taken down.
-    return cache?.value ?? { gallery: [] };
+    return cache?.value ?? { gallery: { sections: [], items: [] } };
   } finally {
     clearTimeout(timer);
   }

@@ -21,7 +21,7 @@ export function meta() {
 
 /** Equal boxes: two columns on phones, three on tablets, one row of six on desktops. */
 const jumpLink =
-  'flex min-h-12 items-center justify-between gap-2 rounded-full bg-white px-4 font-semibold whitespace-nowrap ring-1 ring-neutral-300 transition hover:bg-primary-600 hover:text-white hover:ring-primary-600';
+  'flex min-h-12 items-center justify-between gap-2 rounded-lg bg-white px-4 font-semibold whitespace-nowrap ring-1 ring-neutral-300 transition hover:bg-primary-600 hover:text-white hover:ring-primary-600';
 
 export default function Gallery() {
   const { galleryCount, galleryGroups } = useSite();
@@ -92,10 +92,10 @@ export default function Gallery() {
               </ul>
             </div>
             <ul
-              className={`mt-10 grid gap-5 sm:grid-cols-2 ${group.id === 'close-ups' ? 'lg:grid-cols-3' : 'lg:gap-6'}`}
+              className={`mt-10 grid gap-5 sm:grid-cols-2 ${group.id === 'close-ups' ? 'lg:grid-cols-3' : 'xl:grid-cols-3'}`}
             >
               {group.cases.map((item, index) => (
-                <li key={item.id} data-reveal style={revealDelay(index % 2)}>
+                <li key={item.id} data-reveal style={revealDelay(index % 3)}>
                   <BeforeAfter item={item} subject={group.title} />
                 </li>
               ))}
@@ -113,7 +113,7 @@ export default function Gallery() {
             patient and results vary, so your dentist will examine you and explain your options
             first.
           </p>
-          <div className="rounded-[2rem] bg-gradient-to-br from-primary-600 to-primary-800 px-6 py-14 text-center text-white sm:px-12">
+          <div className="rounded-3xl bg-primary-600 px-6 py-14 text-center text-white sm:px-12">
             <h2
               id="gallery-cta"
               className="mx-auto max-w-2xl text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-tight font-bold"

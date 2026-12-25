@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import clinicData from '../../../content/clinic.json';
 import type { ImageName } from '../components/Picture';
 import { clinic, primaryPhone as defaultPrimaryPhone, treatedCases } from './clinic';
-import { galleryGroups as defaultGroups, type GalleryGroupId } from './gallery';
+import { galleryGroups as defaultGroups } from './gallery';
 import { weeklyHours, type WeeklyHours } from './hours';
 
 /**
@@ -33,12 +33,25 @@ export interface ContactEdits {
   branches: Record<BranchId, { address: string; hours: WeeklyHours | null }>;
 }
 
+/** A heading in the gallery. The owner can add, rename and reorder these. */
+export interface GallerySection {
+  id: string;
+  title: string;
+  blurb: string;
+}
+
 export interface GalleryItem {
   id: string;
-  group: GalleryGroupId;
+  /** The section's id. */
+  group: string;
   before: SitePhoto;
   after: SitePhoto;
   visible: boolean;
+}
+
+export interface GalleryEdits {
+  sections: GallerySection[];
+  items: GalleryItem[];
 }
 
 export interface TeamMember {
@@ -57,9 +70,13 @@ export interface HomeEdits {
   intro: string;
   treatedCases: string;
   coverPhoto: SitePhoto;
+  /** The bundled cover has its own phone crop; an uploaded cover is used on every screen. */
   coverPhonePhoto: SitePhoto;
   coverAlt: string;
   coverCaption: string;
+  /** Replaces the consultation video on the second slide. */
+  secondPhoto: UploadedPhoto | null;
+  secondCaption: string;
 }
 
 export interface FaqItem {
@@ -70,7 +87,7 @@ export interface FaqItem {
 
 export interface SiteEdits {
   contact?: ContactEdits;
-  gallery?: GalleryItem[];
+  gallery?: GalleryEdits;
   team?: TeamMember[];
   home?: HomeEdits;
 }
@@ -110,9 +127,18 @@ const DEFAULT_CONTACT: ContactEdits = {
   ) as ContactEdits['branches'],
 };
 
-const DEFAULT_GALLERY: GalleryItem[] = defaultGroups.flatMap((group) =>
-  group.cases.map((item) => ({ ...item, group: group.id, visible: true })),
-);
+export const DEFAULT_SECTIONS: GallerySection[] = defaultGroups.map(({ id, title, blurb }) => ({
+  id,
+  title,
+  blurb,
+}));
+
+const DEFAULT_GALLERY: GalleryEdits = {
+  sections: DEFAULT_SECTIONS,
+  items: defaultGroups.flatMap((group) =>
+    group.cases.map((item) => ({ ...item, group: group.id, visible: true })),
+  ),
+};
 
 /**
  * Names, photos and specialities supplied by the client from 2026-12-20 to 2026-12-24.
@@ -160,6 +186,8 @@ const DEFAULT_HOME: HomeEdits = {
   coverPhonePhoto: 'hero-dentists-phone',
   coverAlt: 'Dr. Sandeep Rajalbandi and Dr. Santosh Rajalbandi smiling in blue scrubs',
   coverCaption: 'Meet your dentists',
+  secondPhoto: null,
+  secondCaption: '',
 };
 
 /** The owner's edits where there are any, otherwise the bundled content. Feeds the edit forms. */
@@ -176,9 +204,17 @@ export function withDefaults(edits: SiteEdits): Required<SiteEdits> {
 export function buildSite(edits: SiteEdits) {
   const { contact, gallery, team, home } = withDefaults(edits);
   const primaryPhone = phoneLink(contact.mainPhone);
-  const shown = gallery.filter((item) => item.visible);
-  const galleryGroups = defaultGroups
-    .map((group) => ({ ...group, cases: shown.filter((item) => item.group === group.id) }))
+  const shown = gallery.items.filter((item) => item.visible);
+  const galleryGroups = gallery.sections
+    .map((section) => {
+      const original = defaultGroups.find((group) => group.id === section.id);
+      return {
+        ...section,
+        shortTitle: original?.title === section.title ? original.shortTitle : section.title,
+        treatments: original?.treatments ?? [],
+        cases: shown.filter((item) => item.group === section.id),
+      };
+    })
     .filter((group) => group.cases.length > 0);
 
   return {

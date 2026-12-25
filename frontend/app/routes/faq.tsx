@@ -28,6 +28,7 @@ export async function loader() {
 
 export default function Faq({ loaderData }: Route.ComponentProps) {
   const { faqs } = loaderData;
+  const half = Math.ceil(faqs.length / 2);
   return (
     <>
       <JsonLd data={faqSchema(faqs.map((faq) => ({ q: faq.q, a: faq.paragraphs.join(' ') })))} />
@@ -37,20 +38,25 @@ export default function Faq({ loaderData }: Route.ComponentProps) {
         intro="General dental questions our patients often ask. For advice about your own teeth, please book a check-up."
       />
       <section className={`${container} py-12 md:py-16`}>
-        <Accordion
-          className="max-w-3xl"
-          items={faqs.map((faq) => ({
-            id: faq.id,
-            title: faq.q,
-            content: (
-              <div className="space-y-3">
-                {faq.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            ),
-          }))}
-        />
+        <div className="grid items-start lg:grid-cols-2 lg:gap-x-16">
+          {[faqs.slice(0, half), faqs.slice(half)].map((column, index) => (
+            <Accordion
+              key={column[0]?.id ?? index}
+              className={index === 1 ? 'border-t-0 lg:border-t' : ''}
+              items={column.map((faq) => ({
+                id: faq.id,
+                title: faq.q,
+                content: (
+                  <div className="space-y-3">
+                    {faq.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                ),
+              }))}
+            />
+          ))}
+        </div>
       </section>
     </>
   );

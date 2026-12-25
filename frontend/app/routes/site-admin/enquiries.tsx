@@ -4,10 +4,16 @@ import { useState } from 'react';
 import { data, useFetcher } from 'react-router';
 import { WhatsAppIcon } from '../../components/icons';
 import { AdminFrame, adminHeaders, adminMeta } from '../../components/site-admin/AdminFrame';
+import { FilterTabs, listCard } from '../../components/site-admin/editor';
 import { Badge, EmptyState } from '../../components/ui/primitives';
 import { requireAdmin } from '../../lib/admin-auth.server';
-import { cn } from '../../lib/cn';
-import { ENQUIRY_STATUSES, type Enquiry, type EnquiryStatus } from '../../lib/enquiries';
+import {
+  ENQUIRY_STATUSES,
+  received,
+  STATUS,
+  type Enquiry,
+  type EnquiryStatus,
+} from '../../lib/enquiries';
 import { deleteEnquiry, listEnquiries, setEnquiryStatus } from '../../lib/enquiries.server';
 import { formatDate } from '../../lib/goa-time';
 import { requireSameOrigin } from '../../lib/request.server';
@@ -35,25 +41,7 @@ export async function action({ request }: Route.ActionArgs) {
   return null;
 }
 
-const STATUS: Record<
-  EnquiryStatus,
-  { label: string; tone: 'brand' | 'info' | 'success' | 'neutral' }
-> = {
-  new: { label: 'New', tone: 'brand' },
-  contacted: { label: 'Contacted', tone: 'info' },
-  booked: { label: 'Booked', tone: 'success' },
-  closed: { label: 'Closed', tone: 'neutral' },
-};
 const BRANCH = { mapusa: 'Duler, Mapusa', candolim: 'Candolim' };
-
-const received = (iso: string) =>
-  new Intl.DateTimeFormat('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: 'Asia/Kolkata',
-  }).format(new Date(iso));
 
 function replyLink({ name, phone, reference }: Enquiry) {
   const text = `Hello ${name}, this is Expressions Dental Clinic about your appointment request ${reference}.`;
@@ -65,7 +53,7 @@ function EnquiryCard({ enquiry }: { enquiry: Enquiry }) {
   if (fetcher.formData?.get('intent') === 'delete') return null;
   const status = (fetcher.formData?.get('status') as EnquiryStatus | null) ?? enquiry.status;
   return (
-    <article className="flex flex-col rounded-3xl bg-white p-5 ring-1 ring-neutral-200 sm:p-6">
+    <article className={`${listCard} flex flex-col sm:p-6`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm text-muted">
@@ -99,7 +87,7 @@ function EnquiryCard({ enquiry }: { enquiry: Enquiry }) {
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
         <a
           href={`tel:${enquiry.phone}`}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-50 px-4 font-semibold text-primary-700"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary-50 px-4 font-semibold text-primary-700"
         >
           <Phone size={16} />
           {displayPhone(enquiry.phone)}
@@ -108,7 +96,7 @@ function EnquiryCard({ enquiry }: { enquiry: Enquiry }) {
           href={replyLink(enquiry)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#E8F7EE] px-4 font-semibold text-[#0B5E31]"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#E8F7EE] px-4 font-semibold text-[#0B5E31]"
         >
           <WhatsAppIcon size={18} />
           Reply on WhatsApp
@@ -125,7 +113,7 @@ function EnquiryCard({ enquiry }: { enquiry: Enquiry }) {
                 { method: 'post' },
               )
             }
-            className="min-h-11 rounded-full bg-white px-4 ring-1 ring-neutral-300"
+            className="min-h-11 rounded-lg bg-white px-4 ring-1 ring-neutral-300"
           >
             {ENQUIRY_STATUSES.map((value) => (
               <option key={value} value={value}>
@@ -142,7 +130,7 @@ function EnquiryCard({ enquiry }: { enquiry: Enquiry }) {
               void fetcher.submit({ id: enquiry.id, intent: 'delete' }, { method: 'post' });
             }
           }}
-          className="grid size-11 place-items-center rounded-full text-neutral-600 hover:bg-[#FEF4F3] hover:text-[#B60411]"
+          className="grid size-11 place-items-center rounded-lg text-neutral-600 hover:bg-[#FEF4F3] hover:text-[#B60411]"
         >
           <Trash2 size={18} />
         </button>
@@ -160,25 +148,17 @@ export default function Enquiries({ loaderData }: Route.ComponentProps) {
       title="Enquiries"
       intro="Appointment requests from the website, newest first. Delete the ones you no longer need."
     >
-      <div className="mt-6 flex gap-2 overflow-x-auto p-0.5" role="group" aria-label="Show">
-        {(['all', ...ENQUIRY_STATUSES] as const).map((value) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={filter === value}
-            onClick={() => setFilter(value)}
-            className={cn(
-              'min-h-11 shrink-0 rounded-full px-4 font-semibold ring-1 transition',
-              filter === value
-                ? 'bg-neutral-950 text-white ring-neutral-950'
-                : 'bg-white ring-neutral-200 hover:bg-neutral-50',
-            )}
-          >
-            {value === 'all' ? 'All' : STATUS[value].label}
-          </button>
-        ))}
-      </div>
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+      <FilterTabs
+        label="Show"
+        value={filter}
+        onChange={setFilter}
+        tabs={(['all', ...ENQUIRY_STATUSES] as const).map((value) => ({
+          value,
+          label: value === 'all' ? 'All' : STATUS[value].label,
+          count: enquiries.filter((entry) => value === 'all' || entry.status === value).length,
+        }))}
+      />
+      <div className="mt-6 grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
         {shown.map((enquiry) => (
           <EnquiryCard key={enquiry.id} enquiry={enquiry} />
         ))}

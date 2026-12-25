@@ -7,30 +7,29 @@ import {
   MessageCircleQuestion,
   Navigation,
   Phone,
-  Quote,
   Star,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { Link } from 'react-router';
-import { ToothIcon, WhatsAppIcon } from '../components/icons';
+import { WhatsAppIcon } from '../components/icons';
 import { Picture, type ImageName } from '../components/Picture';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { ClinicTour } from '../components/ClinicTour';
 import { OpgFeature } from '../components/OpgFeature';
-import { TeethRow } from '../components/TeethRow';
 import { TeamSection } from '../components/TeamSection';
+import { TestimonialList } from '../components/TestimonialList';
 import { HeroSlider } from '../components/HeroSlider';
 import { WorkVideos } from '../components/WorkVideos';
 import { TreatmentMarquee } from '../components/TreatmentMarquee';
 import { TreatmentCategoryGrid } from '../components/TreatmentCategoryGrid';
 import { JsonLd } from '../components/JsonLd';
 import { SectionHeading } from '../components/ui/primitives';
-import { CLINIC_NAME, googleRating, testimonials } from '../lib/clinic';
+import { CLINIC_NAME, googleRating } from '../lib/clinic';
 import { revealDelay } from '../lib/reveal';
 import { dentistSchemas, organizationSchema, pageMeta, websiteSchema } from '../lib/seo';
 import { useSite } from '../lib/site';
 import { useScrollReveal } from '../lib/useScrollReveal';
-import { button, container } from '../lib/ui';
+import { button, container, moreLink } from '../lib/ui';
 import type { Route } from './+types/home';
 
 export function meta(_: Route.MetaArgs) {
@@ -51,6 +50,9 @@ function Stars({ className = '' }: { className?: string }) {
     </span>
   );
 }
+
+/** Heading on the left, its link on the right. */
+const headingRow = 'flex flex-col justify-between gap-3 md:flex-row md:items-end md:gap-10';
 
 /* ---------------------------------------------------------------- review themes */
 
@@ -79,29 +81,25 @@ const THEMES: Array<{ icon: ComponentType<{ size?: number }>; title: string; tex
 
 function ReviewThemes() {
   return (
-    <section aria-labelledby="why-title" className="bg-surface py-20 md:py-28">
-      <div className={container}>
+    <section aria-labelledby="why-title" className="py-16 md:py-20">
+      <div className={`${container} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
         <div data-reveal>
           <SectionHeading
             id="why-title"
-            kicker="Why patients choose us"
             title="What people mention most in their reviews"
             intro="These are the themes that come up again and again in our Google reviews."
           />
         </div>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
           {THEMES.map(({ icon: Icon, title, text }, index) => (
-            <li
-              key={title}
-              data-reveal
-              style={revealDelay(index)}
-              className="group rounded-3xl bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgb(31_36_43/0.3)] shadow-[0_1px_2px_rgb(31_36_43/0.04),0_12px_32px_-20px_rgb(31_36_43/0.25)] ring-1 ring-neutral-200/70"
-            >
-              <span className="grid size-12 place-items-center rounded-2xl bg-primary-50 text-primary-600 transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary-600 group-hover:text-white">
-                <Icon size={24} />
+            <li key={title} data-reveal style={revealDelay(index)} className="flex gap-5 py-5">
+              <span className="mt-0.5 shrink-0 text-primary-600">
+                <Icon size={26} />
               </span>
-              <h3 className="mt-5 text-lg font-bold">{title}</h3>
-              <p className="mt-2 text-[0.975rem] text-muted">{text}</p>
+              <div>
+                <h3 className="text-lg font-bold">{title}</h3>
+                <p className="mt-1 text-muted">{text}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -116,40 +114,24 @@ function SmileResults() {
   const { featuredCases, galleryCount } = useSite();
   if (!featuredCases.length) return null;
   return (
-    <section aria-labelledby="results-title" className="bg-secondary-950 py-20 text-white md:py-28">
+    <section aria-labelledby="results-title" className="py-16 md:py-20">
       <div className={container}>
-        <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 font-bold text-primary-300">
-              <ToothIcon size={20} strokeWidth={2.25} />
-              Before and after
-            </p>
-            <h2
-              id="results-title"
-              className="mt-3 text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] leading-tight font-bold"
-            >
-              Real patients. Real results.
-            </h2>
-            <p className="mt-4 text-lg text-white/75">
-              See the same patients before and after treatment. We hide patients’ eyes to protect
-              their privacy. Results vary from person to person.
-            </p>
-          </div>
-          <Link
-            to="/gallery"
-            prefetch="intent"
-            viewTransition
-            className={`${button.onBrand} shrink-0`}
-          >
+        <div data-reveal className={headingRow}>
+          <SectionHeading
+            id="results-title"
+            title="Real patients. Real results."
+            intro="See the same patients before and after treatment. We hide patients’ eyes to protect their privacy. Results vary from person to person."
+          />
+          <Link to="/gallery" prefetch="intent" viewTransition className={moreLink}>
             See all {galleryCount} results
             <ArrowRight size={18} />
           </Link>
         </div>
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredCases.map((item, index) => (
             <li key={item.id} data-reveal style={revealDelay(index)}>
               <BeforeAfter item={item} subject={item.title} />
-              <p className="mt-4 font-display text-lg font-bold">{item.title}</p>
+              <p className="mt-3 font-display font-bold">{item.title}</p>
             </li>
           ))}
         </ul>
@@ -162,26 +144,20 @@ function SmileResults() {
 
 function Treatments() {
   return (
-    <section id="treatments" aria-labelledby="treatments-title" className="py-20 md:py-28">
+    <section id="treatments" aria-labelledby="treatments-title" className="py-16 md:py-20">
       <div className={container}>
-        <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div data-reveal className={headingRow}>
           <SectionHeading
             id="treatments-title"
-            kicker="Treatments"
             title="Complete dental care under one roof"
             intro="Everything from routine check-ups to implants and smile makeovers."
           />
-          <Link
-            to="/treatments"
-            prefetch="intent"
-            viewTransition
-            className="inline-flex min-h-11 items-center gap-2 font-semibold text-link hover:underline"
-          >
+          <Link to="/treatments" prefetch="intent" viewTransition className={moreLink}>
             All treatments explained
             <ArrowRight size={18} />
           </Link>
         </div>
-        <div className="mt-12">
+        <div className="mt-7">
           <TreatmentCategoryGrid />
         </div>
       </div>
@@ -220,32 +196,31 @@ const PHOTOS: Array<{ name: ImageName; alt: string; caption: string; className: 
 
 function ClinicPhotos() {
   return (
-    <section id="clinic" aria-labelledby="clinic-title" className="py-20 md:py-28">
+    <section id="clinic" aria-labelledby="clinic-title" className="bg-surface py-16 md:py-20">
       <div className={container}>
         <div data-reveal>
           <SectionHeading
             id="clinic-title"
-            kicker="Our clinic"
             title="A calm, modern space to look after your smile"
             intro="Real photos from our clinic: no stock images, no actors."
           />
         </div>
-        <div className="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[14rem] md:grid-cols-3 md:gap-5">
+        <div className="mt-10 grid auto-rows-[9.5rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] md:grid-cols-3 md:gap-4">
           {PHOTOS.map((photo, index) => (
             <figure
               key={photo.name}
               data-reveal="zoom"
               style={revealDelay(index, 110)}
-              className={`group relative overflow-hidden rounded-3xl bg-neutral-200 ${photo.className}`}
+              className={`relative overflow-hidden rounded-xl bg-neutral-200 ${photo.className}`}
             >
               <Picture
                 name={photo.name}
                 alt={photo.alt}
                 sizes="(min-width: 768px) 33vw, 50vw"
                 className="block h-full"
-                imgClassName="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                imgClassName="h-full w-full object-cover"
               />
-              <figcaption className="absolute inset-x-3 bottom-3 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold backdrop-blur transition duration-300 group-hover:-translate-y-1 group-hover:bg-white sm:inset-x-auto sm:left-3">
+              <figcaption className="absolute bottom-2.5 left-2.5 rounded-md bg-white px-2.5 py-1 text-sm font-semibold">
                 {photo.caption}
               </figcaption>
             </figure>
@@ -260,12 +235,11 @@ function ClinicPhotos() {
 
 function Testimonials() {
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="bg-surface py-20 md:py-28">
+    <section id="reviews" aria-labelledby="reviews-title" className="py-16 md:py-20">
       <div className={container}>
-        <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div data-reveal className={headingRow}>
           <SectionHeading
             id="reviews-title"
-            kicker="Patient stories"
             title="Patients who come back year after year"
             intro="Locals and visitors from abroad trust us with their family’s dental care."
           />
@@ -273,47 +247,20 @@ function Testimonials() {
             href={googleRating.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-3 rounded-2xl bg-white px-5 py-3 ring-1 ring-neutral-200 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-neutral-300"
+            className="group flex min-h-11 shrink-0 items-center gap-3"
           >
-            <span className="font-display text-3xl font-bold">{googleRating.rating}</span>
+            <span className="font-display text-4xl font-bold">{googleRating.rating}</span>
             <span>
               <Stars />
-              <span className="mt-0.5 block text-sm text-muted">
+              <span className="mt-0.5 block text-sm font-semibold text-link group-hover:underline">
                 Read all {googleRating.count} reviews on Google
               </span>
             </span>
           </a>
         </div>
-
-        <ul className="mt-12 grid gap-5 md:grid-cols-2">
-          {testimonials.map((testimonial, index) => (
-            <li
-              key={testimonial.name}
-              data-reveal={index % 2 === 0 ? 'left' : 'right'}
-              style={revealDelay(Math.floor(index / 2), 120)}
-              className="group flex flex-col rounded-3xl bg-white p-7 ring-1 ring-neutral-200/80 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgb(31_36_43/0.3)] hover:ring-primary-200 sm:p-8"
-            >
-              <Quote
-                size={28}
-                className="text-primary-200 transition duration-300 group-hover:scale-125 group-hover:text-primary-400"
-                fill="currentColor"
-                strokeWidth={0}
-              />
-              <blockquote className="mt-4 flex-1 text-[1.05rem] leading-relaxed text-neutral-800">
-                {testimonial.quote}
-              </blockquote>
-              <p className="mt-6 flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-full bg-primary-50 font-bold text-primary-700">
-                  {testimonial.name.charAt(0)}
-                </span>
-                <span>
-                  <span className="block font-semibold">{testimonial.name}</span>
-                  <span className="block text-sm text-muted">{testimonial.location}</span>
-                </span>
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8">
+          <TestimonialList />
+        </div>
       </div>
     </section>
   );
@@ -324,39 +271,42 @@ function Testimonials() {
 function Locations() {
   const { branches, primaryPhone, whatsappLink } = useSite();
   return (
-    <section id="locations" aria-labelledby="locations-title" className="py-20 md:py-28">
+    <section id="locations" aria-labelledby="locations-title" className="bg-surface py-16 md:py-20">
       <div className={container}>
         <div data-reveal>
           <SectionHeading
             id="locations-title"
-            kicker="Visit us"
             title="Two clinics in North Goa"
             intro="Choose the clinic closest to you. Call or WhatsApp before you visit."
           />
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-neutral-300">
           {branches.map((branch, index) => (
             <article
               key={branch.id}
-              data-reveal={index % 2 === 0 ? 'left' : 'right'}
-              className="group flex flex-col rounded-3xl bg-white p-7 ring-1 ring-neutral-200/80 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgb(31_36_43/0.3)] sm:p-8"
+              data-reveal
+              style={revealDelay(index)}
+              className="flex flex-col md:first:pr-12 md:last:pl-12"
             >
-              <span className="grid size-12 place-items-center rounded-2xl bg-primary-50 text-primary-600 transition duration-300 group-hover:-translate-y-1 group-hover:bg-primary-600 group-hover:text-white">
-                <MapPin size={24} />
-              </span>
-              <h3 className="mt-5 text-xl font-bold">{branch.shortName}</h3>
+              <h3 className="flex items-center gap-2 text-xl font-bold">
+                <MapPin size={22} className="text-primary-600" />
+                {branch.shortName}
+              </h3>
               <p className="mt-2 flex-1 leading-relaxed text-muted">{branch.address}</p>
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
                 <a
                   href={branch.directionsHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${button.secondary} px-4`}
+                  className={`${button.secondary} gap-1.5 px-1 text-[0.85rem] sm:gap-2 sm:text-[0.975rem] [&_svg]:shrink-0`}
                 >
                   <Navigation size={18} className="text-primary-600" />
                   Directions
                 </a>
-                <a href={primaryPhone.href} className={`${button.secondary} px-4`}>
+                <a
+                  href={primaryPhone.href}
+                  className={`${button.secondary} gap-1.5 px-1 text-[0.85rem] sm:gap-2 sm:text-[0.975rem] [&_svg]:shrink-0`}
+                >
                   <Phone size={18} className="text-primary-600" />
                   Call
                 </a>
@@ -366,7 +316,7 @@ function Locations() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${button.secondary} px-4`}
+                  className={`${button.secondary} gap-1.5 px-1 text-[0.85rem] sm:gap-2 sm:text-[0.975rem] [&_svg]:shrink-0`}
                 >
                   <WhatsAppIcon size={18} className="text-[#128C4A]" />
                   WhatsApp
@@ -385,33 +335,24 @@ function Locations() {
 function FinalCta() {
   const { primaryPhone } = useSite();
   return (
-    <section aria-labelledby="cta-title" className="pb-20 md:pb-28">
+    <section aria-labelledby="cta-title" className="py-16 md:py-20">
       <div className={container}>
         <div
-          data-reveal="zoom"
-          className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary-600 via-primary-600 to-primary-800 px-6 py-12 text-center text-white sm:px-12 md:py-16 lg:py-20 lg:pr-96 lg:text-left"
+          data-reveal
+          className="flex flex-col gap-7 rounded-2xl bg-primary-600 px-6 py-10 text-white sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-14 lg:py-14"
         >
-          <div
-            aria-hidden="true"
-            className="float-slow absolute -top-24 -right-24 size-72 rounded-full bg-white/10 blur-2xl"
-          />
-          <Picture
-            name="art-tooth"
-            alt=""
-            sizes="(min-width: 1024px) 340px, 144px"
-            className="float-slow relative mx-auto mb-4 block size-36 lg:absolute lg:top-1/2 lg:right-10 lg:-mt-[10.5rem] lg:mb-0 lg:size-[21rem]"
-            imgClassName="size-full object-contain drop-shadow-[0_24px_24px_rgb(71_0_39/0.45)]"
-          />
-          <h2
-            id="cta-title"
-            className="relative mx-auto max-w-2xl lg:mx-0 text-[clamp(1.9rem,1.4rem+2vw,3rem)] leading-tight font-bold"
-          >
-            Toothache, or just due for a check-up?
-          </h2>
-          <p className="relative mx-auto mt-4 max-w-xl lg:mx-0 text-lg text-primary-50">
-            Send us a message and we’ll find you the earliest convenient time.
-          </p>
-          <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+          <div className="max-w-xl">
+            <h2
+              id="cta-title"
+              className="text-[clamp(1.7rem,1.4rem+1.3vw,2.4rem)] leading-tight font-bold"
+            >
+              Toothache, or just due for a check-up?
+            </h2>
+            <p className="mt-3 text-lg text-white">
+              Send us a message and we’ll find you the earliest convenient time.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <Link to="/book" prefetch="intent" viewTransition className={button.onBrand}>
               Book an appointment
             </Link>
@@ -433,15 +374,13 @@ export default function Home() {
     <>
       <JsonLd data={[organizationSchema(site), websiteSchema(), ...dentistSchemas(site)]} />
       <HeroSlider />
-      <TeethRow jaw="lower" />
       <TreatmentMarquee />
       <Treatments />
       <TeamSection />
       <ClinicTour />
-      <TeethRow jaw="upper" />
       <OpgFeature />
       <SmileResults />
-      <WorkVideos />
+      <WorkVideos className="bg-surface" />
       <ReviewThemes />
       <ClinicPhotos />
       <Testimonials />

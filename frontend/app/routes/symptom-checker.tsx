@@ -67,7 +67,7 @@ export default function SymptomChecker({ loaderData }: Route.ComponentProps) {
         {/* On phones the answer goes above the list once a symptom is chosen. */}
         <div aria-live="polite" className={symptom ? 'order-first lg:order-none' : undefined}>
           {symptom && urgency ? (
-            <article className="rounded-[2rem] bg-white p-7 ring-1 ring-neutral-200 sm:p-9">
+            <article className="rounded-3xl bg-white p-7 ring-1 ring-neutral-200 sm:p-9">
               <Badge tone={urgency.tone}>{urgency.label}</Badge>
               <h2 className="mt-4 text-2xl font-bold">{symptom.label}</h2>
               <p className="mt-3 text-lg text-muted">{symptom.advice}</p>
@@ -103,7 +103,7 @@ export default function SymptomChecker({ loaderData }: Route.ComponentProps) {
               </div>
             </article>
           ) : (
-            <div className="grid min-h-64 place-items-center rounded-[2rem] border border-dashed border-neutral-300 p-8 text-center text-muted">
+            <div className="grid min-h-64 place-items-center rounded-3xl border border-dashed border-neutral-300 p-8 text-center text-muted">
               Choose a symptom to see what might help.
             </div>
           )}

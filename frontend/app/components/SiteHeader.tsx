@@ -9,7 +9,7 @@ import { treatmentCategories, treatmentHref } from '../lib/treatments';
 import { container } from '../lib/ui';
 import { WhatsAppIcon } from './icons';
 import { buttonVariants } from './ui/Button';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 /** On phones the bar slides away while scrolling down and returns on any scroll up. */
 function useHideOnScroll(): boolean {
@@ -29,7 +29,17 @@ function useHideOnScroll(): boolean {
 }
 
 const navLink =
-  'inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[0.95rem] font-semibold whitespace-nowrap text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 data-[state=open]:bg-neutral-100 data-[state=open]:text-neutral-950';
+  'inline-flex min-h-11 items-center gap-1 rounded-lg px-2 font-medium whitespace-nowrap lg:px-3 text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 data-[state=open]:bg-neutral-100 data-[state=open]:text-neutral-950';
+
+/** The page being viewed. */
+const navLinkActive =
+  'bg-primary-50 font-semibold text-primary-700 hover:bg-primary-100 hover:text-primary-700 data-[state=open]:bg-primary-100 data-[state=open]:text-primary-700';
+
+/** True on the page itself and on the pages under it, e.g. one treatment under Treatments. */
+function useIsCurrent() {
+  const { pathname } = useLocation();
+  return (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+}
 
 const NARROW_HIDDEN: Record<string, string> = {
   '/team': 'hidden lg:block',
@@ -37,10 +47,14 @@ const NARROW_HIDDEN: Record<string, string> = {
 };
 
 function TreatmentsMenu() {
+  const current = useIsCurrent()('/treatments');
   const { whatsappLink } = useSite();
   return (
     <NavigationMenu.Item>
-      <NavigationMenu.Trigger className={cn(navLink, 'group')}>
+      <NavigationMenu.Trigger
+        aria-current={current ? 'page' : undefined}
+        className={cn(navLink, 'group', current && navLinkActive)}
+      >
         Treatments
         <ChevronDown
           size={16}
@@ -114,6 +128,7 @@ function TreatmentsMenu() {
 export function SiteHeader() {
   const { primaryPhone, whatsappLink } = useSite();
   const hidden = useHideOnScroll();
+  const isCurrent = useIsCurrent();
 
   // Always opaque: content must never show through the sticky bar, with or without JS.
   return (
@@ -157,8 +172,13 @@ export function SiteHeader() {
                 // Tablets and small laptops have no room for every link; the footer has them all.
                 className={NARROW_HIDDEN[link.href]}
               >
-                <NavigationMenu.Link asChild>
-                  <Link to={link.href} prefetch="intent" viewTransition className={navLink}>
+                <NavigationMenu.Link asChild active={isCurrent(link.href)}>
+                  <Link
+                    to={link.href}
+                    prefetch="intent"
+                    viewTransition
+                    className={cn(navLink, isCurrent(link.href) && navLinkActive)}
+                  >
                     {link.label}
                   </Link>
                 </NavigationMenu.Link>
@@ -168,21 +188,16 @@ export function SiteHeader() {
           <NavigationMenu.Viewport className="absolute top-full left-0 w-full" />
         </NavigationMenu.Root>
 
-        <div className="hidden items-center gap-2 md:flex lg:gap-3">
+        <div className="hidden items-center gap-2 md:flex lg:gap-4">
           <a
             href={primaryPhone.href}
             aria-label={`Call ${primaryPhone.display}`}
             className="flex min-h-11 min-w-11 items-center justify-center gap-2 font-semibold text-neutral-800 hover:text-primary-700"
           >
             <Phone size={18} className="text-primary-600" />
-            <span className="hidden whitespace-nowrap xl:inline">{primaryPhone.display}</span>
+            <span className="hidden xl:inline">{primaryPhone.display}</span>
           </a>
-          <Link
-            to="/book"
-            prefetch="intent"
-            viewTransition
-            className={cn(buttonVariants(), 'whitespace-nowrap')}
-          >
+          <Link to="/book" prefetch="intent" viewTransition className={buttonVariants()}>
             <span className="xl:hidden">Book</span>
             <span className="hidden xl:inline">Book appointment</span>
           </Link>
@@ -194,14 +209,14 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp us"
-            className="grid size-11 place-items-center rounded-full bg-[#E8F7EE] text-[#128C4A]"
+            className="grid size-11 place-items-center rounded-lg bg-[#E8F7EE] text-[#128C4A]"
           >
             <WhatsAppIcon size={22} />
           </a>
           <a
             href={primaryPhone.href}
             aria-label={`Call ${primaryPhone.display}`}
-            className="grid size-11 place-items-center rounded-full bg-primary-50 text-primary-600"
+            className="grid size-11 place-items-center rounded-lg bg-primary-50 text-primary-600"
           >
             <Phone size={20} />
           </a>

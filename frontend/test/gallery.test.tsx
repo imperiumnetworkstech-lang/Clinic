@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { BeforeAfter } from '../app/components/BeforeAfter';
 import { WorkVideos } from '../app/components/WorkVideos';
 import { galleryCount, galleryGroupFor, galleryGroups } from '../app/lib/gallery';
+import { buildSite, withDefaults } from '../app/lib/site';
+import { sectionSchemas } from '../app/lib/site-schema';
 import { getTreatment } from '../app/lib/treatments';
 
 describe('smile gallery', () => {
@@ -30,6 +32,27 @@ describe('smile gallery', () => {
     expect(screen.getByAltText(/after treatment/i)).toHaveAttribute('width', '720');
     expect(screen.getByText('Before')).toBeInTheDocument();
     expect(screen.getByText('After')).toBeInTheDocument();
+  });
+});
+
+describe('gallery sections', () => {
+  const { sections, items } = withDefaults({}).gallery;
+
+  it('still reads a gallery saved before sections could be edited', () => {
+    expect(sectionSchemas.gallery.parse(items)).toEqual({ sections, items });
+  });
+
+  it('shows a new section only once it has a visible result', () => {
+    const added = [{ id: 'braces', title: 'Braces', blurb: '' }, ...sections];
+    const ids = (gallery: { sections: typeof sections; items: typeof items }) =>
+      buildSite({ gallery }).galleryGroups.map((group) => group.id);
+    expect(ids({ sections: added, items })).not.toContain('braces');
+    const moved = items.map((item, index) => (index ? item : { ...item, group: 'braces' }));
+    expect(ids({ sections: added, items: moved })[0]).toBe('braces');
+  });
+
+  it('refuses a result whose section is gone', () => {
+    expect(sectionSchemas.gallery.safeParse({ sections: [], items }).success).toBe(false);
   });
 });
 

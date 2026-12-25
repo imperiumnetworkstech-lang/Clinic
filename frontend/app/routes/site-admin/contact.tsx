@@ -135,7 +135,7 @@ export default function Contact({ loaderData }: Route.ComponentProps) {
       title="Contact & hours"
       intro="Changes here update every page, including the call and WhatsApp buttons."
     >
-      <div className="mt-8 grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Card className="space-y-5">
           <h2 className="text-xl font-bold">Phone and email</h2>
           {field('mainPhone', 'Main phone', 'tel', 'Used by every “Call” button.')}

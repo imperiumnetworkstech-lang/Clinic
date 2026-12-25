@@ -62,7 +62,7 @@ export function InstallPrompt() {
         type="button"
         onClick={dismiss}
         aria-label="Not now"
-        className="grid size-11 place-items-center rounded-full text-muted"
+        className="grid size-11 place-items-center rounded-lg text-muted"
       >
         <X size={18} />
       </button>

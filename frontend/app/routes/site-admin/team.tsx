@@ -1,6 +1,14 @@
 import { Plus } from 'lucide-react';
 import { AdminFrame, adminHeaders, adminMeta } from '../../components/site-admin/AdminFrame';
-import { ItemControls, move, SaveBar, useEditor } from '../../components/site-admin/editor';
+import {
+  HiddenNote,
+  ItemControls,
+  listCard,
+  move,
+  SaveBar,
+  useEditor,
+  useFocusNew,
+} from '../../components/site-admin/editor';
 import { PhotoField } from '../../components/site-admin/PhotoField';
 import { Button } from '../../components/ui/Button';
 import { TextField } from '../../components/ui/primitives';
@@ -23,12 +31,27 @@ type Draft = Omit<TeamMember, 'photo'> & { photo: TeamMember['photo'] | null };
 
 export default function Team({ loaderData }: Route.ComponentProps) {
   const { draft, change, bar } = useEditor<Draft[]>('team', loaderData);
+  const newId = useFocusNew();
   return (
     <AdminFrame
       title="Team"
       intro="The dentists on the home page and the Our team page. Use the exact qualifications each dentist gives you."
+      action={
+        <Button
+          onClick={() => {
+            const id = newId();
+            change((list) => [
+              ...list,
+              { id, name: '', role: '', detail: '', photo: null, visible: true },
+            ]);
+          }}
+        >
+          <Plus size={18} />
+          Add a dentist
+        </Button>
+      }
     >
-      <ul className="mt-8 grid gap-4 lg:grid-cols-2">
+      <ul className="grid gap-4 xl:grid-cols-2 2xl:grid-cols-3">
         {draft.map((member, index) => {
           const update = (patch: Partial<Draft>) =>
             change((list) =>
@@ -38,14 +61,10 @@ export default function Team({ loaderData }: Route.ComponentProps) {
           return (
             <li
               key={member.id}
-              className={cn(
-                'rounded-3xl bg-white p-5 ring-1 ring-neutral-200',
-                !member.visible && 'bg-neutral-100',
-              )}
+              id={`item-${member.id}`}
+              className={cn(listCard, 'sm:p-5', !member.visible && 'bg-neutral-100')}
             >
-              {!member.visible && (
-                <p className="mb-2 text-sm font-semibold text-[#B60411]">Hidden from the website</p>
-              )}
+              {!member.visible && <HiddenNote />}
               <div className="grid grid-cols-[7.5rem_1fr] gap-4 sm:grid-cols-[10rem_1fr]">
                 <PhotoField
                   label="Photo"
@@ -87,26 +106,6 @@ export default function Team({ loaderData }: Route.ComponentProps) {
           );
         })}
       </ul>
-      <Button
-        variant="secondary"
-        className="mt-6"
-        onClick={() =>
-          change((list) => [
-            ...list,
-            {
-              id: crypto.randomUUID(),
-              name: '',
-              role: '',
-              detail: '',
-              photo: null,
-              visible: true,
-            },
-          ])
-        }
-      >
-        <Plus size={18} />
-        Add a dentist
-      </Button>
       <SaveBar bar={bar} />
     </AdminFrame>
   );

@@ -24,7 +24,7 @@ export function Sheet({ open, onOpenChange, title, description, children, classN
         <Dialog.Content
           className={cn(
             'sheet-content fixed inset-x-0 bottom-0 z-50 max-h-[90dvh] overflow-y-auto rounded-t-[28px] bg-white px-6 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-neutral-950 shadow-2xl outline-none',
-            'md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-full md:max-w-[30rem] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[28px] md:p-8',
+            'md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-full md:max-w-[30rem] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl md:p-8',
             className,
           )}
           {...(description ? {} : { 'aria-describedby': undefined })}
@@ -41,7 +41,7 @@ export function Sheet({ open, onOpenChange, title, description, children, classN
               )}
             </div>
             <Dialog.Close
-              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-neutral-100"
+              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-lg text-muted hover:bg-neutral-100"
               aria-label="Close"
             >
               <X size={22} />

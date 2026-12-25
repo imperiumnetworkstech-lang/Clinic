@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { cert, getApps, initializeApp, type App } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import { getFirestore, type Firestore } from 'firebase-admin/firestore';
+import { initializeFirestore, type Firestore } from 'firebase-admin/firestore';
 
 /**
  * The only door to Firebase. Runs on the website's server, never in a browser, so the service
@@ -41,8 +41,6 @@ function serviceAccount(): ServiceAccount {
   throw new Error('FIREBASE_SERVICE_ACCOUNT is not a valid Firebase service account key');
 }
 
-let firestore: Firestore | undefined;
-
 function app(): App {
   const [existing] = getApps();
   if (existing) return existing;
@@ -60,17 +58,15 @@ function app(): App {
   });
 }
 
-export function db(): Firestore {
-  if (!firestore) {
-    firestore = getFirestore(app());
-    // Plain HTTPS starts faster than gRPC on short-lived serverless functions.
-    if (!emulated) firestore.settings({ preferRest: true });
-  }
-  return firestore;
-}
+/**
+ * Plain HTTPS starts faster than gRPC on short-lived serverless functions. Asking again with the same
+ * settings returns the same connection, so a code reload while developing doesn't break it.
+ */
+export const db = (): Firestore => initializeFirestore(app(), { preferRest: !emulated });
+
 export const auth = () => getAuth(app());
 
-/** Seed for keys derived on the server (two-step codes, rate limits); changes with the key file. */
+/** Seed for keys derived on the server (rate limits); changes with the key file. */
 export const serverSecret = () => (emulated ? 'emulator-only' : serviceAccount().private_key);
 
 /** Calls Firebase's sign-in service, which slows down and blocks password guessing itself. */

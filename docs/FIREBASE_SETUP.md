@@ -70,16 +70,14 @@ Redeploy. `API_ORIGIN` isn't used any more.
 
 ## 7. First sign-in
 
-Open `/admin`, enter the email and password, scan the QR code with Google Authenticator or Microsoft
-Authenticator, and type the 6-digit code. Do this straight after step 6: the first person to sign in
-with the password is the one who links their phone.
+Open `/admin` and sign in with the email and password. There is no phone code (client decision
+2026-12-25), so the password alone protects the enquiries: keep it long, and use it nowhere else.
 
 ## If something goes wrong
 
 - **Forgot password:** use the link on the sign-in page.
-- **Lost phone:** Firestore → `private` → delete the `two-step` document, then sign in and scan again.
 - **Key file leaked:** Google Cloud → IAM → Service accounts → Keys: delete the old key, generate a
-  new one and replace it in both places. Delete `private/two-step` too, because it is locked with the old key.
+  new one and replace it in both places.
 - **Firebase is down:** the website stays up with its built-in text. The gallery may show empty until
   Firebase is back, so a removed patient photo can't return. Booking falls back to WhatsApp.
 

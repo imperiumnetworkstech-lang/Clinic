@@ -36,7 +36,7 @@ export default function Contact() {
           return (
             <article
               key={branch.id}
-              className="flex flex-col rounded-[2rem] bg-white p-7 ring-1 ring-neutral-200 sm:p-8"
+              className="flex flex-col rounded-3xl bg-white p-7 ring-1 ring-neutral-200 sm:p-8"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-2xl font-bold">{branch.shortName}</h2>
@@ -95,7 +95,7 @@ export default function Contact() {
       </section>
 
       <section className={`${container} pb-16`}>
-        <div className="grid gap-4 rounded-[2rem] bg-surface p-7 sm:grid-cols-3 sm:p-8">
+        <div className="grid gap-4 rounded-3xl bg-surface p-7 sm:grid-cols-3 sm:p-8">
           {phones.map((phone) => (
             <a
               key={phone.href}

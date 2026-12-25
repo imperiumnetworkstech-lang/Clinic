@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { useSite } from '../lib/site';
 import { button, container } from '../lib/ui';
 import { Picture, type ImageName } from './Picture';
+import { SectionHeading } from './ui/primitives';
 
 interface Tour {
   branch: 'candolim' | 'mapusa';
@@ -58,20 +59,13 @@ export function ClinicTour() {
     <section
       id="clinic-tour"
       aria-labelledby="clinic-tour-title"
-      className="relative scroll-mt-20 overflow-hidden bg-gradient-to-br from-primary-700 via-primary-600 to-primary-800 py-20 text-white md:py-28"
+      className="scroll-mt-20 py-16 md:py-20"
     >
-      <Picture
-        name={tour.poster}
-        alt=""
-        sizes="100vw"
-        className="absolute inset-0 opacity-25 mix-blend-luminosity"
-        imgClassName="size-full scale-125 object-cover blur-2xl"
-      />
-      <div className={`${container} relative`}>
+      <div className={container}>
         <div
           role="group"
           aria-label="Choose a clinic to tour"
-          className="mb-8 inline-flex gap-1 rounded-full bg-white/15 p-1 ring-1 ring-white/25"
+          className="mb-8 inline-flex gap-1 rounded-xl bg-neutral-100 p-1"
         >
           {TOURS.map((option) => (
             <button
@@ -79,8 +73,10 @@ export function ClinicTour() {
               type="button"
               aria-pressed={option.branch === tour.branch}
               onClick={() => setTour(option)}
-              className={`min-h-11 cursor-pointer rounded-full px-6 text-sm font-bold transition-colors ${
-                option.branch === tour.branch ? 'bg-white text-primary-700' : 'hover:bg-white/15'
+              className={`min-h-11 cursor-pointer rounded-lg px-6 font-semibold transition-colors ${
+                option.branch === tour.branch
+                  ? 'bg-primary-600 text-white'
+                  : 'text-neutral-800 hover:bg-white'
               }`}
             >
               {option.name}
@@ -132,51 +128,42 @@ function TourPlayer({ tour }: { tour: Tour }) {
   };
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
-      <div data-reveal="left" className="min-w-0">
-        <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-bold ring-1 ring-white/25">
-          <Play size={14} fill="currentColor" aria-hidden="true" />
-          {tour.seconds}-second clinic tour
-        </p>
-        <h2
+    <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-24">
+      <div data-reveal className="min-w-0">
+        <SectionHeading
           id="clinic-tour-title"
-          className="mt-5 max-w-xl text-[clamp(2.25rem,1.5rem+2.8vw,4rem)] leading-[1.05] font-extrabold tracking-tight"
-        >
-          Step inside our {tour.name} clinic
-        </h2>
-        <p className="mt-5 max-w-xl text-lg text-primary-50">
-          See exactly where you’re going before your first visit. Play the whole tour, or jump
-          straight to a room.
-        </p>
-        <ul className="-mx-4 mt-8 flex snap-x scroll-px-4 gap-3 overflow-x-auto [scrollbar-width:none] px-4 py-1 sm:mx-0 sm:grid sm:grid-cols-6 sm:overflow-visible sm:px-0">
-          {tour.stops.map((stop, index) => (
-            <li
-              key={stop.image}
-              className={`w-40 shrink-0 snap-start sm:w-auto ${index < 2 ? 'sm:col-span-3' : 'sm:col-span-2'}`}
-            >
+          title={`Step inside our ${tour.name} clinic`}
+          intro={`See exactly where you’re going before your first visit. Play the whole ${tour.seconds}-second tour, or jump straight to a room.`}
+        />
+        <ul className="mt-7 divide-y divide-neutral-200 border-y border-neutral-200">
+          {tour.stops.map((stop) => (
+            <li key={stop.image}>
               <button
                 type="button"
                 onClick={() => play(stop.at)}
                 aria-label={`Play the tour from: ${stop.title}`}
-                className={`group relative block w-full cursor-pointer overflow-hidden rounded-2xl text-left ring-2 ring-white/20 transition duration-300 hover:-translate-y-1 hover:ring-white aspect-[4/3] ${index < 2 ? 'sm:aspect-[2/1]' : 'sm:aspect-[3/2]'}`}
+                className="group flex w-full cursor-pointer items-center gap-4 py-2.5 text-left font-semibold hover:text-primary-700"
               >
                 <Picture
                   name={stop.image}
                   alt=""
-                  sizes="(min-width: 640px) 240px, 46vw"
-                  className="block size-full"
-                  imgClassName="size-full object-cover transition duration-700 group-hover:scale-110"
+                  sizes="88px"
+                  className="block h-14 w-22 shrink-0 overflow-hidden rounded-lg bg-neutral-100"
+                  imgClassName="size-full object-cover"
                 />
-                <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-neutral-950/90 to-transparent px-3 pt-8 pb-2.5 text-sm font-bold">
-                  <Play size={12} fill="currentColor" aria-hidden="true" className="shrink-0" />
-                  {stop.title}
-                </span>
+                <span className="flex-1">{stop.title}</span>
+                <Play
+                  size={16}
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="mr-1 shrink-0 text-primary-600"
+                />
               </button>
             </li>
           ))}
         </ul>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Link to="/book" prefetch="intent" viewTransition className={button.onBrand}>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <Link to="/book" prefetch="intent" viewTransition className={button.primary}>
             <CalendarPlus size={18} />
             Book a visit
           </Link>
@@ -185,7 +172,7 @@ function TourPlayer({ tour }: { tour: Tour }) {
               href={branch.directionsHref}
               target="_blank"
               rel="noopener noreferrer"
-              className={button.onBrandGhost}
+              className={button.secondary}
             >
               <Navigation size={18} />
               Directions
@@ -195,8 +182,8 @@ function TourPlayer({ tour }: { tour: Tour }) {
       </div>
 
       <div
-        data-reveal="zoom"
-        className="relative mx-auto aspect-[9/16] w-full max-w-[22rem] overflow-hidden rounded-[2.25rem] bg-neutral-950 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-8 ring-white/20 lg:w-[22rem] lg:rotate-2 lg:transition-transform lg:duration-500 lg:hover:rotate-0"
+        data-reveal
+        className="relative mx-auto aspect-[9/16] w-full max-w-[19rem] overflow-hidden rounded-2xl bg-neutral-950 text-white lg:w-[20rem] lg:max-w-none"
       >
         <video
           ref={video}
@@ -236,8 +223,8 @@ function TourPlayer({ tour }: { tour: Tour }) {
                 previewing ? '' : 'opacity-0'
               }`}
             />
-            <span className="absolute top-1/2 left-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-primary-600 shadow-2xl ring-8 ring-white/30 transition duration-300 group-hover:scale-110">
-              <Play size={32} fill="currentColor" className="translate-x-0.5" />
+            <span className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-primary-600 shadow-lg transition duration-300 group-hover:scale-110">
+              <Play size={26} fill="currentColor" className="translate-x-0.5" />
             </span>
           </button>
         )}
