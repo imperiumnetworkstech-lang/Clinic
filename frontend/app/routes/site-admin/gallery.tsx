@@ -157,16 +157,16 @@ function SectionForm({
 }
 
 export default function Gallery({ loaderData }: Route.ComponentProps) {
-  const { draft, change, bar } = useEditor<GalleryEdits>('gallery', loaderData);
+  const { draft, act, bar } = useEditor<GalleryEdits>('gallery', loaderData);
   const [params] = useSearchParams();
   const [adding, setAdding] = useState(params.has('add'));
   const [editing, setEditing] = useState<GallerySection | 'new' | null>(null);
   const [filter, setFilter] = useState('all');
   const { sections, items } = draft;
   const changeItems = (update: (items: GalleryEdits['items']) => GalleryEdits['items']) =>
-    change((current) => ({ ...current, items: update(current.items) }));
+    act((current) => ({ ...current, items: update(current.items) }));
   const changeSections = (update: (sections: GallerySection[]) => GallerySection[]) =>
-    change((current) => ({ ...current, sections: update(current.sections) }));
+    act((current) => ({ ...current, sections: update(current.sections) }));
   const shown = sections.filter((section) => filter === 'all' || section.id === filter);
   const first = shown[0]?.id ?? '';
 
@@ -202,7 +202,6 @@ export default function Gallery({ loaderData }: Route.ComponentProps) {
       />
       {shown.map((section) => {
         const results = items.filter((item) => item.group === section.id);
-        const at = sections.indexOf(section);
         return (
           <section key={section.id} aria-labelledby={`section-${section.id}`} className="mt-8">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -219,7 +218,7 @@ export default function Gallery({ loaderData }: Route.ComponentProps) {
                 </Button>
                 <ItemControls
                   name={`the section ${section.title}`}
-                  onMove={(step) => changeSections((list) => move(list, at, step, () => true))}
+                  onMove={(step) => changeSections((list) => move(list, section.id, step))}
                   onRemove={
                     results.length
                       ? undefined
@@ -293,12 +292,7 @@ export default function Gallery({ loaderData }: Route.ComponentProps) {
                         onVisible={() => update({ visible: !item.visible })}
                         onMove={(step) =>
                           changeItems((list) =>
-                            move(
-                              list,
-                              list.findIndex((entry) => entry.id === item.id),
-                              step,
-                              (entry) => entry.group === item.group,
-                            ),
+                            move(list, item.id, step, (entry) => entry.group === item.group),
                           )
                         }
                         onRemove={() =>
@@ -320,10 +314,8 @@ export default function Gallery({ loaderData }: Route.ComponentProps) {
           start={first}
           onClose={() => setAdding(false)}
           onAdd={(group, before, after) => {
-            changeItems((list) => [
-              { id: crypto.randomUUID(), group, before, after, visible: true },
-              ...list,
-            ]);
+            const added = { id: crypto.randomUUID(), group, before, after, visible: true };
+            changeItems((list) => [added, ...list]);
             if (filter !== 'all') setFilter(group);
             setAdding(false);
           }}

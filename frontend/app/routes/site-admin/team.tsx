@@ -30,7 +30,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 type Draft = Omit<TeamMember, 'photo'> & { photo: TeamMember['photo'] | null };
 
 export default function Team({ loaderData }: Route.ComponentProps) {
-  const { draft, change, bar } = useEditor<Draft[]>('team', loaderData);
+  const { draft, change, act, bar } = useEditor<Draft[]>('team', loaderData);
   const newId = useFocusNew();
   return (
     <AdminFrame
@@ -52,11 +52,10 @@ export default function Team({ loaderData }: Route.ComponentProps) {
       }
     >
       <ul className="grid gap-4 xl:grid-cols-2 2xl:grid-cols-3">
-        {draft.map((member, index) => {
-          const update = (patch: Partial<Draft>) =>
-            change((list) =>
-              list.map((entry) => (entry.id === member.id ? { ...entry, ...patch } : entry)),
-            );
+        {draft.map((member) => {
+          const patched = (patch: Partial<Draft>) => (list: Draft[]) =>
+            list.map((entry) => (entry.id === member.id ? { ...entry, ...patch } : entry));
+          const update = (patch: Partial<Draft>) => change(patched(patch));
           const name = member.name || 'this person';
           return (
             <li
@@ -70,7 +69,7 @@ export default function Team({ loaderData }: Route.ComponentProps) {
                   label="Photo"
                   value={member.photo}
                   ratio={3 / 4}
-                  onChange={(photo) => update({ photo })}
+                  onChange={(photo) => act(patched({ photo }))}
                 />
                 <div className="space-y-3">
                   <TextField
@@ -97,9 +96,9 @@ export default function Team({ loaderData }: Route.ComponentProps) {
                 <ItemControls
                   name={name}
                   visible={member.visible}
-                  onVisible={() => update({ visible: !member.visible })}
-                  onMove={(step) => change((list) => move(list, index, step, () => true))}
-                  onRemove={() => change((list) => list.filter((entry) => entry.id !== member.id))}
+                  onVisible={() => act(patched({ visible: !member.visible }))}
+                  onMove={(step) => act((list) => move(list, member.id, step))}
+                  onRemove={() => act((list) => list.filter((entry) => entry.id !== member.id))}
                 />
               </div>
             </li>

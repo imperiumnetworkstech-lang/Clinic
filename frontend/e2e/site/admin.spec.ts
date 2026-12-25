@@ -7,9 +7,12 @@ test.beforeEach(async () => {
   await addUser(ADMIN_EMAIL);
 });
 
+const saved = async (page: Page) => {
+  await expect(page.getByText('Saved. The website updates')).toBeVisible();
+};
 const save = async (page: Page) => {
   await page.getByRole('button', { name: 'Save changes' }).click();
-  await expect(page.getByText('Saved. The website updates')).toBeVisible();
+  await saved(page);
 };
 
 test('only the owner gets in', async ({ page }) => {
@@ -91,8 +94,12 @@ test('an appointment request reaches the admin', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   await page.reload();
   await expect(page.getByLabel('Status')).toHaveValue('booked');
-  page.once('dialog', (dialog) => void dialog.accept());
   await page.getByRole('button', { name: /Delete the enquiry/ }).click();
+  const popup = page.getByRole('alertdialog', { name: 'Delete this enquiry?' });
+  await popup.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByRole('heading', { name: 'Demo Patient 01' })).toBeVisible();
+  await page.getByRole('button', { name: /Delete the enquiry/ }).click();
+  await popup.getByRole('button', { name: 'Delete' }).click();
   await expect(page.getByText('Nothing here yet')).toBeVisible();
 });
 
@@ -158,7 +165,7 @@ test('contact, notice, team and FAQ edits show on the website', async ({ page })
 
   await page.goto('/admin/team', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /^Hide Dr. Priya/ }).click();
-  await save(page);
+  await saved(page);
 
   await page.goto('/admin/faqs', { waitUntil: 'networkidle' });
   await page.getByLabel('Question 1', { exact: true }).fill('Demo question?');
@@ -247,7 +254,8 @@ test('a patient photo is blurred before upload and disappears when removed', asy
     await expect(use).toHaveCount(0);
   }
   await page.getByRole('button', { name: 'Add to the gallery' }).click();
-  await save(page);
+  await saved(page);
+  await expect(page.getByRole('button', { name: 'Save changes' })).toHaveCount(0);
 
   await page.goto('/gallery');
   await expect(page.getByRole('heading', { name: 'Demo section' })).toBeVisible();
@@ -272,9 +280,42 @@ test('a patient photo is blurred before upload and disappears when removed', asy
   expect(contrast.face).toBeLessThan(40);
   expect(contrast.mouth).toBeGreaterThan(200);
 
-  page.on('dialog', (dialog) => void dialog.accept());
   await page.goto('/admin/gallery', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Remove Demo section 1' }).click();
-  await save(page);
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
+  await saved(page);
   expect((await page.request.get(src)).status()).toBe(404);
+});
+
+test('clicks save at once, unfinished typing does not', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/admin/faqs', { waitUntil: 'networkidle' });
+  const second = await page.getByLabel('Question 2', { exact: true }).inputValue();
+  const third = await page.getByLabel('Question 3', { exact: true }).inputValue();
+  await page.getByLabel('Question 1', { exact: true }).fill('Half a quest');
+  await page.getByRole('button', { name: 'Remove question 2' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
+  await expect(page.getByLabel('Question 2', { exact: true })).toHaveValue(third);
+  await expect(page.getByRole('button', { name: 'Save changes' })).toBeVisible();
+
+  // Leaving asks first, in the site's own pop-up.
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('link', { name: 'Team' }).click();
+  const popup = page.getByRole('alertdialog', { name: 'Leave without saving?' });
+  await popup.getByRole('button', { name: 'Stay here' }).click();
+  await expect(page).toHaveURL(/\/admin\/faqs$/);
+  await expect(page.getByLabel('Question 1', { exact: true })).toHaveValue('Half a quest');
+
+  const visitor = await page.request.get('/faq');
+  const words = await visitor.text();
+  expect(words).not.toContain('Half a quest');
+  expect(words).toContain(third);
+  expect(words).not.toContain(second);
+
+  // No connection: the change stays on screen and can be tried again.
+  await page.route('**/admin/save/faqs', (route) => route.abort(), { times: 1 });
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('No connection')).toBeVisible();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await saved(page);
 });

@@ -1,3 +1,6 @@
+import { Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { AdminFrame, adminHeaders, adminMeta } from '../../components/site-admin/AdminFrame';
 import { SaveBar, TextArea, useEditor } from '../../components/site-admin/editor';
 import { PhotoField } from '../../components/site-admin/PhotoField';
@@ -17,8 +20,10 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { draft, change, bar } = useEditor<HomeEdits>('home', loaderData);
+  const { draft, change, act, bar } = useEditor<HomeEdits>('home', loaderData);
+  const [asking, setAsking] = useState(false);
   const set = (patch: Partial<HomeEdits>) => change((current) => ({ ...current, ...patch }));
+  const setNow = (patch: Partial<HomeEdits>) => act((current) => ({ ...current, ...patch }));
   return (
     <AdminFrame title="Home page" intro="The first things visitors see.">
       <div className="grid gap-5 lg:grid-cols-2">
@@ -67,7 +72,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             label="First image"
             value={draft.coverPhoto}
             ratio={16 / 9}
-            onChange={(photo) => set({ coverPhoto: photo, coverPhonePhoto: photo })}
+            onChange={(photo) => setNow({ coverPhoto: photo, coverPhonePhoto: photo })}
           />
           <TextField
             label="First image caption"
@@ -87,7 +92,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               label={draft.secondPhoto ? 'Second image' : 'Second image (a video plays here now)'}
               value={draft.secondPhoto ?? 'hero-consultation'}
               ratio={16 / 9}
-              onChange={(secondPhoto) => set({ secondPhoto })}
+              onChange={(secondPhoto) => setNow({ secondPhoto })}
             />
             {draft.secondPhoto && (
               <>
@@ -97,13 +102,22 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                   maxLength={60}
                   onChange={(event) => set({ secondCaption: event.target.value })}
                 />
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => set({ secondPhoto: null, secondCaption: '' })}
-                >
+                <Button variant="secondary" size="sm" onClick={() => setAsking(true)}>
                   Use the video again
                 </Button>
+                <ConfirmDialog
+                  open={asking}
+                  icon={Trash2}
+                  title="Use the video again?"
+                  confirmLabel="Use the video"
+                  onCancel={() => setAsking(false)}
+                  onConfirm={() => {
+                    setAsking(false);
+                    setNow({ secondPhoto: null, secondCaption: '' });
+                  }}
+                >
+                  The second image and its caption will be deleted.
+                </ConfirmDialog>
               </>
             )}
           </div>

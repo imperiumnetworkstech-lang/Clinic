@@ -145,6 +145,12 @@ h3,
     animation: fade-out 150ms ease-in;
   }
 }
+.confirm-content[data-state='open'] {
+  animation: sheet-pop 200ms var(--ease-out-soft);
+}
+.confirm-content[data-state='closed'] {
+  animation: fade-out 140ms ease-in;
+}
 .drawer-content[data-state='open'] {
   animation: drawer-in 260ms var(--ease-out-soft);
 }

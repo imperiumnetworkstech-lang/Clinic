@@ -26,7 +26,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export default function Faqs({ loaderData }: Route.ComponentProps) {
-  const { draft, change, bar } = useEditor<FaqItem[]>('faqs', loaderData);
+  const { draft, change, act, bar } = useEditor<FaqItem[]>('faqs', loaderData);
   const newId = useFocusNew();
   return (
     <AdminFrame
@@ -70,8 +70,8 @@ export default function Faqs({ loaderData }: Route.ComponentProps) {
               <div className="mt-2">
                 <ItemControls
                   name={`question ${index + 1}`}
-                  onMove={(step) => change((list) => move(list, index, step, () => true))}
-                  onRemove={() => change((list) => list.filter((entry) => entry.id !== faq.id))}
+                  onMove={(step) => act((list) => move(list, faq.id, step))}
+                  onRemove={() => act((list) => list.filter((entry) => entry.id !== faq.id))}
                 />
               </div>
             </li>

@@ -5,6 +5,7 @@ import { data, useFetcher } from 'react-router';
 import { WhatsAppIcon } from '../../components/icons';
 import { AdminFrame, adminHeaders, adminMeta } from '../../components/site-admin/AdminFrame';
 import { FilterTabs, listCard } from '../../components/site-admin/editor';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { Badge, EmptyState } from '../../components/ui/primitives';
 import { requireAdmin } from '../../lib/admin-auth.server';
 import {
@@ -50,6 +51,7 @@ function replyLink({ name, phone, reference }: Enquiry) {
 
 function EnquiryCard({ enquiry }: { enquiry: Enquiry }) {
   const fetcher = useFetcher();
+  const [asking, setAsking] = useState(false);
   if (fetcher.formData?.get('intent') === 'delete') return null;
   const status = (fetcher.formData?.get('status') as EnquiryStatus | null) ?? enquiry.status;
   return (
@@ -125,16 +127,25 @@ function EnquiryCard({ enquiry }: { enquiry: Enquiry }) {
         <button
           type="button"
           aria-label={`Delete the enquiry from ${enquiry.name}`}
-          onClick={() => {
-            if (window.confirm(`Delete the enquiry from ${enquiry.name}? This can’t be undone.`)) {
-              void fetcher.submit({ id: enquiry.id, intent: 'delete' }, { method: 'post' });
-            }
-          }}
+          onClick={() => setAsking(true)}
           className="grid size-11 place-items-center rounded-lg text-neutral-600 hover:bg-[#FEF4F3] hover:text-[#B60411]"
         >
           <Trash2 size={18} />
         </button>
       </div>
+      <ConfirmDialog
+        open={asking}
+        icon={Trash2}
+        title="Delete this enquiry?"
+        confirmLabel="Delete"
+        onCancel={() => setAsking(false)}
+        onConfirm={() => {
+          setAsking(false);
+          void fetcher.submit({ id: enquiry.id, intent: 'delete' }, { method: 'post' });
+        }}
+      >
+        The request from {enquiry.name} will be removed for good. This can’t be undone.
+      </ConfirmDialog>
     </article>
   );
 }

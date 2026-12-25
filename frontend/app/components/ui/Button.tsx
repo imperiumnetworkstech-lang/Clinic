@@ -15,6 +15,7 @@ export const buttonVariants = cva(
         ghost: 'text-neutral-800 hover:bg-neutral-100',
         whatsapp:
           'bg-[#128C4A] text-white shadow-[0_8px_24px_-8px_rgb(18_140_74/0.5)] hover:bg-[#0f7a40]',
+        danger: 'bg-[#B60411] text-white hover:bg-[#95030E]',
         onBrand: 'bg-white text-primary-700 hover:bg-primary-50',
         onBrandGhost: 'text-white ring-1 ring-white/50 hover:bg-white/10',
       },
