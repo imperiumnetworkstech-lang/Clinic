@@ -1,12 +1,15 @@
 import { ArrowRight, HeartHandshake, MessageCircleQuestion, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router';
-import clinicData from '../../../content/clinic.json';
+import clinicData from '../../../content/clinic.public.json';
 import { ClinicTour } from '../components/ClinicTour';
 import { OpgFeature } from '../components/OpgFeature';
 import { PageHeader } from '../components/PageHeader';
 import { Picture, type ImageName } from '../components/Picture';
 import { googleRating } from '../lib/clinic';
-import { pageMeta } from '../lib/seo';
+import { TeamGrid } from '../components/TeamGrid';
+import { JsonLd } from '../components/JsonLd';
+import { pageMeta, personSchemas } from '../lib/seo';
+import { useSite } from '../lib/site';
 import { button, container } from '../lib/ui';
 
 export function meta() {
@@ -18,8 +21,15 @@ export function meta() {
   });
 }
 
-/** The clinic's own words from its previous website (first paragraph duplicates the intro). */
-const STORY = clinicData.clinic.legacyAbout.slice(2);
+/**
+ * Confirmed facts only. The year founded, years of experience, registration numbers and dentists'
+ * biographies are still to come from the clinic: see PLACEHOLDERS.md.
+ */
+const STORY = [
+  'We run two dental clinics in Bardez, North Goa. The main one is at Duler in Mapusa, where many of our patients are local families. The other is on Candolim Beach Road, where we also see visitors and people staying for the season.',
+  'Our team includes dentists who focus on root canals, crowns and implants, braces, and children’s teeth. If your treatment needs more than one of them, they plan it together.',
+  'We start by listening and looking. Then we tell you what we’ve found, what your choices are and what each one involves, so you can decide without being rushed.',
+];
 
 const PHOTOS: Array<{ name: ImageName; alt: string }> = [
   {
@@ -53,8 +63,10 @@ const PROMISES = [
 ];
 
 export default function About() {
+  const site = useSite();
   return (
     <>
+      <JsonLd data={personSchemas(site)} />
       <PageHeader
         crumbs={[{ name: 'About us', path: '/about' }]}
         title="About Expressions Dental Clinic"
@@ -93,6 +105,18 @@ export default function About() {
         </div>
       </section>
 
+      <section aria-labelledby="dentists-title" className="bg-surface py-16 md:py-20">
+        <div className={container}>
+          <h2
+            id="dentists-title"
+            className="mb-8 text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] font-bold"
+          >
+            Our dentists
+          </h2>
+          <TeamGrid heading="h3" compact />
+        </div>
+      </section>
+
       <ClinicTour />
 
       <OpgFeature />
@@ -119,6 +143,11 @@ export default function About() {
             <Link to="/treatments" viewTransition className={button.secondary}>
               See our treatments
             </Link>
+            {site.branches.map((branch) => (
+              <Link key={branch.id} to={branch.path} viewTransition className={button.secondary}>
+                {branch.shortName} clinic
+              </Link>
+            ))}
             <Link to="/team" viewTransition className={button.secondary}>
               Meet our team
             </Link>

@@ -8,7 +8,8 @@ export interface BlogSection {
 
 export interface BlogPost {
   slug: string;
-  legacyPath: string;
+  /** The old website's address for this article, if it had one. */
+  legacyPath?: string;
   title: string;
   metaTitle: string;
   metaDescription: string;

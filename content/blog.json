@@ -166,6 +166,381 @@
           "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
         }
       ]
+    },
+    {
+      "slug": "toothache-on-holiday-in-goa",
+      "title": "Toothache on holiday in Goa: what should you do?",
+      "metaTitle": "Toothache on Holiday in Goa: What to Do | Expressions",
+      "metaDescription": "What to do about toothache on holiday: how to ease it safely, when it’s urgent, and how to describe the problem to a dentist in Goa.",
+      "excerpt": "See a dentist if toothache lasts more than two days, or sooner if you have swelling or a fever. Until then, soft food, salt-water rinses and simple painkillers can help.",
+      "category": "Visiting Goa",
+      "publishedAt": "2026-12-25",
+      "relatedTreatments": ["root-canal-treatment", "dental-fillings"],
+      "sections": [
+        {
+          "heading": "The short answer",
+          "paragraphs": [
+            "Mild toothache that started today can often wait for a normal appointment. Toothache that lasts more than two days, keeps coming back or doesn’t ease with painkillers needs a dentist, even if you’re flying home soon.",
+            "If your face or jaw is swollen, or you have a fever or a bad taste in your mouth, ask for an urgent appointment. These can be signs of an abscess, which does not go away on its own."
+          ]
+        },
+        {
+          "heading": "When to go to a hospital",
+          "paragraphs": [
+            "Go to a hospital emergency department, not a dental clinic, in any of these situations. In India you can dial 112, or 108 for an ambulance."
+          ],
+          "list": [
+            "Swelling around your eye or in your neck",
+            "Trouble breathing, swallowing or speaking",
+            "A lot of swelling in your mouth, or difficulty opening it"
+          ]
+        },
+        {
+          "heading": "How to ease the pain for now",
+          "list": [
+            "Take paracetamol or ibuprofen if they are safe for you, and follow the packet. A pharmacist can advise.",
+            "Adults can rinse with half a teaspoon of salt in a glass of warm water, then spit it out.",
+            "Eat soft food and chew on the other side.",
+            "Avoid sweet, very hot and very cold food and drinks.",
+            "Don’t give aspirin to children under 16."
+          ]
+        },
+        {
+          "heading": "What to tell the dentist",
+          "paragraphs": [
+            "A clear message saves time. Say which tooth it is, when the pain started, what sets it off, which medicines you take, any allergies, and the date you leave Goa. Mention it if you are pregnant."
+          ]
+        },
+        {
+          "heading": "What might be causing it",
+          "paragraphs": [
+            "Decay, a cracked tooth, a loose filling, gum infection and wisdom teeth can all cause similar pain. That is why an examination, and often an X-ray, comes before treatment. The World Health Organization notes that most oral diseases are largely preventable and can be treated in their early stages."
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "NHS: Toothache",
+          "url": "https://www.nhs.uk/symptoms/toothache/"
+        },
+        {
+          "label": "NHS: Dental abscess",
+          "url": "https://www.nhs.uk/conditions/dental-abscess/"
+        },
+        {
+          "label": "World Health Organization: Oral health fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+        }
+      ]
+    },
+    {
+      "slug": "dental-treatment-during-a-short-trip",
+      "title": "Which dental treatments can you finish on a short trip?",
+      "metaTitle": "Dental Treatment on a Short Trip to Goa | Expressions",
+      "metaDescription": "Which dental treatments fit a one or two-week holiday, which need a second trip, and how to plan your appointments around your flight.",
+      "excerpt": "Check-ups, cleaning, simple fillings and whitening usually fit into one visit. Root canals and crowns need more. Implants normally need two trips.",
+      "category": "Visiting Goa",
+      "publishedAt": "2026-12-25",
+      "relatedTreatments": ["dental-implants", "dental-crowns", "teeth-whitening"],
+      "sections": [
+        {
+          "heading": "Usually one appointment",
+          "list": [
+            "Check-up and professional clean",
+            "A simple filling",
+            "Smoothing or repairing a small chip",
+            "In-clinic whitening, if your teeth and gums are healthy"
+          ]
+        },
+        {
+          "heading": "Usually two or more appointments",
+          "paragraphs": [
+            "Root canal treatment commonly takes two or more visits, and the tooth may then need a crown. Crowns and veneers involve preparing the tooth, making the new piece and fitting it, so allow several days and some spare time for adjustments."
+          ]
+        },
+        {
+          "heading": "Usually more than one trip",
+          "paragraphs": [
+            "With an implant, the bone has to join to the post before the final tooth goes on, which can take several months. Some patients can have an implant and a temporary tooth in one visit, but a dentist can only judge that after examining you."
+          ]
+        },
+        {
+          "heading": "How to plan it",
+          "list": [
+            "Send your question, X-rays and travel dates before you fly.",
+            "Book the first appointment in the first day or two of your stay.",
+            "Keep the last few days free of major treatment.",
+            "Ask who will follow up when you are home.",
+            "Take a written summary and copies of X-rays with you."
+          ]
+        },
+        {
+          "heading": "Questions worth asking any clinic",
+          "paragraphs": [
+            "The US Centers for Disease Control and Prevention advises people travelling for treatment to check the qualifications of the person treating them, agree in writing what the cost covers, and arrange follow-up care before leaving home. That is sensible advice wherever you go, including here."
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "CDC: Medical tourism",
+          "url": "https://wwwnc.cdc.gov/travel/page/medical-tourism"
+        },
+        {
+          "label": "NHS: Root canal treatment",
+          "url": "https://www.nhs.uk/tests-and-treatments/root-canal-treatment/"
+        },
+        {
+          "label": "American Dental Association, MouthHealthy: Implants",
+          "url": "https://www.mouthhealthy.org/all-topics-a-z/implants"
+        }
+      ]
+    },
+    {
+      "slug": "flying-after-dental-treatment",
+      "title": "How soon can you fly after dental treatment?",
+      "metaTitle": "Flying After Dental Treatment | Expressions Dental, Goa",
+      "metaDescription": "Can you fly after a filling, root canal, extraction or implant? General guidance, and the questions to ask your dentist before booking.",
+      "excerpt": "After a check-up, a clean or a simple filling, flying is rarely a problem. After an extraction or implant surgery, leave a few days and ask your dentist first.",
+      "category": "Visiting Goa",
+      "publishedAt": "2026-12-25",
+      "relatedTreatments": ["tooth-extraction", "dental-implants", "root-canal-treatment"],
+      "sections": [
+        {
+          "heading": "It depends on the treatment",
+          "paragraphs": [
+            "There is no single rule for every patient. What matters is whether you have a healing wound, an infection or swelling, and how easily you could get help if something went wrong on the way."
+          ]
+        },
+        {
+          "heading": "Check-ups, cleaning, fillings and whitening",
+          "paragraphs": [
+            "These don’t normally stop you flying. If your mouth is numb, wait for the feeling to return before you eat or have a hot drink on board."
+          ]
+        },
+        {
+          "heading": "Extractions and implant surgery",
+          "paragraphs": [
+            "The first days matter most, because that is when bleeding, a dry socket or infection is more likely to show. Plan surgery early in your stay so your dentist can check the area before you leave. For major surgery of any kind, the US Centers for Disease Control and Prevention suggests delaying air travel for 10 to 14 days. Most dental procedures are much smaller than that, so ask what applies to yours."
+          ]
+        },
+        {
+          "heading": "Toothache in the air",
+          "paragraphs": [
+            "Trapped air or infection in a tooth can hurt more as cabin pressure changes. If a tooth is already sore, having it looked at before the flight is better than hoping for the best."
+          ]
+        },
+        {
+          "heading": "Ask before you book the flight",
+          "list": [
+            "When would you be comfortable with me flying?",
+            "Do I need a check before I go?",
+            "Which painkillers can I take, and which should I avoid?",
+            "What signs mean I should get help during the journey?",
+            "Can I have a summary of my treatment?"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "CDC: Medical tourism",
+          "url": "https://wwwnc.cdc.gov/travel/page/medical-tourism"
+        },
+        {
+          "label": "NHS: Wisdom tooth removal",
+          "url": "https://www.nhs.uk/tests-and-treatments/wisdom-tooth-removal/"
+        }
+      ]
+    },
+    {
+      "slug": "how-often-dental-check-up",
+      "title": "How often do you need a dental check-up?",
+      "metaTitle": "How Often Do You Need a Dental Check-Up? | Expressions",
+      "metaDescription": "Every six months isn’t right for everyone. What decides how often you should see a dentist, and what happens at a check-up.",
+      "excerpt": "It depends on your risk. For adults the gap can be from three months to two years, and for under-18s no more than a year. Your dentist should suggest an interval for you.",
+      "category": "Everyday care",
+      "publishedAt": "2026-12-25",
+      "relatedTreatments": ["tooth-scaling", "dental-fillings"],
+      "sections": [
+        {
+          "heading": "Why “every six months” isn’t a rule",
+          "paragraphs": [
+            "Six months is a common habit, but guidance used in the UK sets the gap according to each person’s risk of dental problems. Someone with healthy teeth and gums may need to be seen less often than someone with gum disease."
+          ]
+        },
+        {
+          "heading": "Reasons to come more often",
+          "list": [
+            "You smoke or chew tobacco",
+            "You have diabetes",
+            "Your gums bleed or you’ve had gum disease",
+            "You often need fillings",
+            "You wear braces or have implants",
+            "You are pregnant"
+          ]
+        },
+        {
+          "heading": "What happens at a check-up",
+          "paragraphs": [
+            "The dentist examines your teeth, gums and mouth, asks about your general health and habits, and agrees when to see you next. In India, checking the soft parts of the mouth matters too, because tobacco and areca nut use raise the risk of mouth cancer."
+          ]
+        },
+        {
+          "heading": "Between visits",
+          "paragraphs": [
+            "The World Health Organization recommends brushing twice a day with fluoride toothpaste, eating less sugar and avoiding tobacco. These protect you more than any single appointment can."
+          ]
+        },
+        {
+          "heading": "Don’t wait for your next check-up if",
+          "list": [
+            "You have pain that lasts more than two days",
+            "A mouth ulcer or patch has not healed within three weeks",
+            "A tooth is loose or broken",
+            "Your gums are swollen"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "NHS: Dental check-ups",
+          "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/dental-check-ups/"
+        },
+        {
+          "label": "World Health Organization: Oral health fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+        },
+        {
+          "label": "Indian Dental Association",
+          "url": "https://www.ida.org.in/"
+        }
+      ]
+    },
+    {
+      "slug": "root-canal-or-extraction",
+      "title": "Root canal or extraction: which is right for your tooth?",
+      "metaTitle": "Root Canal or Extraction? | Expressions Dental, Goa",
+      "metaDescription": "How dentists decide between saving a tooth with a root canal and taking it out, with the advantages and drawbacks of each.",
+      "excerpt": "If the tooth is strong enough to be restored, a root canal lets you keep it. If it is badly broken or has lost its support, taking it out may be more sensible.",
+      "category": "Treatments explained",
+      "publishedAt": "2026-12-25",
+      "relatedTreatments": ["root-canal-treatment", "tooth-extraction", "dental-crowns"],
+      "sections": [
+        {
+          "heading": "What each treatment does",
+          "paragraphs": [
+            "Root canal treatment removes infected tissue from inside the tooth, then cleans and seals it. An extraction removes the whole tooth. Both can deal with an infected tooth, but they leave you with different next steps."
+          ]
+        },
+        {
+          "heading": "When a root canal makes sense",
+          "list": [
+            "There is enough healthy tooth left to hold a filling or crown",
+            "The gum and bone around it are sound",
+            "The tooth is important for chewing or for your smile",
+            "You can attend all the appointments, usually two or more"
+          ]
+        },
+        {
+          "heading": "When an extraction may be better",
+          "list": [
+            "The tooth is cracked below the gum",
+            "Decay has destroyed too much of it",
+            "Gum disease has left it loose",
+            "It is a wisdom tooth that keeps causing trouble"
+          ]
+        },
+        {
+          "heading": "Think about what comes afterwards",
+          "paragraphs": [
+            "A root-treated back tooth often needs a crown. A gap left by an extraction may need a bridge, a denture or an implant, or it may be fine left alone, depending on where it is. Compare the full course of treatment, not only the first step."
+          ]
+        },
+        {
+          "heading": "Questions for your dentist",
+          "paragraphs": [
+            "Ask to see the X-ray. Then ask how likely the tooth is to last, how many visits each choice needs, what happens if you do nothing, and what the whole treatment will cost."
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "NHS: Root canal treatment",
+          "url": "https://www.nhs.uk/tests-and-treatments/root-canal-treatment/"
+        },
+        {
+          "label": "NHS: Dental abscess",
+          "url": "https://www.nhs.uk/conditions/dental-abscess/"
+        },
+        {
+          "label": "Indian Dental Association",
+          "url": "https://www.ida.org.in/"
+        }
+      ]
+    },
+    {
+      "slug": "child-first-dental-visit",
+      "title": "When should your child first see a dentist?",
+      "metaTitle": "Your Child’s First Dental Visit | Expressions Dental, Goa",
+      "metaDescription": "When to take your child to the dentist for the first time, how to prepare them, and how to look after their first teeth at home.",
+      "excerpt": "Take your child when their first teeth come through, or by their first birthday. Early visits are short, and they help your child feel at ease.",
+      "category": "Children",
+      "publishedAt": "2026-12-25",
+      "relatedTreatments": ["child-dental-care"],
+      "sections": [
+        {
+          "heading": "Why go so early?",
+          "paragraphs": [
+            "Milk teeth can decay soon after they appear. An early visit lets the dentist look for problems and show you how to clean small teeth. It also lets your child get used to the place before anything needs treating."
+          ]
+        },
+        {
+          "heading": "Before the visit",
+          "list": [
+            "Book a time when your child is usually rested",
+            "Say that the dentist will count their teeth",
+            "Avoid words like “hurt” or “needle”",
+            "Bring a favourite toy",
+            "Bring a list of any medicines or allergies"
+          ]
+        },
+        {
+          "heading": "What usually happens",
+          "paragraphs": [
+            "A first visit is often just a quick look, sometimes with your child on your lap. If they won’t open their mouth, that’s all right. Being there is a good start."
+          ]
+        },
+        {
+          "heading": "Caring for first teeth at home",
+          "list": [
+            "Start brushing as soon as the first tooth comes through, usually at around six months.",
+            "Brush twice a day, including last thing at night.",
+            "Up to age three, use a smear of fluoride toothpaste. From three to six, use a pea-sized amount.",
+            "Help or watch your child brush until they are at least seven.",
+            "Keep sugary food and drinks to mealtimes, and don’t put a child to bed with a bottle of anything sweet."
+          ]
+        },
+        {
+          "heading": "If a baby tooth gets knocked out",
+          "paragraphs": [
+            "Don’t put it back in, as this can harm the adult tooth underneath. Call a dentist for advice. A knocked-out adult tooth is different: keep it in milk and see a dentist straight away."
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "NHS: Children’s teeth",
+          "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/"
+        },
+        {
+          "label": "NHS: Knocked-out tooth",
+          "url": "https://www.nhs.uk/conditions/knocked-out-tooth/"
+        },
+        {
+          "label": "World Health Organization: Oral health fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+        }
+      ]
     }
   ]
 }
