@@ -1,0 +1,747 @@
+{
+  "$comment": "Branch pages and pages for visitors to Goa. Only facts from clinic.json are used. Anything the clinic has not confirmed (walk-ins, prices, payment methods, insurance, parking, transfers, languages other than English) is left out and listed in PLACEHOLDERS.md.",
+  "reviewStatus": "needs-doctor-review",
+  "branches": [
+    {
+      "id": "candolim",
+      "slug": "dentist-candolim",
+      "name": "Dentist in Candolim",
+      "metaTitle": "Dentist in Candolim, Goa | Expressions Dental Clinic",
+      "metaDescription": "English-speaking dentist on Candolim Beach Road, near Sinquerim, Calangute and Baga. Directions, treatments and WhatsApp booking for visitors.",
+      "title": "Dentist in Candolim, Goa",
+      "intro": "An English-speaking dental clinic on Candolim Beach Road, for holidaymakers, long-stay visitors and people who live along the coast.",
+      "whatsapp": "Hello Expressions Dental Clinic, I am staying near Candolim and would like to see a dentist.",
+      "sections": [
+        {
+          "heading": "Dental care close to where you’re staying",
+          "paragraphs": [
+            "Our Candolim clinic is at Holiday Beach Resort on Candolim Beach Road, opposite Teama Bar and the car park. If your hotel, villa or guest house is in Candolim, Sinquerim, Calangute or Baga, you can see a dentist without crossing the state.",
+            "Visitors have been coming to us for years, and some plan their yearly check-up around their trip. Others find us because a filling has come out over dinner or a tooth has started to ache by the pool. Both are welcome, and you don’t need to be registered with us already."
+          ]
+        },
+        {
+          "heading": "What visitors usually come in for",
+          "paragraphs": [
+            "Many holiday appointments are for something small that can be dealt with in one sitting. Bigger work is possible too, as long as we know your dates before we start."
+          ],
+          "list": [
+            "Toothache, a broken tooth or a lost filling or crown",
+            "A check-up and professional clean",
+            "Tooth-coloured fillings",
+            "Teeth whitening",
+            "Root canal treatment, planned around your flight home",
+            "A first consultation about implants, crowns or veneers"
+          ],
+          "links": [
+            {
+              "label": "Dental emergency in Candolim",
+              "href": "/dental-emergency-candolim"
+            },
+            {
+              "label": "Check-ups for tourists",
+              "href": "/dental-checkup-goa-tourists"
+            },
+            {
+              "label": "Teeth whitening for visitors",
+              "href": "/teeth-whitening-goa"
+            }
+          ]
+        },
+        {
+          "heading": "How your first visit works",
+          "steps": [
+            {
+              "title": "Send us a message",
+              "text": "Tell us on WhatsApp what the problem is, where you’re staying and the date you leave Goa. A photo of the tooth helps if you can take one."
+            },
+            {
+              "title": "We agree a time",
+              "text": "We’ll reply with the next suitable appointment and confirm that it is at the Candolim clinic."
+            },
+            {
+              "title": "Examination first",
+              "text": "The dentist looks at the tooth, takes an X-ray if one is needed, and explains in English what they have found."
+            },
+            {
+              "title": "You decide",
+              "text": "We go through the choices, the number of visits and the cost before any treatment starts. If something can safely wait until you’re home, we’ll tell you."
+            }
+          ]
+        },
+        {
+          "heading": "Finding us from Calangute, Baga and Sinquerim",
+          "paragraphs": [
+            "From Baga, travel south through Calangute and stay on the main road towards Candolim. From Calangute, it’s the same road, simply a shorter ride. Turn off towards the sea at Candolim Beach Road and look for Holiday Beach Resort, facing Teama Bar and the parking area.",
+            "From Sinquerim or Fort Aguada, come north along the main road into Candolim and turn left towards the beach. If you’re taking a taxi or riding a scooter, open our location in Google Maps rather than relying on the resort name, and message us if you get stuck."
+          ]
+        },
+        {
+          "heading": "Before you come",
+          "paragraphs": [
+            "Please call or WhatsApp before setting out, because we’ll need to confirm the day’s hours and that a dentist is free. Bring your passport or another ID, a list of any medicines you take, and your travel insurance details if you plan to claim.",
+            "Recent X-rays or a treatment plan from your own dentist are useful, and a photo of them on your phone is fine. Some appointments may be better at our Mapusa clinic, where our wide-view OPG X-ray machine is. We’ll say so when you book, not after you arrive."
+          ],
+          "links": [
+            {
+              "label": "Planning dental care around a trip to Goa",
+              "href": "/english-speaking-dentist-goa"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will the dentist speak English?",
+          "a": "Yes. Consultations at our Candolim clinic can be held in English, and we’ll explain your treatment in plain words."
+        },
+        {
+          "q": "Can I just walk in?",
+          "a": "Please message or call first. We’ll tell you whether a dentist is available that day, so you don’t make a wasted trip."
+        },
+        {
+          "q": "How near is the clinic to Candolim beach?",
+          "a": "It is on Candolim Beach Road, the road that leads down to the beach. The map on this page shows the exact spot."
+        },
+        {
+          "q": "I leave in two days. Is it worth coming?",
+          "a": "Usually, yes. Pain, a sharp edge or a lost filling can often be settled in one visit. Tell us your flight time and we’ll only suggest what fits."
+        }
+      ]
+    },
+    {
+      "id": "mapusa",
+      "slug": "dentist-mapusa",
+      "name": "Dentist in Mapusa",
+      "metaTitle": "Dentist in Mapusa, Goa | Expressions Dental Clinic",
+      "metaDescription": "Family dental clinic at Duler, Mapusa. Check-ups, fillings, root canals, braces and children’s dentistry. See opening hours and directions.",
+      "title": "Dentist in Mapusa, Goa",
+      "intro": "Our main clinic at Duler looks after families from Mapusa and the villages around it, from a child’s first check-up to dentures for grandparents.",
+      "whatsapp": "Hello Expressions Dental Clinic, I would like an appointment at your Mapusa clinic.",
+      "sections": [
+        {
+          "heading": "One clinic for the whole family",
+          "paragraphs": [
+            "Most people who come to Duler live or work nearby. We see school children, parents squeezing in an appointment after work, and older patients who want to eat comfortably again. Because several dentists with different training work in our team, one family can usually have everything done in the same place.",
+            "Our approach is simple: look carefully, explain what we see, and treat what needs treating. You’ll hear about the options for your tooth, including leaving it alone and keeping an eye on it when that is reasonable."
+          ],
+          "links": [
+            {
+              "label": "Meet our dentists",
+              "href": "/team"
+            }
+          ]
+        },
+        {
+          "heading": "Everyday and family dentistry",
+          "list": [
+            "Regular check-ups, scaling and polishing",
+            "Fillings for decayed or chipped teeth",
+            "Root canal treatment and crowns",
+            "Braces and other orthodontic treatment for teenagers and adults",
+            "Children’s dentistry with a pediatric dentist",
+            "Wisdom tooth and other extractions",
+            "Full and partial dentures, and implants for missing teeth"
+          ],
+          "links": [
+            {
+              "label": "Children’s dentistry",
+              "href": "/treatments/child-dental-care"
+            },
+            {
+              "label": "Braces and orthodontics",
+              "href": "/treatments/orthodontic-treatment"
+            },
+            {
+              "label": "Root canal treatment",
+              "href": "/treatments/root-canal-treatment"
+            },
+            {
+              "label": "Dentures",
+              "href": "/treatments/dentures"
+            }
+          ]
+        },
+        {
+          "heading": "X-rays without a second trip",
+          "paragraphs": [
+            "The Duler clinic has its own OPG machine, which takes a single wide picture of all your teeth and both jaws. It helps when we’re planning braces, checking wisdom teeth or looking at bone before an implant, and it means you don’t have to be sent elsewhere for the picture.",
+            "We only take an X-ray when it will help us decide something. Please tell us if you are, or could be, pregnant."
+          ]
+        },
+        {
+          "heading": "How to reach us from the market and nearby villages",
+          "paragraphs": [
+            "We’re on the ground floor of a building beside the Duler petrol station, near Duler Ground and next to the Yamaha showroom. From Mapusa market or the bus stand, it’s a short ride by rickshaw or two-wheeler. Ask for Duler Ground, or show the driver the map on this page.",
+            "Patients also travel in from Assagao, Siolim, Parra, Guirim, Moira, Aldona, Tivim and Colvale. If you’re combining the visit with shopping on a Friday, when the weekly market makes the town centre busy, leave yourself some extra time."
+          ]
+        },
+        {
+          "heading": "Bringing a child or an older relative",
+          "paragraphs": [
+            "For a first visit with a young child, pick a time of day when they are normally rested and fed. Tell them that the dentist will count their teeth, and leave out words such as “injection” or “pain”. A calm first visit makes the next one easier.",
+            "If you’re bringing a parent or grandparent, carry their prescriptions or a photo of the medicine strips. Blood thinners, diabetes and heart conditions can change how we plan an extraction. Let us know in advance if they find walking or steps difficult."
+          ]
+        },
+        {
+          "heading": "Booking a time that suits you",
+          "paragraphs": [
+            "Send a request through the website with the day you prefer, or call or WhatsApp the clinic. We’ll confirm your time by phone or message. If you’re in pain, say so at the start so that we can look for an earlier slot."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is the Mapusa clinic open on Sundays?",
+          "a": "Please check the opening hours on this page, which we keep up to date, and call before travelling on a public holiday."
+        },
+        {
+          "q": "When should my child have a first dental visit?",
+          "a": "A good time is when the first teeth appear or by the first birthday. If your child is older and hasn’t been yet, any time is a good time to start."
+        },
+        {
+          "q": "How often should adults come for a check-up?",
+          "a": "It depends on your teeth and gums. Some people need to be seen every few months and others less often, so your dentist will suggest an interval for you."
+        },
+        {
+          "q": "Can two family members be seen on the same day?",
+          "a": "Tell us how many of you are coming when you book, and we’ll try to arrange the appointments one after the other."
+        }
+      ]
+    }
+  ],
+  "visitorPages": [
+    {
+      "slug": "english-speaking-dentist-goa",
+      "name": "English-speaking dentist",
+      "metaTitle": "English-Speaking Dentist in Goa | Expressions Dental",
+      "metaDescription": "Visiting Goa and need a dentist who speaks English? How to book before you fly, what to bring and which treatments fit a short stay.",
+      "title": "English-speaking dentist in Goa for visitors",
+      "intro": "Seeing a dentist abroad is easier when you can ask questions in your own words. Here is how we help visitors, and how to plan treatment around your stay.",
+      "whatsapp": "Hello Expressions Dental Clinic, I will be visiting Goa and would like to plan some dental treatment.",
+      "bookReason": "not-sure",
+      "sections": [
+        {
+          "heading": "Two clinics in North Goa",
+          "paragraphs": [
+            "Our Candolim clinic is on the beach road, within easy reach of Sinquerim, Calangute and Baga. Our main clinic is at Duler in Mapusa, a few kilometres inland. You can write to one number for both, and we’ll suggest the clinic that suits your treatment and where you’re staying."
+          ],
+          "links": [
+            {
+              "label": "Candolim clinic",
+              "href": "/dentist-candolim"
+            },
+            {
+              "label": "Mapusa clinic",
+              "href": "/dentist-mapusa"
+            }
+          ]
+        },
+        {
+          "heading": "What fits into a short trip",
+          "list": [
+            "Often one visit: a check-up and clean, a simple filling, smoothing a chipped tooth, or in-clinic whitening",
+            "Usually two or more visits: root canal treatment, crowns and veneers",
+            "Usually more than one trip: dental implants, because the bone needs time to heal"
+          ],
+          "paragraphs": [
+            "These are general patterns. Your own timeline depends on what the dentist finds, so book the first appointment early in your holiday and leave a few free days before your flight."
+          ],
+          "links": [
+            {
+              "label": "Check-ups for tourists",
+              "href": "/dental-checkup-goa-tourists"
+            },
+            {
+              "label": "Teeth whitening",
+              "href": "/teeth-whitening-goa"
+            },
+            {
+              "label": "Root canal treatment",
+              "href": "/root-canal-goa"
+            },
+            {
+              "label": "Dental implants",
+              "href": "/dental-implants-goa"
+            }
+          ]
+        },
+        {
+          "heading": "Something hurts right now",
+          "paragraphs": [
+            "Call us instead of filling in a form. Our emergency page explains what to do in the meantime, and when a hospital is the right place to go."
+          ],
+          "links": [
+            {
+              "label": "Dental emergency in Candolim",
+              "href": "/dental-emergency-candolim"
+            }
+          ]
+        },
+        {
+          "heading": "What it will cost",
+          "paragraphs": [
+            "We don’t quote for a tooth we haven’t seen, because the same complaint can need very different treatment. Send us your question, any X-rays and your travel dates, and we’ll tell you what we can. After the examination you’ll be told the cost before treatment begins."
+          ]
+        },
+        {
+          "heading": "Going home with the right paperwork",
+          "paragraphs": [
+            "Ask us for a summary of the treatment you had, so your dentist at home knows exactly what was done. If you intend to claim on travel insurance, call your insurer before treatment. Many policies cover only emergency dental pain relief, and some insurers want to approve the treatment first."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I book before I arrive in Goa?",
+          "a": "Yes. Message us on WhatsApp or by email with your dates and what you’d like done. We’ll suggest a time and tell you what to send us in advance."
+        },
+        {
+          "q": "Do I need to be a resident to see a dentist here?",
+          "a": "No. Visitors and people staying for the season are welcome, and you don’t have to be an existing patient."
+        },
+        {
+          "q": "Can I get an itemised receipt for my insurance claim?",
+          "a": "Tell us before treatment that you plan to claim, and show us what your insurer asks for. We’ll confirm what paperwork we can give you."
+        }
+      ]
+    },
+    {
+      "slug": "dental-emergency-candolim",
+      "name": "Dental emergency in Candolim",
+      "metaTitle": "Dental Emergency in Candolim, Goa | Expressions Dental",
+      "metaDescription": "Toothache, broken tooth or lost filling on holiday in North Goa? What to do now, when to go to hospital and how to reach a dentist in Candolim.",
+      "title": "Dental emergency in Candolim",
+      "intro": "On holiday with toothache, a broken tooth or a lost filling? Call us first. We’ll tell you when a dentist can see you and what to do until then.",
+      "whatsapp": "Hello, I am on holiday near Candolim and have a dental emergency. Can you see me?",
+      "bookReason": "tooth-pain",
+      "urgent": true,
+      "sections": [
+        {
+          "heading": "Go to a hospital first if",
+          "list": [
+            "You are finding it hard to breathe, swallow or speak",
+            "Swelling is spreading to your eye or neck",
+            "Bleeding is heavy and won’t stop with firm pressure",
+            "You have been hit in the face or head and feel faint, sick or confused"
+          ],
+          "paragraphs": [
+            "These need a hospital emergency department, not a dental clinic. In India you can dial 112 for emergency services or 108 for an ambulance."
+          ]
+        },
+        {
+          "heading": "Toothache on holiday",
+          "paragraphs": [
+            "Rinse gently with warm salt water, eat soft food and avoid anything very hot, cold or sweet. Paracetamol or ibuprofen can help if you normally take them safely; a pharmacist can advise you, and you should follow the packet. Don’t put aspirin on the gum, as it can burn.",
+            "See a dentist even if the pain fades. Toothache that stops and comes back, or pain with a swollen face or a fever, can mean an infection that won’t clear without treatment."
+          ]
+        },
+        {
+          "heading": "Broken, chipped or knocked-out tooth",
+          "steps": [
+            {
+              "title": "Broken or chipped",
+              "text": "Keep any pieces and rinse your mouth with water. Cover a sharp edge with sugar-free gum or dental wax from a pharmacy so that it doesn’t cut your tongue."
+            },
+            {
+              "title": "Adult tooth knocked out",
+              "text": "Hold it by the white part, never the root. If it’s dirty, rinse it briefly in milk. Try to put it back in the socket and bite gently on a clean cloth. If you can’t, keep it in milk. Get to a dentist straight away, as every minute counts."
+            },
+            {
+              "title": "Baby tooth knocked out",
+              "text": "Don’t put it back, because that can harm the adult tooth growing underneath. Comfort your child and call a dentist."
+            }
+          ]
+        },
+        {
+          "heading": "Lost filling or crown",
+          "paragraphs": [
+            "Bring the crown with you if you still have it. Keep the area clean and chew on the other side. Temporary filling material from a pharmacy can protect the tooth for a day or two. Don’t use household glue, which can damage the tooth and gum."
+          ]
+        },
+        {
+          "heading": "How we’ll handle your visit",
+          "steps": [
+            {
+              "title": "Call or WhatsApp",
+              "text": "Describe what happened, where you’re staying and when you fly home. We’ll tell you the earliest appointment and which of our clinics to come to."
+            },
+            {
+              "title": "Find the cause",
+              "text": "The dentist examines the tooth and takes an X-ray if needed."
+            },
+            {
+              "title": "Make you comfortable",
+              "text": "The first aim is to deal with the pain or infection. If full treatment won’t fit into your stay, we’ll explain what can be done now and what your dentist at home should finish."
+            }
+          ],
+          "links": [
+            {
+              "label": "Directions to our Candolim clinic",
+              "href": "/dentist-candolim"
+            },
+            {
+              "label": "Root canal treatment for visitors",
+              "href": "/root-canal-goa"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you see me today?",
+          "a": "Call us and we’ll tell you straight away. It depends on the time of day and which dentists are working, so please don’t travel before we have confirmed."
+        },
+        {
+          "q": "What if it happens at night?",
+          "a": "If you have any of the hospital warning signs above, go to an emergency department at once. Otherwise send us a WhatsApp message and call when the clinic opens."
+        },
+        {
+          "q": "Can I fly with toothache?",
+          "a": "Changes in cabin pressure can make some toothaches worse. If you can, have the tooth checked before you fly, and ask the dentist whether it’s sensible to travel."
+        },
+        {
+          "q": "Will my travel insurance cover it?",
+          "a": "Many policies include emergency dental treatment up to a limit. Call the helpline on your policy before treatment if you can, and keep every receipt."
+        }
+      ]
+    },
+    {
+      "slug": "dental-implants-goa",
+      "name": "Dental implants for visitors",
+      "treatment": "dental-implants",
+      "metaTitle": "Dental Implants in Goa for Visitors | Visits, Timing, Cost",
+      "metaDescription": "Planning dental implants in Goa? How many trips to expect, how long healing takes, what affects the cost and when you can fly home.",
+      "title": "Dental implants in Goa: planning your visits",
+      "intro": "An implant replaces the root of a missing tooth. It heals inside the bone, so for visitors the most important question is timing.",
+      "whatsapp": "Hello, I am visiting Goa and would like to ask about dental implants.",
+      "bookReason": "dental-implants",
+      "sections": [
+        {
+          "heading": "What an implant is",
+          "paragraphs": [
+            "A dental implant is a small post, usually titanium, placed in the jaw where a tooth is missing. Once the bone has grown firmly around it, it can hold a crown, a bridge or a denture."
+          ]
+        },
+        {
+          "heading": "Who it suits",
+          "list": [
+            "Adults with one or more missing teeth",
+            "People whose denture moves and needs more support",
+            "Patients with healthy gums and enough bone, or who are suitable for a bone graft"
+          ],
+          "paragraphs": [
+            "Smoking, uncontrolled diabetes and some medicines, including certain drugs for osteoporosis, can affect healing. Tell us about them in your first message."
+          ]
+        },
+        {
+          "heading": "The steps, and how many trips",
+          "steps": [
+            {
+              "title": "Before you travel",
+              "text": "Send recent X-rays and a short medical history. We can tell you whether it sounds suitable, but not confirm it until we’ve examined you."
+            },
+            {
+              "title": "First trip: assessment and placement",
+              "text": "The dentist examines you, takes X-rays and explains the options. If you’re suitable, the implant is placed under local anaesthetic, and checked before you leave."
+            },
+            {
+              "title": "Healing at home",
+              "text": "The bone joins to the implant over several months. You may wear a temporary replacement during this time."
+            },
+            {
+              "title": "Second trip: the new tooth",
+              "text": "Once it has healed, we take impressions or a scan and fit the final crown. Allow time for the crown to be made and adjusted."
+            }
+          ],
+          "paragraphs": [
+            "In some cases a temporary tooth can be fitted on the same day as the implant. This isn’t right for everyone, so please don’t book flights on that assumption."
+          ]
+        },
+        {
+          "heading": "What affects the cost of implants in Goa",
+          "list": [
+            "How many teeth are missing, and whether you need a crown, a bridge or a denture",
+            "Whether a tooth has to be taken out first",
+            "Whether you need a bone graft",
+            "The implant system and the material of the final tooth"
+          ],
+          "paragraphs": [
+            "Send us your X-rays for a quote. When you compare clinics, check whether the figure includes the scan, the connecting part and the final crown, and add the cost of a second trip."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "list": [
+            "Keep to soft food and follow the cleaning instructions you’re given",
+            "Don’t smoke while it heals",
+            "Avoid swimming and heavy exercise until your dentist says it’s fine",
+            "Ask for the make and size of your implant in writing, so any dentist can look after it later"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can implants be finished in one holiday?",
+          "a": "Usually not. The bone needs months to heal around the implant before the final tooth is fitted, so most visitors should plan for two trips."
+        },
+        {
+          "q": "When can I fly after implant surgery?",
+          "a": "Ask your dentist before you book, as it depends on the surgery. Leave a few days free after placement so that the area can be checked and any problem dealt with before you travel."
+        },
+        {
+          "q": "Who will look after the implant when I’m home?",
+          "a": "Your own dentist can check it at your normal appointments. We’ll give you a summary of the treatment to pass on."
+        },
+        {
+          "q": "Can I get an itemised receipt?",
+          "a": "Let us know before treatment what your insurer or tax office needs, and we’ll confirm what we can provide. Planned implants are often not covered by travel insurance."
+        }
+      ]
+    },
+    {
+      "slug": "root-canal-goa",
+      "name": "Root canal treatment for visitors",
+      "treatment": "root-canal-treatment",
+      "metaTitle": "Root Canal in Goa for Visitors | Expressions Dental",
+      "metaDescription": "Need a root canal while in Goa? How many visits it takes, whether it can be finished before your flight and what happens if it can’t.",
+      "title": "Root canal treatment in Goa during your stay",
+      "intro": "A root canal removes infection from inside a tooth so that you can keep it. Here is how it can work when you only have a week or two.",
+      "whatsapp": "Hello, I am visiting Goa and may need a root canal. My travel dates are:",
+      "bookReason": "root-canal-treatment",
+      "sections": [
+        {
+          "heading": "What the treatment does",
+          "paragraphs": [
+            "The soft centre of a tooth can become infected after deep decay, a crack or a knock. Root canal treatment takes out the infected tissue, cleans the narrow canals inside the root and seals them. The usual alternative is to have the tooth taken out."
+          ]
+        },
+        {
+          "heading": "Signs you may need one",
+          "list": [
+            "Pain that lingers after something hot or cold",
+            "Throbbing that wakes you up",
+            "Pain when you bite on one tooth",
+            "A swelling or a spot on the gum that comes and goes"
+          ],
+          "paragraphs": [
+            "Other problems can feel the same, so an examination and an X-ray come first."
+          ]
+        },
+        {
+          "heading": "Fitting it into your trip",
+          "steps": [
+            {
+              "title": "First appointment",
+              "text": "After numbing the tooth, the dentist opens it, removes the infected tissue and cleans the canals. For many people the strong pain eases after this visit."
+            },
+            {
+              "title": "Finishing the root filling",
+              "text": "This may be done at the same visit or at a second one some days later, depending on the infection and how many canals the tooth has."
+            },
+            {
+              "title": "Final filling or crown",
+              "text": "Back teeth often need a crown to stop them cracking. It can be made here if you have the days, or by your dentist at home."
+            }
+          ],
+          "paragraphs": [
+            "Plan on two or more appointments. If you contact us in the first days of your stay, there is a better chance of completing it before you leave."
+          ]
+        },
+        {
+          "heading": "If you have to leave before it’s finished",
+          "paragraphs": [
+            "The tooth can be sealed with a temporary filling so that you can travel. That is a pause, not an ending: book with your own dentist as soon as you’re back. We’ll write down what was done and what is left to do."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "list": [
+            "Wait until the numbness has gone before you eat, so you don’t bite your cheek",
+            "Expect some soreness for a few days, which should steadily improve",
+            "Don’t chew hard food on the tooth until the final filling or crown is on",
+            "Contact us if you get swelling, a fever or pain that is getting worse"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can a root canal be completed in a week?",
+          "a": "Often it can, if the infection settles and the tooth is straightforward. A crown may need extra days. We’ll give you an honest view after the X-ray."
+        },
+        {
+          "q": "When can I fly after a root canal?",
+          "a": "Many people travel soon afterwards, but swelling or an active infection changes that. Ask the dentist who treats you, and avoid booking an appointment for the day you fly."
+        },
+        {
+          "q": "Does it hurt?",
+          "a": "The tooth is numbed with local anaesthetic first. Tell the dentist if you feel anything sharp, and they will stop and give you more."
+        },
+        {
+          "q": "Can I claim on my travel insurance?",
+          "a": "Some policies cover only the pain-relief stage. Check with your insurer first, and tell us before treatment if you need an itemised receipt."
+        }
+      ]
+    },
+    {
+      "slug": "teeth-whitening-goa",
+      "name": "Teeth whitening for visitors",
+      "treatment": "teeth-whitening",
+      "metaTitle": "Teeth Whitening in Goa for Visitors | Expressions Dental",
+      "metaDescription": "Thinking of whitening your teeth on holiday in Goa? Who it suits, how long it takes, what to avoid afterwards and when to have it done.",
+      "title": "Teeth whitening in Goa while you’re on holiday",
+      "intro": "Whitening is one of the easier treatments to fit into a trip. Your teeth need to be healthy first, and a little planning helps the result last.",
+      "whatsapp": "Hello, I am visiting Goa and would like to ask about teeth whitening.",
+      "bookReason": "teeth-whitening",
+      "sections": [
+        {
+          "heading": "What whitening can and can’t do",
+          "paragraphs": [
+            "A professional gel lightens the natural colour of your teeth without removing any of the surface. It works on stains from age, coffee, tea, red wine and tobacco.",
+            "It doesn’t change the colour of crowns, veneers, implants or fillings. If you have any of these at the front, ask first, because they may no longer match."
+          ]
+        },
+        {
+          "heading": "Who should wait",
+          "list": [
+            "Anyone under 18",
+            "Anyone who is pregnant or breastfeeding",
+            "People with untreated decay, gum disease or very sensitive teeth"
+          ]
+        },
+        {
+          "heading": "What happens",
+          "steps": [
+            {
+              "title": "Check-up",
+              "text": "The dentist checks your teeth and gums and notes your starting shade. You may need a clean first."
+            },
+            {
+              "title": "Whitening",
+              "text": "Your gums are protected and the gel is applied. In-clinic whitening generally takes one to two hours."
+            },
+            {
+              "title": "Review",
+              "text": "We compare the new shade with the old one and explain how to look after it."
+            }
+          ],
+          "paragraphs": [
+            "Whitening is often done in one appointment. If you need a filling or a clean beforehand, allow a second."
+          ]
+        },
+        {
+          "heading": "When to book it",
+          "paragraphs": [
+            "Choose a day when you can skip red wine, coffee, curry with turmeric and tobacco for a couple of days afterwards, as fresh stains take more easily. Cold drinks may also feel sharp for a short time. For a wedding or a photo shoot, leave at least a week in between."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "list": [
+            "Use a toothpaste for sensitive teeth if cold drinks bother you",
+            "Drink water after tea, coffee or wine",
+            "Brush twice a day with fluoride toothpaste",
+            "Ask before using a shop-bought kit on top of professional whitening"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can it be done during a short stay?",
+          "a": "Yes, in most cases, if your teeth and gums are healthy. Have the check-up early so there’s time for anything that needs doing first."
+        },
+        {
+          "q": "How long does whitening last?",
+          "a": "It isn’t permanent. The effect can last up to a few years, depending on what you eat and drink and whether you smoke."
+        },
+        {
+          "q": "Can I fly afterwards?",
+          "a": "Whitening on its own doesn’t normally affect flying. Your teeth may be sensitive to cold drinks for a day or two."
+        },
+        {
+          "q": "Will insurance pay for it?",
+          "a": "Whitening is cosmetic, so travel and dental insurance usually don’t cover it. We can tell you the cost before you decide."
+        }
+      ]
+    },
+    {
+      "slug": "dental-checkup-goa-tourists",
+      "name": "Dental check-up for tourists",
+      "treatment": "tooth-scaling",
+      "metaTitle": "Dental Check-Up in Goa for Tourists | Expressions Dental",
+      "metaDescription": "Have your dental check-up and clean while you’re in Goa. What’s included, how long to allow and what to take home to your own dentist.",
+      "title": "Dental check-ups in Goa for tourists",
+      "intro": "A check-up and clean takes a small part of one day. It can also catch a problem before it spoils the rest of your trip.",
+      "whatsapp": "Hello, I am visiting Goa and would like to book a dental check-up and clean.",
+      "bookReason": "checkup",
+      "sections": [
+        {
+          "heading": "What we look at",
+          "paragraphs": [
+            "The dentist checks your teeth, gums, existing fillings and crowns, and the soft parts of your mouth, including your tongue and cheeks. You’ll be asked about your health, your medicines and anything that has been bothering you."
+          ]
+        },
+        {
+          "heading": "Who it’s useful for",
+          "list": [
+            "Visitors who are overdue for a check-up at home",
+            "Long-stay guests and expats living in North Goa",
+            "Anyone with bleeding gums, a rough edge or on-and-off sensitivity",
+            "People who want a second opinion before larger treatment"
+          ]
+        },
+        {
+          "heading": "How the visit goes",
+          "steps": [
+            {
+              "title": "Examination",
+              "text": "We look for decay, gum problems, worn teeth and loose fillings. An X-ray is taken only if it will help."
+            },
+            {
+              "title": "Cleaning",
+              "text": "Scaling removes hardened tartar that a toothbrush can’t, and polishing lifts surface stains."
+            },
+            {
+              "title": "Your results",
+              "text": "We tell you what is healthy, what to watch, and what needs treatment. Nothing extra is done without your agreement."
+            }
+          ],
+          "paragraphs": [
+            "Most people need a single visit. If your gums need deeper cleaning, we’ll explain how many appointments that would take."
+          ]
+        },
+        {
+          "heading": "Choose the start of your trip",
+          "paragraphs": [
+            "If the check-up shows something that should be treated, you’ll still have days left to deal with it. Coming on your last morning only leaves time for a list."
+          ]
+        },
+        {
+          "heading": "Afterwards",
+          "list": [
+            "Your gums may feel tender for a day or two after cleaning",
+            "Teeth can be briefly sensitive to cold drinks",
+            "Ask for a copy of any X-ray and a short summary to give to your dentist at home"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How long should I allow?",
+          "a": "It varies with how much cleaning you need. Tell us when you book if you have somewhere to be, and we’ll let you know how long to keep free."
+        },
+        {
+          "q": "Can I swim or fly after a clean?",
+          "a": "A routine clean doesn’t normally stop you doing either. If you have deeper gum treatment, follow the advice the dentist gives you."
+        },
+        {
+          "q": "Do I need a check-up every six months?",
+          "a": "Not everyone does. The right gap can be anywhere from a few months to two years for adults, depending on your risk of dental problems."
+        },
+        {
+          "q": "Can I have an itemised receipt?",
+          "a": "Ask before the appointment and tell us what your insurer needs. Routine check-ups are often covered by dental plans, not travel insurance."
+        }
+      ]
+    }
+  ]
+}

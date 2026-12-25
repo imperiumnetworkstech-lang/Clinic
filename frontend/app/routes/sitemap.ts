@@ -1,5 +1,6 @@
 import { absoluteUrl } from '../lib/seo';
 import { loadPosts } from '../lib/content.server';
+import { branchPages, visitorPages } from '../lib/local-pages.server';
 import { treatments } from '../lib/treatments';
 
 /** XML sitemap of every public, indexable page. Staff, API and portal paths are excluded. */
@@ -25,6 +26,8 @@ export async function loader() {
   const posts = await loadPosts();
   const entries = [
     ...STATIC_PATHS,
+    ...branchPages.map((page) => ({ path: `/${page.slug}`, priority: '0.9' })),
+    ...visitorPages.map((page) => ({ path: `/${page.slug}`, priority: '0.8' })),
     ...treatments.map((treatment) => ({ path: `/treatments/${treatment.slug}`, priority: '0.8' })),
     ...posts.map((post) => ({ path: `/blog/${post.slug}`, priority: '0.5' })),
   ];

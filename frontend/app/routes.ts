@@ -1,4 +1,5 @@
 import { index, route, type RouteConfig } from '@react-router/dev/routes';
+import localPages from '../../content/local-pages.json';
 
 const devOnly =
   process.env.NODE_ENV === 'production' ? [] : [route('__ui', 'routes/dev.ui-gallery.tsx')];
@@ -13,6 +14,8 @@ export default [
   route('about', 'routes/about.tsx'),
   route('team', 'routes/team.tsx'),
   route('contact', 'routes/contact.tsx'),
+  ...localPages.branches.map(({ slug }) => route(slug, 'routes/branch.tsx', { id: slug })),
+  ...localPages.visitorPages.map(({ slug }) => route(slug, 'routes/visitor.tsx', { id: slug })),
   route('faq', 'routes/faq.tsx'),
   route('reviews', 'routes/reviews.tsx'),
   route('international-patients', 'routes/international.tsx'),
