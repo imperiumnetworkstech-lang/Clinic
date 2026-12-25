@@ -96,3 +96,14 @@ If the API fails to start, its logs (Vercel → project → **Logs**) list exact
 - The website forwards `/api/*` to the API (`API_ORIGIN` on the website project), so the browser only ever talks to one origin.
 - With `EMAIL_DELIVERY=none` the patient portal's "Email me a sign-in link" shows a "call us" message; booking itself works either way.
 - New migrations run with `pnpm --filter @edc/backend db:migrate` against the Neon URL (load it from `backend/.env.neon`). They are additive; never seed demo data on Neon.
+
+## Hostinger (zip upload)
+
+1. Build, then package: `pnpm --filter @edc/frontend build`, then `node scripts/hostinger/zip.mjs`. This makes `expressions-dental-website.zip`.
+2. Hostinger: Websites → Add website → I need a new site → Web app → Upload your files.
+3. Settings: framework Express, Node 22 or 24, entry file `server.js`, no build command.
+4. Add `FIREBASE_SERVICE_ACCOUNT` (the key file's contents on one line), `FIREBASE_WEB_API_KEY` and `ADMIN_EMAIL` as environment variables. Leave the `GITHUB_*` ones out.
+
+A 503 page means the app did not start: read Runtime logs, and check Resource Usage → Stop running processes. The public pages work without the Firebase values.
+
+Photos added in `/admin` are saved in `website-media` in the domain's folder, outside the part Hostinger replaces on each upload.

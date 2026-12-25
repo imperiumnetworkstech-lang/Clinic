@@ -1,6 +1,7 @@
 import type { ComponentType, HTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
 import { useId } from 'react';
 import { cn } from '../../lib/cn';
+import { ToothIcon } from '../icons';
 
 /** Small presentational building blocks shared by every page. */
 
@@ -77,7 +78,10 @@ export function SectionHeading({
 }) {
   return (
     <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
-      <p className="text-sm font-bold tracking-[0.14em] text-primary-600 uppercase">{kicker}</p>
+      <p className="inline-flex items-center gap-2 font-bold text-primary-600">
+        <ToothIcon size={20} strokeWidth={2.25} />
+        {kicker}
+      </p>
       <Heading
         id={id}
         className="mt-3 text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] leading-tight font-bold"

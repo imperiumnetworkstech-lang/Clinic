@@ -3,8 +3,9 @@
  * into public/images/opt, plus a manifest (intrinsic size + generated widths) that the
  * <Picture> component uses to emit srcset, width and height (no layout shift).
  * Run: pnpm --filter @edc/frontend images
+ * Add the start of a name (e.g. `images art-`) to redo only those and keep the rest as they are.
  */
-import { mkdir, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -16,9 +17,11 @@ const manifestFile = path.join(root, 'app/lib/images.generated.json');
 const WIDTHS = [400, 640, 960, 1280];
 
 await mkdir(output, { recursive: true });
-const manifest = {};
+const only = process.argv[2];
+const manifest = only ? JSON.parse(await readFile(manifestFile, 'utf8')) : {};
+const wanted = (name) => /\.(jpe?g|png)$/i.test(name) && (!only || name.startsWith(only));
 
-for (const file of (await readdir(source)).filter((name) => /\.(jpe?g|png)$/i.test(name))) {
+for (const file of (await readdir(source)).filter(wanted)) {
   const name = file.replace(/\.[^.]+$/, '');
   const image = sharp(path.join(source, file));
   const { width, height } = await image.metadata();
@@ -38,4 +41,4 @@ for (const file of (await readdir(source)).filter((name) => /\.(jpe?g|png)$/i.te
 }
 
 await writeFile(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
-process.stdout.write(`Optimised ${Object.keys(manifest).length} images\n`);
+process.stdout.write(`Optimised images; ${Object.keys(manifest).length} in the list\n`);

@@ -19,7 +19,9 @@ from mathutils.bvhtree import BVHTree
 
 import characters as c
 
-FIXED, FPS = 6.2, c.FPS  # the second when the tooth is repaired
+FIXED, FPS = 6.2, c.FPS
+POND = (0.5, -5.0, 3.5, 1.25)  # centre x and y, half width, half depth
+WATER_LEVEL = -0.16  # the second when the tooth is repaired
 SIZE = 0.35  # a Santa's size next to the tooth
 CAVITY = (-1.2, 0.95)  # on the tooth's own front, x and z
 LIFT = 3.5  # the tooth's middle above the ground
@@ -91,6 +93,7 @@ class BigTooth:
 BLUSH = c.material("blush", "#f59ab8", 0.5)
 SNOW = c.material("snow", "#eef4ff", 0.75, sss=0.2, bump=0.35, bump_scale=5)
 SKY = c.material("sky", "#0e4a5c", 0.9)
+FLAKE = c.material("flake", "#ffffff", 0.6, glow=0.5)
 PASTE = c.material("paste", "#d9f4ff", 0.2, sss=0.2, coat=0.6)
 
 
@@ -145,6 +148,35 @@ def trowel(parent):
     return g
 
 
+def water():
+    """Dark icy water: strongly reflective, with small moving ripples."""
+    m = c.material("water", "#063646", 0.035, coat=1)
+    n, l = m.node_tree.nodes, m.node_tree.links
+    b = n["Principled BSDF"]
+    b.inputs["IOR"].default_value = 2.1
+    tc, mp, waves, bump = (n.new(f"ShaderNode{k}") for k in ("TexCoord", "Mapping", "TexNoise", "Bump"))
+    mp.inputs["Scale"].default_value = (0.9, 2.4, 1)
+    waves.noise_dimensions = "4D"
+    waves.inputs["Scale"].default_value, waves.inputs["Detail"].default_value = 1.6, 2
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 0.2, 0.08
+    l.new(tc.outputs["Object"], mp.inputs["Vector"])
+    l.new(mp.outputs["Vector"], waves.inputs["Vector"])
+    l.new(waves.outputs["Fac"], bump.inputs["Height"])
+    for socket in ("Normal", "Coat Normal"):
+        l.new(bump.outputs["Normal"], b.inputs[socket])
+    return m, waves
+
+
+def instances(source, count):
+    """Copies that share one mesh, so hundreds of flakes cost almost no memory."""
+    copies = [source]
+    for _ in range(count - 1):
+        o = source.copy()
+        c.scene.collection.objects.link(o)
+        copies.append(o)
+    return copies
+
+
 STEEL = c.material("steel", "#c9ccd2", 0.22, 1)
 
 
@@ -167,6 +199,7 @@ class Film:
         stand(self.top, (0.1, -0.12, self.stand_top), 6)
         stand(self.helper, (-1.15, -2.9, 0.56), 4)
         feet = self.builder.root.location
+        self.builder_z = feet.z
         ladder((feet.x - 0.35, feet.y - 0.05, 0), (feet.x + 0.22, feet.y + 0.02, feet.z + 0.55), 0.78)
         self.big_brush = c.brush(self.scrubber.root, 1.15)
         self.mop = c.brush(self.top.root, 1.05)
@@ -181,18 +214,37 @@ class Film:
 
         # foam where the brushes work
         self.foam = []
-        for parent, centre, spread, count in ((self.scrubber.root, (0, -3.1, 2.9), (0.6, 0.18, 1.2), 34), (self.top.root, (-0.2, -1.5, -1.7), (1.5, 0.5, 0.16), 34)):
+        for parent, centre, spread, count in ((self.scrubber.root, (0, -3.1, 2.9), (0.6, 0.18, 1.2), 34), (self.top.root, (-0.7, -2.0, -1.62), (1.0, 0.4, 0.14), 34)):
             for _ in range(count):
                 at = [o + s * rnd.uniform(-1, 1) for o, s in zip(centre, spread)]
                 r = rnd.uniform(0.1, 0.26)
                 self.foam.append((c.ball(at, r, c.FOAM, parent), r, rnd.random()))
 
         # snowy ground, evening sky, blurred trees and lights
-        xs, ys = np.linspace(-16, 16, 90), np.linspace(-9, 14, 70)
-        ground = [(x, y, 0.1 * math.sin(x * 0.9 + 1) * math.cos(y * 0.8) - 0.06 + 0.02 * max(0, y - 3) ** 1.5) for y in ys for x in xs]
-        c.mesh(ground, [(j * 90 + i, j * 90 + i + 1, (j + 1) * 90 + i + 1, (j + 1) * 90 + i) for j in range(69) for i in range(89)], SNOW)
+        nx, ny = 260, 200
+        xs, ys = np.linspace(-16, 16, nx), np.linspace(-9, 14, ny)
+
+        def height(x, y):
+            z = 0.1 * math.sin(x * 0.9 + 1) * math.cos(y * 0.8) - 0.06 + 0.02 * max(0, y - 3) ** 1.5
+            u, v = (x - POND[0]) / POND[2], (y - POND[1]) / POND[3]
+            a = math.atan2(v, u)
+            edge = math.hypot(u, v) / (1 + 0.1 * math.sin(3 * a + 1) + 0.06 * math.sin(5 * a))
+            bank = 0.09 * math.exp(-(((edge - 1.16) / 0.13) ** 2))
+            return z * c.ease(edge, 0.9, 1.6) + bank - 0.5 * (1 - c.ease(edge, 0.72, 1.12))
+
+        ground = [(x, y, height(x, y)) for y in ys for x in xs]
+        c.mesh(ground, [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)], SNOW)
+        wet, self.waves = water()
+        x, y, a, b = POND
+        c.mesh([(x - 1.3 * a, y - 1.3 * b, WATER_LEVEL), (x + 1.3 * a, y - 1.3 * b, WATER_LEVEL), (x + 1.3 * a, y + 1.3 * b, WATER_LEVEL), (x - 1.3 * a, y + 1.3 * b, WATER_LEVEL)], [(0, 1, 2, 3)], wet)
         sky = c.mesh([(-30, 14, -5), (30, 14, -5), (30, 14, 30), (-30, 14, 30)], [(0, 1, 2, 3)], SKY)
         self.bulbs = [c.material(f"bulb{i}", h, glow=g) for i, (h, g) in enumerate((("#ffb52e", 16), ("#ff3b6b", 14), ("#39c3ff", 14), ("#fff1cf", 16)))]
+        self.lamps = []
+
+        def bulb(at, size, kind):
+            c.ball(at, size, self.bulbs[kind])
+            self.lamps.append((Vector(at), kind))
+
         for x, y, size in ((-6.0, 9, 1.5), (5.8, 9.5, 1.7), (-2.6, 12, 1.2), (2.4, 12.4, 1.1)):
             for z, r in ((0.8, 1.55), (1.9, 1.25), (2.9, 0.9), (3.8, 0.5)):
                 bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r * size, radius2=r * size * 0.2, depth=1.6 * size, location=(x, y, z * size))
@@ -200,10 +252,22 @@ class Film:
                 for _ in range(int(9 * r)):
                     a, h = rnd.uniform(math.pi, 2 * math.pi), rnd.random()
                     q = r * size * (1 - 0.8 * h) + 0.06
-                    c.ball((x + q * math.cos(a), y + q * math.sin(a), (z - 0.8 + 1.6 * h) * size), 0.075, self.bulbs[rnd.randrange(4)])
+                    bulb((x + q * math.cos(a), y + q * math.sin(a), (z - 0.8 + 1.6 * h) * size), 0.075, rnd.randrange(4))
         for i in range(30):
             x = -8 + i * 0.55
-            c.ball((x, 8, 9.6 - 0.9 * abs(math.sin(x * 0.5 + 0.8))), 0.09, self.bulbs[i % 4])
+            bulb((x, 8, 9.9 - 0.9 * abs(math.sin(x * 0.5 + 0.8))), 0.1, i % 4)
+        c.tube([(x, 8.05, 10.02 - 0.9 * abs(math.sin(x * 0.5 + 0.8))) for x in np.linspace(-8.5, 8.5, 90)], 0.025, c.PINE, smooth=False)
+
+        # falling snow at every depth, and paper confetti for the moment the tooth is fixed
+        self.snow = [(o, rnd.uniform(-7, 7), rnd.uniform(-7.5, 7), rnd.random(), rnd.uniform(0.55, 1.1), rnd.uniform(0, 6)) for o in instances(c.ball((0, 0, 0), 1, FLAKE), 230)]
+        for o, *_, size in self.snow:
+            o.scale = (0.022 + 0.005 * size,) * 3
+        self.confetti = []
+        for paper in (c.PINK_PLASTIC, c.GOLD, c.WHITE, c.TEAL):
+            for o in instances(c.box((0.15, 0.1, 0.012), 0.004, (0, 0, 0), paper), 26):
+                side = rnd.choice((-1, 1))
+                speed = (side * rnd.uniform(-0.5, 5.5), rnd.uniform(-5, 1.5), rnd.uniform(5, 13))
+                self.confetti.append((o, Vector((side * 1.6, 0.6, 5.0)), speed, rnd.uniform(0.9, 1.6), rnd.uniform(0, 6)))
 
         key = c.area((-6, -9, 11), (0, 0, 3.6), 5, 1900, "#ffe6c8")
         key.visible_glossy = True
@@ -249,6 +313,9 @@ class Film:
 
         # `go` carries each Santa from working (0) to cheering (1)
         go = c.ease(t, FIXED, FIXED + 0.3)
+        bounce = [abs(math.sin(math.pi * t / 0.5167 + k)) * (0.05 + 0.09 * go) for k in (0, 0.9, 1.8)]
+        self.builder.root.location.z = self.builder_z + bounce[0]
+        self.scrubber.root.location.z = 2.56 + bounce[1]
         wave = math.sin(max(0, u) * 10)
 
         def mix(a, b):
@@ -261,7 +328,7 @@ class Film:
             thing, work, party_ = prop
             thing.location, thing.rotation_euler = mix(work[0], party_[0]), mix(work[1], party_[1])
             keys = {*work_face, *party_face} - {"blink"}
-            neutral = {"mouth": 0.75}
+            neutral = {"mouth": 0.9}
             face = {k: (1 - go) * work_face.get(k, neutral.get(k, 0)) + go * party_face.get(k, neutral.get(k, 0)) for k in keys}
             santa.express(t, blink=work_face.get("blink", 0), **face)
 
@@ -275,8 +342,8 @@ class Film:
             ((grip + Vector((-0.12, 0.42, -0.35)), grip + Vector((0, -0.1, 0.05))), ((-1.85, -0.9, 2.9), (-2.0 + 0.3 * wave, -1.0, 4.2))),
             (((0.9, -1.75, 1.7), (0.4, -2.4, 1.9)), ((0.95, -1.6, 1.4), (0.2, -1.7, 1.5))),
             (self.tool, (tip, (0.12, 0, 0)), ((-2.0 + 0.2 * wave, -1.0, 4.95), (math.radians(-82), 0, 0))),
-            {"down": 0.1, "mouth": 0.45 + 0.1 * dab, "nod": 0.04 * math.sin(beat), "tilt": 0.05 * math.sin(beat * 0.5), "turn": -0.45, "blink": 0.3},
-            {"mouth": 0.95, "tilt": 0.08 * wave, "turn": -0.1})
+            {"down": 0.1, "mouth": 0.8 + 0.12 * dab, "nod": 0.04 * math.sin(beat), "tilt": 0.05 * math.sin(beat * 0.5), "turn": -0.45, "blink": 0.3},
+            {"mouth": 1.05, "tilt": 0.08 * wave, "turn": -0.1, "laugh": 1})
 
         # on the presents: scrubs the side with a big toothbrush
         head = Vector((0, -2.72, 3.0 + 0.75 * math.sin(t * 2 * math.pi / 0.62)))
@@ -285,20 +352,20 @@ class Film:
             ((head + Vector((-0.55, 0.62, -1.15)), head + Vector((-0.1, 0.1, -0.95))), ((-0.95, -1.6, 1.4), (-0.2, -1.7, 1.5))),
             ((head + Vector((0.55, 0.62, -2.0)), head + Vector((0.15, 0.1, -1.7))), ((1.8, -0.9, 2.7), (1.92, -1.1, 4.0))),
             (self.big_brush, (head, (0, math.radians(86), 0)), ((1.95, -1.2, 5.6 + 0.15 * wave), (0, math.radians(88), 0))),
-            {"down": 0.05, "mouth": 0.6, "nod": 0.05 * math.sin(t * 10.1), "tilt": 0.05 * math.sin(t * 5), "turn": 0.45, "blink": 1.3},
-            {"mouth": 0.95, "tilt": 0.08 * wave, "turn": 0.1})
+            {"down": 0.05, "mouth": 0.9, "nod": 0.05 * math.sin(t * 10.1), "tilt": 0.05 * math.sin(t * 5), "turn": 0.45, "blink": 1.3},
+            {"mouth": 1.05, "tilt": 0.08 * wave, "turn": 0.1, "laugh": 1})
 
         # on top: brushes the chewing surface
         s = self.top
         s.root.location.z = self.stand_top + lift - self.tooth.top * squash
-        head = Vector((-0.55 + 0.65 * math.sin(t * 2 * math.pi / 0.62 + 1), -1.5, -1.45))
+        head = Vector((-1.2 + 0.4 * math.sin(t * 2 * math.pi / 0.62 + 1), -2.05, -1.42))
         d = Vector((math.cos(math.radians(50)), 0, math.sin(math.radians(50))))
         act(s,
-            ((head + d * 1.9 + Vector((-0.55, 0.35, 0.1)), head + d * 1.9), ((-1.85, -0.7, 2.7), (-2.1 - 0.3 * wave, -0.8, 4.0))),
-            ((head + d * 2.9 + Vector((0.35, 0.45, -0.1)), head + d * 2.9), ((1.85, -0.7, 2.7), (2.05, -0.8, 4.0))),
+            ((head + d * 1.75 + Vector((-0.6, 0.12, 0.22)), head + d * 1.75), ((-1.85, -0.7, 2.7), (-2.1 - 0.3 * wave, -0.8, 4.0))),
+            ((head + d * 3.1 + Vector((0.6, 0.12, 0.1)), head + d * 3.1), ((1.85, -0.7, 2.7), (2.05, -0.8, 4.0))),
             (self.mop, (head, (math.pi / 2, math.radians(-50), 0)), ((2.1 + 0.1 * wave, -0.9, 5.7), (0, math.radians(88), 0))),
-            {"look": 0.1 * math.sin(t * 5), "down": 0.35, "mouth": 0.65, "nod": 0.1, "tilt": 0.07 * math.sin(t * 5), "blink": 2.1},
-            {"mouth": 0.98, "tilt": 0.1 * math.sin(max(0, u) * 5)})
+            {"look": 0.1 * math.sin(t * 5), "down": 0.2, "mouth": 0.95, "nod": 0.06, "tilt": 0.07 * math.sin(t * 5), "blink": 2.1},
+            {"mouth": 1.05, "tilt": 0.1 * math.sin(max(0, u) * 5), "laugh": 1})
 
         # in front: brings the toothpaste
         w = math.sin(t * 2 * math.pi / 1.24)
@@ -307,17 +374,25 @@ class Film:
         hands = [((side * 1.15, -1.9, 1.0 + z), (side * 0.3, -2.1, 1.2 + z)) for side in (-1, 1)]
         place = ((0, -2.1, z), (0, math.radians(8 * w), 0))
         act(self.helper, (hands[0], hands[0]), (hands[1], hands[1]), (self.paste, place, place),
-            {"look": 0.25 * math.sin(t * 1.7), "mouth": 0.7, "tilt": 0.08 * w, "blink": 0.9}, {"mouth": 0.95, "tilt": 0.08 * w})
+            {"look": 0.25 * math.sin(t * 1.7), "mouth": 0.95, "tilt": 0.08 * w, "blink": 0.9}, {"mouth": 1.05, "tilt": 0.08 * w, "laugh": 1})
 
         for f, r, phase in self.foam:
             grow = c.ease(t, phase * 2.5, phase * 2.5 + 0.5) * (1 - c.ease(t, FIXED - 0.15, FIXED + 0.1))
             f.hide_render = grow < 0.03
             f.scale = (r * max(0.01, grow) * (1 + 0.12 * math.sin(t * 8 + phase * 20)),) * 3
+        self.waves.inputs["W"].default_value = t * 0.55
+        for o, x, y, start, speed, phase in self.snow:
+            o.location = (x + 0.25 * math.sin(t * 1.3 + phase), y, (start * 13 - t * speed) % 13 - 0.3)
+        for o, origin, speed, fall, phase in self.confetti:
+            slow = (1 - math.exp(-2.2 * max(0, u))) / 2.2
+            o.location = origin + Vector(speed) * slow - Vector((0.2 * math.sin(4 * u + phase), 0, fall * max(0, u)))
+            o.rotation_euler = (phase + 7 * u, phase * 2 + 5 * u, phase)
+            o.hide_render = not party or o.location.z < 0.05
         for i, m in enumerate(self.bulbs):
             m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 15 + 7 * math.sin(t * 3 + i * 1.7)
 
-        k = c.ease(t, 0, 10.4)
-        loc, look = Vector((1.4 - 1.8 * k, -21 + 1.2 * k, 5.0)), Vector((0.2, 0, 4.75))
+        k = c.ease(t, 0, 12)
+        loc, look = Vector((1.4 - 1.8 * k, -21 + 1.2 * k, 5.0)), Vector((0.2, 0, 5.25))
         self.cam.location = loc
         self.cam.rotation_euler = (look - loc).to_track_quat("-Z", "Y").to_euler()
         self.cam.data.dof.focus_distance = abs(loc.y) - 1.9
@@ -330,6 +405,17 @@ class Film:
             v = world_to_camera_view(c.scene, self.cam, q)
             spots.append([v.x, 1 - v.y])
         return spots
+
+    def glows(self):
+        """Lamps that can be seen from the camera: screen place and colour number."""
+        bpy.context.view_layer.update()
+        graph, eye, out = bpy.context.evaluated_depsgraph_get(), self.cam.location, []
+        for at, kind in self.lamps:
+            way = at - eye
+            v = world_to_camera_view(c.scene, self.cam, at)
+            if 0 < v.x < 1 and 0 < v.y < 1 and not c.scene.ray_cast(graph, eye, way.normalized(), distance=way.length - 0.3)[0]:
+                out.append([round(v.x, 4), round(1 - v.y, 4), kind])
+        return out
 
 
 if __name__ == "__main__":
@@ -345,4 +431,4 @@ if __name__ == "__main__":
         film.pose(frame / FPS)
         c.scene.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)
-        (out / f"{frame:04d}.json").write_text(json.dumps(film.glints()))
+        (out / f"{frame:04d}.json").write_text(json.dumps({"glints": film.glints(), "glows": film.glows()}))

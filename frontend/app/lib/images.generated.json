@@ -593,5 +593,30 @@
     "width": 480,
     "height": 640,
     "widths": [400, 480]
+  },
+  "art-care": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [400, 640, 960, 1200]
+  },
+  "art-implant": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [400, 640, 960, 1200]
+  },
+  "art-row": {
+    "width": 2400,
+    "height": 480,
+    "widths": [400, 640, 960, 1280, 2400]
+  },
+  "art-smile": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [400, 640, 960, 1200]
+  },
+  "art-tooth": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [400, 640, 960, 1200]
   }
 }

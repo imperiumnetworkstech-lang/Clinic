@@ -15,6 +15,7 @@ test-results/
 playwright-report/
 
 release/
+expressions-dental-website.zip
 marketing/reels-studio/node_modules/
 
 # Firebase private keys
@@ -24,3 +25,4 @@ firebase-key*.json
 .firebase/
 firebase-debug.log
 firestore-debug.log
+marketing/christmas-reel/out/

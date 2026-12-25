@@ -9,7 +9,7 @@ import wave
 
 import numpy as np
 
-RATE, LENGTH = 48000, 10.42
+RATE, LENGTH = 48000, 12.05
 rng = np.random.default_rng(3)
 track = np.zeros((int(RATE * LENGTH), 2))
 NOTES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -109,10 +109,14 @@ end = 28 * beat
 for n, g in (("C6", 0.2), ("E5", 0.12), ("G5", 0.12), ("C5", 0.12)):
     put(end, bell(hz(n), 2.6), g)
 put(end, pluck(hz("C2"), 1.4), 0.4)
-for i, n in enumerate(("G5", "C6", "E6", "G6", "C7")):
-    put(end + (2 + i) * beat, bell(hz(n), 1.8), 0.1, 0.2)
-for i in range(10):
-    put(end + i * beat, sleigh(0.3), 0.055 * (1 - i / 12), 0.2)
+# the tune comes back while the greeting and the booking line are on screen
+tune(32 * beat, beat, [JINGLE, JINGLE], True)
+last = 40 * beat
+for n, g in (("C6", 0.2), ("E6", 0.08), ("G5", 0.12), ("C5", 0.12)):
+    put(last, bell(hz(n), 2.2), g)
+put(last, pluck(hz("C2"), 1.4), 0.4)
+for i in range(7):
+    put(last + i * beat, sleigh(0.3), 0.055 * (1 - i / 9), 0.2)
 
 t = clock(6.1)
 swish = band(rng.standard_normal(len(t)), 1800, 5200) * np.abs(np.sin(2 * np.pi * t / 0.62)) ** 1.5
@@ -121,6 +125,7 @@ for i in range(5):
     put(0.31 + 1.24 * i, pat(), 0.2, -0.3)
 put(6.25, chime(), 0.26)
 put(6.75, chime(), 0.13, 0.4)
+put(8.0, chime(), 0.12, -0.2)
 
 # a little room around it, then a safe level
 for delay, g in ((0.031, 0.16), (0.053, 0.12), (0.089, 0.09), (0.137, 0.06)):

@@ -5,6 +5,7 @@ import { WhatsAppIcon } from '../components/icons';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { JsonLd } from '../components/JsonLd';
 import { PageHeader } from '../components/PageHeader';
+import { CATEGORY_ART } from '../components/TreatmentCategoryGrid';
 import { Accordion } from '../components/ui/Accordion';
 import { useSite } from '../lib/site';
 import { legacyRedirect } from '../lib/redirects';
@@ -65,6 +66,7 @@ export default function TreatmentPage({ loaderData }: Route.ComponentProps) {
         ]}
         title={treatment.name}
         intro={treatment.summary}
+        art={CATEGORY_ART[treatment.category]}
       >
         <p className="mt-4 text-sm font-semibold text-primary-700">{category.title}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">

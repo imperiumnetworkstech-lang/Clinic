@@ -36,7 +36,7 @@ The **logo and the physical signage are magenta `#F51B97`**. The legacy site's c
 | Token                                     | Light                           | Dark                  | Contrast check                  |
 | ----------------------------------------- | ------------------------------- | --------------------- | ------------------------------- |
 | `--bg`                                    | `#FFFFFF`                       | neutral-950 `#1F242B` | —                               |
-| `--surface`                               | neutral-50                      | `#262C34`             | —                               |
+| `--surface`                               | `#EEF9FD` (fresh aqua)          | `#262C34`             | —                               |
 | `--surface-raised`                        | `#FFFFFF` + shadow              | neutral-900           | —                               |
 | `--text`                                  | neutral-950                     | neutral-50            | 15.6:1 / 14.5:1 ✅              |
 | `--text-muted`                            | neutral-700 `#576170`           | neutral-300 `#B8C2D0` | 6.3:1 / 8.7:1 ✅                |
@@ -96,5 +96,7 @@ Accessibility baseline for all of them: Radix primitives, visible focus rings, t
 
 - **Photography first:** the clinic's real photos of Dr. Sandeep and the microscope work are warm and authentic. They get a consistent light grade with a gentle magenta-teal split tone, rounded 24–32px masks, and generous whitespace.
 - **Illustration:** a minimal line-icon set (Lucide plus a few custom dental glyphs: tooth, implant, braces, aligner), stroke 1.75px, in the secondary colour.
+- **Signature:** the brand pink is the gum. `TeethRow` puts a row of 3D teeth on the edge of a pink section (home cover and clinic tour only). Section labels carry the small tooth icon in sentence case. Dark sections use secondary-950, not grey.
+- **3D pictures:** `art-tooth`, `art-care`, `art-implant`, `art-smile`, `art-row`, rendered by `marketing/website-art/art.py`. `PageHeader` shows one through its `art` prop.
 - **3D:** a stylised tooth or implant with a frosted-ceramic (pearl white) material, a teal subsurface tint and a magenta rim light, so the 3D section reads as on-brand rather than stock.
 - **No stock photos of smiling models.** Real clinic only, or nothing.

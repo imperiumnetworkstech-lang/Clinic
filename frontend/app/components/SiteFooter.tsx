@@ -21,9 +21,9 @@ export function SiteFooter() {
   const { branches, email, phones, social } = useSite();
   const [accessibilityOpen, setAccessibilityOpen] = useState(false);
   return (
-    <footer className="bg-neutral-950 pb-28 text-neutral-300 md:pb-0">
+    <footer className="bg-secondary-950 pb-28 text-neutral-300 md:pb-0">
       <div className={`${container} grid gap-12 py-16 md:grid-cols-12`}>
-        <div className="md:col-span-4">
+        <div className="md:col-span-3">
           <div className="flex items-center gap-3">
             <img
               src="/images/brand/mark-192.png"
@@ -74,7 +74,7 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="md:col-span-4">
           <h2 className="text-sm font-semibold tracking-wide text-white uppercase">Contact</h2>
           <ul className="mt-3 space-y-1">
             {phones.map((phone) => (

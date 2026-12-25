@@ -29,7 +29,7 @@ function useHideOnScroll(): boolean {
 }
 
 const navLink =
-  'inline-flex min-h-11 items-center gap-1 rounded-full px-2 font-medium whitespace-nowrap lg:px-3 text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 data-[state=open]:bg-neutral-100 data-[state=open]:text-neutral-950';
+  'inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[0.95rem] font-semibold whitespace-nowrap text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 data-[state=open]:bg-neutral-100 data-[state=open]:text-neutral-950';
 
 const NARROW_HIDDEN: Record<string, string> = {
   '/team': 'hidden lg:block',
@@ -168,16 +168,21 @@ export function SiteHeader() {
           <NavigationMenu.Viewport className="absolute top-full left-0 w-full" />
         </NavigationMenu.Root>
 
-        <div className="hidden items-center gap-2 md:flex lg:gap-4">
+        <div className="hidden items-center gap-2 md:flex lg:gap-3">
           <a
             href={primaryPhone.href}
             aria-label={`Call ${primaryPhone.display}`}
             className="flex min-h-11 min-w-11 items-center justify-center gap-2 font-semibold text-neutral-800 hover:text-primary-700"
           >
             <Phone size={18} className="text-primary-600" />
-            <span className="hidden xl:inline">{primaryPhone.display}</span>
+            <span className="hidden whitespace-nowrap xl:inline">{primaryPhone.display}</span>
           </a>
-          <Link to="/book" prefetch="intent" viewTransition className={buttonVariants()}>
+          <Link
+            to="/book"
+            prefetch="intent"
+            viewTransition
+            className={cn(buttonVariants(), 'whitespace-nowrap')}
+          >
             <span className="xl:hidden">Book</span>
             <span className="hidden xl:inline">Book appointment</span>
           </Link>

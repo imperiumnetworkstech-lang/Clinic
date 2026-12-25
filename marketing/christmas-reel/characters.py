@@ -84,6 +84,7 @@ def wood(dark, light, scale):
 
 
 SKIN = material("skin", rough=0.42, sss=0.25, bump=0.05, bump_scale=30, tone=True)
+CHEEK = material("cheek", "#ea8a72", 0.42, sss=0.3)
 LID = material("lid", "#e9a98a", 0.45, sss=0.2)
 NOSE = material("nose", "#e0755f", 0.36, sss=0.35, coat=0.15)
 BEARD = material("beard", "#f7f3ee", 0.62, sss=0.12, bump=0.55, bump_scale=9, stretch=(5, 5, 0.9), sheen=0.3)
@@ -308,14 +309,15 @@ class Santa:
         paint(o, base * (1 - k) + blush * k)
         ball((0, -1.05, 0.02), (0.25, 0.24, 0.22), NOSE, self.head)
 
-        self.pupils, self.lids, self.brows = [], [], []
+        self.pupils, self.lids, self.brows, self.eye_parts, self.smiles = [], [], [], [], []
         for s in (-1, 1):
             eye = empty((s * 0.35, -0.74, 0.3), self.head)
             ball((0, 0, 0), 0.235, EYE, eye)
             look = empty(parent=eye)
-            ball((0, -0.158, 0), (0.13, 0.082, 0.13), IRIS, look)
-            ball((0, -0.2, 0), (0.078, 0.046, 0.078), BLACK, look)
-            ball((-0.045, -0.23, 0.05), 0.022, EYE, look)
+            ball((0, -0.15, 0), (0.17, 0.092, 0.17), IRIS, look)
+            ball((0, -0.2, 0), (0.118, 0.052, 0.118), BLACK, look)
+            ball((-0.05, -0.238, 0.055), 0.036, EYE, look)
+            ball((0.05, -0.236, -0.045), 0.018, EYE, look)
             self.pupils.append(look)
             lid = ball((0, 0, 0), 0.27, LID, eye)
             top = [p.index for p in lid.data.polygons if p.center.z < 0]
@@ -329,6 +331,11 @@ class Santa:
             bm.free()
             lid.modifiers.new("thick", "SOLIDIFY").thickness = 0.05
             self.lids.append(lid)
+            self.eye_parts += [o for o in eye.children_recursive if o.type == "MESH"]
+            # round cheeks push the eyes into a smile; when he laughs the eyes close into arcs
+            ball((s * 0.47, -0.82, -0.04), (0.29, 0.2, 0.22), CHEEK, self.head)
+            arc = [(s * 0.36 + 0.2 * math.cos(a), -0.93 + 0.09 * math.cos(a) ** 2, 0.24 + 0.2 * math.sin(a)) for a in np.linspace(0.15, math.pi - 0.15, 7)]
+            self.smiles.append(tube(arc, 0.048, SOFT_BLACK, self.head, [0.4, 1, 1, 1, 1, 1, 0.4]))
             brow = empty((s * 0.38, -0.95, 0.58), self.head)
             b = Clay((-0.45, -0.25, -0.25), (0.45, 0.25, 0.3), 0.022)
             for i in range(6):
@@ -339,23 +346,16 @@ class Santa:
             b.build(BEARD, brow)
             self.brows.append(brow)
 
-        # The mouth slides down from behind the moustache as it opens.
-        self.mouth = empty((0, -0.99, -0.42), self.head)
-        pts, n = [], 28
-        for i in range(n + 1):
-            x = -1 + 2 * i / n
-            pts.append((x * 0.46, 0.16 * x * x, 0.05 * x * x))
-        for i in range(n + 1):
-            x = 1 - 2 * i / n
-            pts.append((x * 0.46, 0.16 * x * x, -0.44 * math.sqrt(max(0, 1 - x * x)) + 0.05 * x * x))
-        mesh(pts, [tuple(range(len(pts)))[::-1]], MOUTH, self.mouth)
-        ball((0, -0.01, -0.37), (0.17, 0.05, 0.06), TONGUE, self.mouth)
-        self.teeth = empty(parent=self.mouth)
-        for i in range(6):
-            x = (i - 2.5) * 0.135
-            w = 0.13 if i in (2, 3) else 0.12
-            o = box((w, 0.08, 0.27 if i in (2, 3) else 0.24), 0.035, (x, 0.75 * x * x - 0.03, -0.1 + 0.3 * x * x), TEETH, self.teeth)
-            o.rotation_euler.z = 1.4 * x
+        # A wide laughing mouth: corners up, one smooth row of teeth, tongue at the bottom.
+        self.mouth = empty((0, -1.07, -0.4), self.head)
+        n = 28
+        xs = [-1 + 2 * i / n for i in range(n + 1)]
+        top = [(x * 0.52, 0.2 * x * x + 0.05 * (1 - x * x), 0.19 * x * x - 0.06) for x in xs]
+        low = [(x * 0.52, 0.2 * x * x, 0.19 * x * x - 0.06 - 0.45 * math.sqrt(max(0, 1 - x * x))) for x in reversed(xs)]
+        mesh(top + low, [tuple(range(2 * n + 2))[::-1]], MOUTH, self.mouth)
+        band = [(x * 0.92, y - 0.02, z) for x, y, z in top] + [(x * 0.92, 0.2 * (x / 0.52) ** 2 - 0.02, 0.19 * (x / 0.52) ** 2 - 0.06 - 0.15 * (1 - (x / 0.52) ** 4)) for x, _, _ in reversed(top)]
+        mesh(band, [tuple(range(2 * n + 2))[::-1]], TEETH, self.mouth)
+        ball((0, 0.0, -0.4), (0.25, 0.05, 0.09), TONGUE, self.mouth)
 
     def hair(self):
         c = Clay((-1.75, -1.75, -2.75), (1.75, 1.0, 0.75), 0.036)
@@ -373,7 +373,7 @@ class Santa:
             for i in range(4):
                 y = 0.45 - i * 0.24
                 c.lock(curl((s * 0.93, y, 0.6), (s * 1.08, y - 0.04, -0.5), s, 0.06), (0.16, 0.18, 0.18, 0.17, 0.13, 0.05), 0.045)
-        c.cut(c.blob((0, -1.05, -0.62), (0.47, 0.62, 0.31)), 0.06)
+        c.cut(c.blob((0, -1.1, -0.6), (0.58, 0.62, 0.4)), 0.06)
         self.beard = c.build(BEARD, self.head)
 
         # Fills the gap below the moustache while the mouth is shut, and drops with the jaw.
@@ -391,7 +391,7 @@ class Santa:
                 t = i / 5
                 y, z = -1.03 - 0.05 * math.sin(t * 3), -0.2 - 0.13 * t
                 m.lock([(s * 0.03, y, z), (s * 0.25, y - 0.05, z - 0.05), (s * 0.5, y + 0.06, z - 0.13 + 0.04 * t),
-                        (s * (0.74 - 0.05 * t), y + 0.2, z - 0.1 + 0.05 * t), (s * (0.86 - 0.1 * t), y + 0.3, z + 0.05)],
+                        (s * (0.76 - 0.05 * t), y + 0.18, z + 0.0 + 0.05 * t), (s * (0.9 - 0.1 * t), y + 0.24, z + 0.24)],
                        (0.1, 0.135, 0.125, 0.08, 0.02), 0.035)
         self.moustache = empty(parent=self.head)
         m.build(BEARD, self.moustache)
@@ -423,6 +423,13 @@ class Santa:
         bow = math.sqrt(max(0.05, 1.7 - min(1.6, gap.length_squared * 0.22)))
         elbow = shoulder + gap * 0.5 + Vector((s * 0.55 * bow, 0.1, -0.75 * bow + lift))
         pts = [shoulder, shoulder.lerp(elbow, 0.6), elbow, elbow.lerp(wrist, 0.55), wrist]
+        # keep the sleeve outside the belly, or the arm seems to vanish
+        belly, size = Vector((0, 0, 0.55)), Vector((2.25, 1.85, 2.5))
+        for i in (1, 2, 3):
+            d = pts[i] - belly
+            depth = math.sqrt(sum((a / b) ** 2 for a, b in zip(d, size)))
+            if depth < 1:
+                pts[i] = belly + d / depth
         sleeve.data.splines[0].points.foreach_set("co", [v for p in pts for v in (*p, 1)])
         sleeve.data.update_tag()
         hand.location = wrist
@@ -452,20 +459,22 @@ class Santa:
             setattr(other, k, swap(v))
         return other
 
-    def express(self, t, look=0.0, down=0.0, mouth=0.75, nod=0.0, tilt=0.0, turn=0.0, blink=0.0):
-        """A cheerful face; `blink` shifts when the eyes close, so the Santas don't blink together."""
-        shut = max(math.exp(-(((t + blink) % 2.9 - 1.4) / 0.07) ** 2), 0)
+    def express(self, t, look=0.0, down=0.0, mouth=0.9, nod=0.0, tilt=0.0, turn=0.0, blink=0.0, laugh=0.0):
+        """A cheerful face. `laugh` closes the eyes into happy arcs; `blink` shifts when he blinks."""
+        shut = math.exp(-((((t + blink) % 2.9 - 1.4) / 0.07) ** 2))
         for p, l, b, side in zip(self.pupils, self.lids, self.brows, (-1, 1)):
             p.rotation_euler = (down, 0, look)
-            l.rotation_euler = (math.radians(-42 + 115 * shut), 0, 0)
-            b.location.z = 0.64
-            b.rotation_euler = (0, side * 0.32, 0)
+            l.rotation_euler = (math.radians(-46 + 119 * shut), 0, 0)
+            b.location.z = 0.66 + 0.03 * laugh
+            b.rotation_euler = (0, side * 0.06, 0)
+        for o in self.eye_parts:
+            o.hide_render = laugh > 0.5
+        for o in self.smiles:
+            o.hide_render = laugh <= 0.5
         self.head.rotation_euler = (nod, tilt, turn)
-        self.mouth.scale = (1.05, 1, mouth)
-        self.teeth.scale = (1, 1, min(1.3, 0.75 / mouth))
-        drop = min(1, mouth / 0.4)
-        self.jaw.location = (0, -0.98 + 0.16 * drop, -0.68 - 0.42 * drop)
-        self.moustache.location.z = 0.035 * mouth
+        self.mouth.scale = (1, 1, mouth)
+        self.jaw.location = (0, -0.8, -1.12)
+        self.moustache.location.z = 0.05
         self.cap.rotation_euler = (math.radians(-10), math.radians(-5) + 0.4 * tilt, 0)
 
 

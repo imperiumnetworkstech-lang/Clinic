@@ -12,11 +12,12 @@ import {
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { Link } from 'react-router';
-import { WhatsAppIcon } from '../components/icons';
+import { ToothIcon, WhatsAppIcon } from '../components/icons';
 import { Picture, type ImageName } from '../components/Picture';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { ClinicTour } from '../components/ClinicTour';
 import { OpgFeature } from '../components/OpgFeature';
+import { TeethRow } from '../components/TeethRow';
 import { TeamSection } from '../components/TeamSection';
 import { HeroSlider } from '../components/HeroSlider';
 import { WorkVideos } from '../components/WorkVideos';
@@ -115,11 +116,12 @@ function SmileResults() {
   const { featuredCases, galleryCount } = useSite();
   if (!featuredCases.length) return null;
   return (
-    <section aria-labelledby="results-title" className="bg-neutral-950 py-20 text-white md:py-28">
+    <section aria-labelledby="results-title" className="bg-secondary-950 py-20 text-white md:py-28">
       <div className={container}>
         <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold tracking-[0.14em] text-primary-300 uppercase">
+            <p className="inline-flex items-center gap-2 font-bold text-primary-300">
+              <ToothIcon size={20} strokeWidth={2.25} />
               Before and after
             </p>
             <h2
@@ -218,7 +220,7 @@ const PHOTOS: Array<{ name: ImageName; alt: string; caption: string; className: 
 
 function ClinicPhotos() {
   return (
-    <section id="clinic" aria-labelledby="clinic-title" className="bg-surface py-20 md:py-28">
+    <section id="clinic" aria-labelledby="clinic-title" className="py-20 md:py-28">
       <div className={container}>
         <div data-reveal>
           <SectionHeading
@@ -258,7 +260,7 @@ function ClinicPhotos() {
 
 function Testimonials() {
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="py-20 md:py-28">
+    <section id="reviews" aria-labelledby="reviews-title" className="bg-surface py-20 md:py-28">
       <div className={container}>
         <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
@@ -322,7 +324,7 @@ function Testimonials() {
 function Locations() {
   const { branches, primaryPhone, whatsappLink } = useSite();
   return (
-    <section id="locations" aria-labelledby="locations-title" className="bg-surface py-20 md:py-28">
+    <section id="locations" aria-labelledby="locations-title" className="py-20 md:py-28">
       <div className={container}>
         <div data-reveal>
           <SectionHeading
@@ -383,30 +385,33 @@ function Locations() {
 function FinalCta() {
   const { primaryPhone } = useSite();
   return (
-    <section aria-labelledby="cta-title" className="py-20 md:py-28">
+    <section aria-labelledby="cta-title" className="pb-20 md:pb-28">
       <div className={container}>
         <div
           data-reveal="zoom"
-          className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary-600 via-primary-600 to-primary-800 px-6 py-14 text-center text-white sm:px-12 md:py-20"
+          className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary-600 via-primary-600 to-primary-800 px-6 py-12 text-center text-white sm:px-12 md:py-16 lg:py-20 lg:pr-96 lg:text-left"
         >
           <div
             aria-hidden="true"
             className="float-slow absolute -top-24 -right-24 size-72 rounded-full bg-white/10 blur-2xl"
           />
-          <div
-            aria-hidden="true"
-            className="float-slower absolute -bottom-28 -left-16 size-72 rounded-full bg-secondary-400/20 blur-2xl"
+          <Picture
+            name="art-tooth"
+            alt=""
+            sizes="(min-width: 1024px) 340px, 144px"
+            className="float-slow relative mx-auto mb-4 block size-36 lg:absolute lg:top-1/2 lg:right-10 lg:-mt-[10.5rem] lg:mb-0 lg:size-[21rem]"
+            imgClassName="size-full object-contain drop-shadow-[0_24px_24px_rgb(71_0_39/0.45)]"
           />
           <h2
             id="cta-title"
-            className="relative mx-auto max-w-2xl text-[clamp(1.9rem,1.4rem+2vw,3rem)] leading-tight font-bold"
+            className="relative mx-auto max-w-2xl lg:mx-0 text-[clamp(1.9rem,1.4rem+2vw,3rem)] leading-tight font-bold"
           >
             Toothache, or just due for a check-up?
           </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-lg text-primary-50">
+          <p className="relative mx-auto mt-4 max-w-xl lg:mx-0 text-lg text-primary-50">
             Send us a message and we’ll find you the earliest convenient time.
           </p>
-          <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
             <Link to="/book" prefetch="intent" viewTransition className={button.onBrand}>
               Book an appointment
             </Link>
@@ -428,14 +433,16 @@ export default function Home() {
     <>
       <JsonLd data={[organizationSchema(site), websiteSchema(), ...dentistSchemas(site)]} />
       <HeroSlider />
+      <TeethRow jaw="lower" />
       <TreatmentMarquee />
+      <Treatments />
       <TeamSection />
       <ClinicTour />
+      <TeethRow jaw="upper" />
       <OpgFeature />
       <SmileResults />
       <WorkVideos />
       <ReviewThemes />
-      <Treatments />
       <ClinicPhotos />
       <Testimonials />
       <Locations />

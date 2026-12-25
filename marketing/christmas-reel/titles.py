@@ -1,20 +1,20 @@
-"""Adds the words, sparkle, snow and logo to the rendered frames and makes the finished reel.
+"""Adds the glow, colour grade, words, sparkle and logo to the rendered frames and makes the finished reel.
 
 Usage: python titles.py <frames dir> <sound.wav> <out.mp4> [single frame to preview as a picture]
 """
 
 import json
 import math
-import random
 import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).parent
 FRAMES, SOUND, OUT = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-W, H, FPS, LAST = 1080, 1920, 24, 249
+W, H, FPS, LAST = 1080, 1920, 24, 288
 GOLD, WHITE = (255, 214, 110), (255, 255, 255)
 FONT = str(HERE / "caprasimo.ttf")
 LOGO = Image.open(HERE.parent / "carousels/assets/logo.png").convert("RGBA")
@@ -43,8 +43,8 @@ def logo_pill():
 # start, end, picture, centre x, centre y
 CARDS = [
     (0.0, 6.1, text_layer(["Santa’s team is", "fixing smiles!"], 104, [WHITE, GOLD]), 540, 290),
-    (6.45, 99, text_layer(["Merry Christmas!"], 112, [WHITE]), 540, 235),
-    (7.0, 99, logo_pill(), 540, 370),
+    (6.45, 99, text_layer(["Merry Christmas!"], 102, [WHITE]), 540, 240),
+    (7.0, 99, logo_pill(), 540, 378),
 ]
 
 
@@ -74,8 +74,32 @@ def sparkle(img, x, y, t, size):
     img.paste(Image.new("RGB", shape.size, WHITE), at, shape.filter(ImageFilter.GaussianBlur(0.8)))
 
 
-rnd = random.Random(2)
-FLAKES = [(rnd.random(), rnd.random(), rnd.uniform(3, 9), rnd.uniform(0.1, 0.2), rnd.uniform(0, 6)) for _ in range(75)]
+def lamp(size, colour):
+    """A soft round halo for one bulb."""
+    y, x = np.mgrid[-1:1:size * 1j, -1:1:size * 1j]
+    fall = np.clip(1 - np.hypot(x, y), 0, 1) ** 2.6
+    return Image.fromarray((fall[..., None] * np.array(colour)).astype(np.uint8))
+
+
+HALOS = [lamp(150, c) for c in ((190, 120, 40), (190, 45, 80), (45, 120, 190), (170, 145, 105))]
+_y, _x = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]
+VIGNETTE = (1 - 0.2 * np.clip(np.hypot(_x * 0.75, _y) - 0.55, 0, 1) ** 1.5)[..., None].astype(np.float32)
+
+
+def finish(img, lamps):
+    """Bloom from the lamps and brightest spots, then the colour grade: teal shadows, warm lights."""
+    light = Image.new("RGB", (W, H))
+    for x, y, kind in lamps:
+        halo = HALOS[kind]
+        light.paste(ImageChops.lighter(light.crop(box := (int(x * W) - 75, int(y * H) - 75, int(x * W) + 75, int(y * H) + 75)), halo), box[:2])
+    small = img.resize((W // 4, H // 4), Image.BILINEAR).point(lambda v: max(0, v - 215) * 2)
+    light = ImageChops.add(light, small.filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BILINEAR))
+    a = np.asarray(ImageChops.screen(img, light), np.float32) / 255
+    a = a + 0.10 * (a - 0.5) * (1 - np.abs(2 * a - 1))  # a gentle contrast curve
+    luma = (a @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
+    a = luma + (a - luma) * 1.07
+    a = a + (1 - luma) ** 2 * np.array([-0.012, 0.004, 0.016], np.float32) + luma**2 * np.array([0.02, 0.006, -0.022], np.float32)
+    return Image.fromarray((np.clip(a * VIGNETTE, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 
 def compose(n):
@@ -83,16 +107,10 @@ def compose(n):
     img = Image.open(FRAMES / f"{n:04d}.jpg").convert("RGB")
     if img.size != (W, H):
         img = img.resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.4, 55, 2))
-    if t > 6.2:  # snow drifts in with the greeting
-        snow = Image.new("L", (W, H))
-        d = ImageDraw.Draw(snow)
-        strength = min(1, (t - 6.2) / 0.8)
-        for x, y, r, speed, phase in FLAKES:
-            cy = ((y + (t - 6.2) * speed) % 1.05) * H - 20
-            cx = x * W + 22 * math.sin(t * 1.6 + phase)
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=int(200 * strength))
-        img.paste(Image.new("RGB", (W, H), WHITE), (0, 0), snow.filter(ImageFilter.GaussianBlur(1.6)))
-        spots = json.loads((FRAMES / f"{n:04d}.json").read_text())
+    places = json.loads((FRAMES / f"{n:04d}.json").read_text())
+    img = finish(img, places["glows"])
+    if t > 6.2:
+        spots = places["glints"]
         for again in (6.25, 8.2):
             for (x, y), delay, size in zip(spots, (0, 0.35, 0.6), (190, 130, 100)):
                 sparkle(img, x * W, y * H, t - again - delay, size)

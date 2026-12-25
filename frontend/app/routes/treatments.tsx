@@ -23,6 +23,7 @@ export default function Treatments() {
       <PageHeader
         crumbs={[{ name: 'Treatments', path: '/treatments' }]}
         title="Dental treatments"
+        art="art-care"
         intro={`${treatmentCount} treatments across general, advanced and cosmetic dentistry. Choose one to see what it involves, who it’s for and how to look after your teeth afterwards.`}
       />
       <section className={`${container} py-12 md:py-16`}>
