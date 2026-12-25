@@ -1,10 +1,11 @@
 import { Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react';
+import { Link } from 'react-router';
+import { HoursTable } from '../components/HoursTable';
 import { WhatsAppIcon } from '../components/icons';
 import { JsonLd } from '../components/JsonLd';
 import { OpenNowBadge } from '../components/OpenNowBadge';
 import { PageHeader } from '../components/PageHeader';
 import { ButtonLink } from '../components/ui/Button';
-import { DAYS, dayLabel, formatIntervals } from '../lib/hours';
 import { dentistSchemas, pageMeta } from '../lib/seo';
 import { useSite } from '../lib/site';
 import { container } from '../lib/ui';
@@ -36,42 +37,34 @@ export default function Contact() {
           return (
             <article
               key={branch.id}
+              data-branch={branch.id}
               className="flex flex-col rounded-3xl bg-white p-7 ring-1 ring-neutral-200 sm:p-8"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-2xl font-bold">{branch.shortName}</h2>
+                <h2 className="text-2xl font-bold">
+                  <Link to={branch.path} viewTransition className="hover:text-primary-700">
+                    {branch.shortName}
+                  </Link>
+                </h2>
                 <OpenNowBadge hours={hours} />
               </div>
               <p className="mt-4 flex gap-3 leading-relaxed">
                 <MapPin size={20} className="mt-1 shrink-0 text-primary-600" />
                 <span>{branch.address}</span>
               </p>
+              <Link
+                to={branch.path}
+                viewTransition
+                className="mt-2 inline-flex min-h-11 items-center self-start font-semibold text-link hover:underline"
+              >
+                About our {branch.shortName} clinic
+              </Link>
 
               <h3 className="mt-6 flex items-center gap-2 font-semibold">
                 <Clock size={18} className="text-primary-600" />
                 Opening hours
               </h3>
-              {hours ? (
-                <table className="mt-3 w-full text-[0.95rem]">
-                  <caption className="sr-only">Opening hours for {branch.shortName}</caption>
-                  <tbody>
-                    {DAYS.map((day) => (
-                      <tr key={day} className="border-b border-neutral-100 last:border-0">
-                        <th scope="row" className="py-2 text-left font-medium text-muted">
-                          {dayLabel(day)}
-                        </th>
-                        <td className="py-2 text-right font-semibold">
-                          {formatIntervals(hours[day])}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : (
-                <p className="mt-3 rounded-2xl bg-surface p-4 text-[0.95rem]">
-                  Please call or WhatsApp before visiting to confirm today’s hours.
-                </p>
-              )}
+              <HoursTable branch={branch} />
 
               <div className="mt-auto grid gap-3 pt-7 sm:grid-cols-2">
                 <ButtonLink href={branch.directionsHref} external variant="primary">

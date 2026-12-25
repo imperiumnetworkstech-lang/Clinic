@@ -25,7 +25,11 @@ export function MoreSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title="More">
       <nav aria-label="More pages" className="mt-4 -mx-2">
-        {[...NAV_LINKS, ...MORE_LINKS].map((link) => (
+        {[
+          ...NAV_LINKS,
+          ...branches.map(({ path, shortName }) => ({ href: path, label: `${shortName} clinic` })),
+          ...MORE_LINKS,
+        ].map((link) => (
           <Link key={link.href} to={link.href} viewTransition onClick={close} className={row}>
             {link.label}
             <ChevronRight size={18} className="text-neutral-400" />
@@ -55,6 +59,7 @@ export function MoreSheet({
         {branches.map((branch) => (
           <a
             key={branch.id}
+            data-branch={branch.id}
             href={branch.directionsHref}
             target="_blank"
             rel="noopener noreferrer"

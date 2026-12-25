@@ -13,7 +13,7 @@ export const MORE_LINKS = [
   { href: '/symptom-checker', label: 'What’s bothering you?' },
   { href: '/reviews', label: 'Patient reviews' },
   { href: '/blog', label: 'Dental care guides' },
-  { href: '/international-patients', label: 'International patients' },
+  { href: '/english-speaking-dentist-goa', label: 'Visiting Goa?' },
   { href: '/emergency-dentist-goa', label: 'Dental emergencies' },
 ];
 

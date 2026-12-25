@@ -7,7 +7,7 @@ import { LEGAL_LINKS, MORE_LINKS, NAV_LINKS } from '../lib/navigation';
 import { container } from '../lib/ui';
 import { AccessibilityPanel } from './AccessibilityPanel';
 import { ConsentSettingsLink } from './ConsentBanner';
-import { FacebookIcon, InstagramIcon, XIcon, YouTubeIcon } from './icons';
+import { FacebookIcon, InstagramIcon, WhatsAppIcon, XIcon, YouTubeIcon } from './icons';
 import { Sheet } from './ui/Sheet';
 
 const SOCIAL_ICONS = {
@@ -18,7 +18,7 @@ const SOCIAL_ICONS = {
 };
 
 export function SiteFooter() {
-  const { branches, email, phones, social } = useSite();
+  const { branches, email, phones, social, whatsappDisplay, whatsappLink } = useSite();
   const [accessibilityOpen, setAccessibilityOpen] = useState(false);
   return (
     <footer className="bg-neutral-950 pb-28 text-neutral-300 md:pb-0">
@@ -90,6 +90,17 @@ export function SiteFooter() {
             ))}
             <li>
               <a
+                href={whatsappLink('Hello Expressions Dental Clinic, I have a question.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center gap-2.5 hover:text-white"
+              >
+                <WhatsAppIcon size={16} className="shrink-0 text-primary-400" />
+                WhatsApp {whatsappDisplay}
+              </a>
+            </li>
+            <li>
+              <a
                 href={`mailto:${email}`}
                 className="flex min-h-11 items-center gap-2.5 [overflow-wrap:anywhere] hover:text-white"
               >
@@ -104,16 +115,27 @@ export function SiteFooter() {
           <h2 className="text-sm font-semibold tracking-wide text-white uppercase">Clinics</h2>
           <ul className="mt-3 space-y-1">
             {branches.map((branch) => (
-              <li key={branch.id}>
-                <a
-                  href={branch.directionsHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 items-center gap-2.5 hover:text-white"
-                >
-                  <MapPin size={16} className="shrink-0 text-primary-400" />
-                  {branch.shortName}
-                </a>
+              <li key={branch.id} data-branch={branch.id} className="flex gap-2.5 pb-3">
+                <MapPin size={16} className="mt-3.5 shrink-0 text-primary-400" />
+                <div>
+                  <Link
+                    to={branch.path}
+                    viewTransition
+                    className="flex min-h-11 items-center font-semibold hover:text-white"
+                  >
+                    Dentist in {branch.id === 'mapusa' ? 'Mapusa' : 'Candolim'}
+                  </Link>
+                  <p className="text-sm leading-relaxed text-neutral-400">{branch.address}</p>
+                  <a
+                    href={branch.directionsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Directions to our ${branch.shortName} clinic`}
+                    className="inline-flex min-h-11 items-center text-sm underline hover:text-white"
+                  >
+                    Directions
+                  </a>
+                </div>
               </li>
             ))}
           </ul>

@@ -12,7 +12,7 @@ import {
 import type { ComponentType } from 'react';
 import { Link } from 'react-router';
 import { WhatsAppIcon } from '../components/icons';
-import { Picture, type ImageName } from '../components/Picture';
+import { Picture, preloadPhoto, type ImageName } from '../components/Picture';
 import { BeforeAfter } from '../components/BeforeAfter';
 import { ClinicTour } from '../components/ClinicTour';
 import { OpgFeature } from '../components/OpgFeature';
@@ -24,21 +24,27 @@ import { TreatmentMarquee } from '../components/TreatmentMarquee';
 import { TreatmentCategoryGrid } from '../components/TreatmentCategoryGrid';
 import { JsonLd } from '../components/JsonLd';
 import { SectionHeading } from '../components/ui/primitives';
-import { CLINIC_NAME, googleRating } from '../lib/clinic';
+import { googleRating } from '../lib/clinic';
 import { revealDelay } from '../lib/reveal';
 import { dentistSchemas, organizationSchema, pageMeta, websiteSchema } from '../lib/seo';
-import { useSite } from '../lib/site';
+import { buildSite, useSite } from '../lib/site';
 import { useScrollReveal } from '../lib/useScrollReveal';
 import { button, container, moreLink } from '../lib/ui';
 import type { Route } from './+types/home';
 
-export function meta(_: Route.MetaArgs) {
-  return pageMeta({
-    title: `${CLINIC_NAME} | Dentist in Mapusa & Candolim, Goa`,
-    description:
-      'Family, advanced and cosmetic dentistry at our clinics in Duler (Mapusa) and Candolim, Goa. Book online, on WhatsApp or by phone.',
-    path: '/',
-  });
+export function meta({ matches }: Route.MetaArgs) {
+  const { home } = buildSite(matches[0].loaderData ?? {});
+  return [
+    // First, so the main photo isn't left waiting behind the scripts.
+    preloadPhoto(home.coverPhonePhoto, '100vw', '(max-width: 1023px)'),
+    preloadPhoto(home.coverPhoto, '100vw', '(min-width: 1024px)'),
+    ...pageMeta({
+      title: 'Dentist in Mapusa & Candolim, Goa | Expressions Dental',
+      description:
+        'Family, advanced and cosmetic dentistry at our clinics in Duler (Mapusa) and Candolim, Goa. Book online, on WhatsApp or by phone.',
+      path: '/',
+    }),
+  ];
 }
 
 function Stars({ className = '' }: { className?: string }) {
@@ -59,7 +65,7 @@ const headingRow = 'flex flex-col justify-between gap-3 md:flex-row md:items-end
 const THEMES: Array<{ icon: ComponentType<{ size?: number }>; title: string; text: string }> = [
   {
     icon: HeartHandshake,
-    title: 'Pain-free experience',
+    title: 'A comfortable visit',
     text: 'Patients often say their treatment was far more comfortable than they expected.',
   },
   {
@@ -284,13 +290,16 @@ function Locations() {
           {branches.map((branch, index) => (
             <article
               key={branch.id}
+              data-branch={branch.id}
               data-reveal
               style={revealDelay(index)}
               className="flex flex-col md:first:pr-12 md:last:pl-12"
             >
               <h3 className="flex items-center gap-2 text-xl font-bold">
                 <MapPin size={22} className="text-primary-600" />
-                {branch.shortName}
+                <Link to={branch.path} viewTransition className="hover:text-primary-700">
+                  {branch.shortName}
+                </Link>
               </h3>
               <p className="mt-2 flex-1 leading-relaxed text-muted">{branch.address}</p>
               <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
