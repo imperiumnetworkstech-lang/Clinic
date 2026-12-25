@@ -116,6 +116,7 @@ export async function action({ request }: Route.ActionArgs) {
     ok: true as const,
     reference,
     whatsappUrl: site.whatsappLink(whatsappMessage(site, parsed.data, reference)),
+    branch: parsed.data.branch,
     summary: {
       reason: reasonLabel(parsed.data.reason),
       branch: site.branches.find((entry) => entry.id === parsed.data.branch)?.shortName ?? '',
@@ -232,18 +233,20 @@ function Stepper({ step }: { step: number }) {
 function Confirmation({
   reference,
   whatsappUrl,
+  branch,
   summary,
 }: {
   reference: string | null;
   whatsappUrl: string;
+  branch: string;
   summary: { reason: string; branch: string; when: string; name: string };
 }) {
   const { primaryPhone } = useSite();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus();
-    trackEvent('book_appointment_complete');
-  }, []);
+    trackEvent('book_appointment_complete', { branch });
+  }, [branch]);
   return (
     <div className="mx-auto max-w-xl rounded-3xl bg-white p-7 text-center shadow-[0_24px_60px_-28px_rgb(31_36_43/0.4)] ring-1 ring-neutral-200 sm:p-10">
       <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#E8F7EE] text-[#128C4A]">
@@ -385,6 +388,7 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
           <Confirmation
             reference={actionData.reference}
             whatsappUrl={actionData.whatsappUrl}
+            branch={actionData.branch}
             summary={actionData.summary}
           />
         ) : (

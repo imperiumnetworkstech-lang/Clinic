@@ -50,6 +50,8 @@ function load(): void {
   document.head.appendChild(script);
 }
 
+const cleanLocation = () => `${window.location.origin}${window.location.pathname}`;
+
 function enabled(): boolean {
   return Boolean(GA_ID) && readConsent() === 'granted';
 }
@@ -57,7 +59,8 @@ function enabled(): boolean {
 export function trackEvent(name: ConversionEvent, params: Record<string, string> = {}): void {
   if (!enabled()) return;
   load();
-  window.gtag?.('event', name, params);
+  // The address without its query string, which could carry a treatment choice.
+  window.gtag?.('event', name, { page_location: cleanLocation(), ...params });
 }
 
 /** Classifies outbound contact links so taps count as conversions without per-link wiring. */
@@ -67,6 +70,13 @@ export function contactEventFor(href: string): ConversionEvent | null {
   if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps/.test(href)) return 'directions_click';
   return null;
 }
+
+/**
+ * Which clinic a tapped link belongs to: the nearest `data-branch` around it, otherwise "both",
+ * because the two clinics share their phone and WhatsApp numbers.
+ */
+export const branchOf = (link: Element): string =>
+  link.closest('[data-branch]')?.getAttribute('data-branch') ?? 'both';
 
 /** Mount once in the root layout: page views on navigation and contact-link conversions. */
 export function useAnalytics(): void {
@@ -83,7 +93,7 @@ export function useAnalytics(): void {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.('a[href]');
       const name = link ? contactEventFor(link.getAttribute('href') ?? '') : null;
-      if (name) trackEvent(name);
+      if (link && name) trackEvent(name, { branch: branchOf(link) });
     };
     document.addEventListener('click', onClick, { capture: true });
     return () => {
@@ -98,7 +108,7 @@ export function useAnalytics(): void {
     // Only the path: query strings could carry a treatment choice.
     window.gtag?.('event', 'page_view', {
       page_path: location.pathname,
-      page_location: `${window.location.origin}${location.pathname}`,
+      page_location: cleanLocation(),
     });
   }, [location.pathname]);
 }
